@@ -5,7 +5,8 @@ import { useSearchParams } from "react-router-dom";
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ErrorAlert, FavoriteButton, IntegrationNotice, SaveProjectButton } from "../components/shared";
 import { Alert, Badge, Button, Card, ConfirmDialog, EmptyState, Field, Input, Select, Tabs, cx, useToast } from "../components/ui";
-import { CompareForm, CompareView, SeasonPanel, TopDemand, useVerdict, type CompareResult, type Seasonality, type TopDemandData } from "./SeasonInsights";
+import { CompareForm, CompareView, SeasonPanel, useVerdict, type CompareResult, type Seasonality } from "./SeasonInsights";
+import { LastMonthTop, type LastMonthData } from "./LastMonth";
 import { WhenForm, WhenView, type WhenResult } from "./BestTime";
 import { del, errorMessage, get, post } from "../lib/api";
 import { fmtAxis, fmtDateTime, fmtMonthName, fmtNumber, fmtPct, timeAgo } from "../lib/format";
@@ -314,7 +315,7 @@ export default function MarketDemand() {
     queryFn: () => get<{ analysis: Analysis }>(`/market/${currentId}`).then((r) => r.analysis),
     enabled: Boolean(currentId),
   });
-  const top = useQuery({ queryKey: ["market-top"], queryFn: () => get<TopDemandData>("/market/top"), staleTime: 3600_000, retry: false });
+  const lastMonth = useQuery({ queryKey: ["market-last-month"], queryFn: () => get<LastMonthData>("/market/last-month"), staleTime: 3600_000, retry: false });
   const [mode, setMode] = useState<"when" | "single" | "compare">("when");
   const [query, setQuery] = useState(() => params.get("q") ?? "");
   const [range, setRange] = useState<Exclude<Range, "compare">>("today 12-m");
@@ -369,7 +370,7 @@ export default function MarketDemand() {
           {o && !o.configured && <IntegrationNotice service="trends" />}
           {mode === "when" ? (
             <>
-              <WhenForm countries={o?.countries ?? []} disabled={o?.configured === false} loading={when.isPending} onRun={(q, geo) => when.mutate({ query: q, geo })} />
+              <WhenForm key={params.get("q") ?? ""} initial={params.get("q") ?? undefined} countries={o?.countries ?? []} disabled={o?.configured === false} loading={when.isPending} onRun={(q, geo) => when.mutate({ query: q, geo })} />
               {when.error && <ErrorAlert error={when.error} />}
             </>
           ) : mode === "compare" ? (
@@ -454,12 +455,13 @@ export default function MarketDemand() {
           <ErrorAlert error={current.error} />
         ) : (
           <Card className="space-y-6 p-5 sm:p-6">
-            <TopDemand data={top.data} loading={top.isLoading} onAnalyse={(q) => {
-              setMode("single"); setQuery(q); setGeos(["UZ"]);
-              run.mutate({ query: q, geos: ["UZ"] });
+            <LastMonthTop data={lastMonth.data} loading={lastMonth.isLoading} onAnalyse={(q) => {
+              setMode("when");
+              when.mutate({ query: q, geo: "UZ" });
             }} />
-            {run.isPending && <p className="text-sm muted">{t("Analysing…")}</p>}
+            {(run.isPending || when.isPending) && <p className="text-sm muted">{t("Analysing…")}</p>}
             {run.error && <ErrorAlert error={run.error} />}
+            {when.error && <ErrorAlert error={when.error} />}
             <EmptyState icon={<Info className="h-6 w-6" />} title={t("World demand will appear here")}
               text={t("Enter a product, choose the world and the countries you sell in, and run the analysis. You will see where demand is growing and where it is falling.")} />
           </Card>

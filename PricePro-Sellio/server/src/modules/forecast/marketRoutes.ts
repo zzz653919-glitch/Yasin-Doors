@@ -6,6 +6,7 @@ import { currentUser, requireAuth, requireVerified } from "../../middleware/auth
 import { serviceLimiter } from "../../middleware/rateLimit.js";
 import * as market from "./market.js";
 import { topDemand } from "./topDemand.js";
+import { lastMonthTop } from "./topPeriods.js";
 import { trendsProvider } from "./trends.js";
 
 /** World / country demand (Google Trends search interest). */
@@ -38,6 +39,12 @@ marketRouter.post("/", requireVerified, serviceLimiter, async (req, res) => {
 /** Top 3 products with demand above their usual level right now (shared, refreshed weekly). */
 marketRouter.get("/top", async (_req, res) => {
   const data = await topDemand("UZ");
+  res.json(data ? { configured: true, ...data } : { configured: false });
+});
+
+/** Last calendar month: the watched products searched most and least in Uzbekistan (shared, cached daily). */
+marketRouter.get("/last-month", async (_req, res) => {
+  const data = await lastMonthTop("UZ");
   res.json(data ? { configured: true, ...data } : { configured: false });
 });
 

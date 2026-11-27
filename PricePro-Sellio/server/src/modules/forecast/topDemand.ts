@@ -56,8 +56,10 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 export function scoreItem(query: string, label: string, history: Point[], category?: Category): TopItem | null {
   if (history.length < 60 || history.every((p) => p.units === 0)) return null;
   const last4 = avg(history.slice(-4).map((p) => p.units));
-  const year = avg(history.slice(-52).map((p) => p.units));
-  if (year <= 0) return null;
+  const lastYear = history.slice(-52).map((p) => p.units);
+  const year = avg(lastYear);
+  // Too little search volume (mostly empty weeks, or a tiny average) turns one spike into "+1200%".
+  if (year < 2 || lastYear.filter((v) => v === 0).length > lastYear.length * 0.3) return null;
   const s = analyseSeasonality(history);
   return {
     query, label, category,
