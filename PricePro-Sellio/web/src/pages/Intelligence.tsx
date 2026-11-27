@@ -192,12 +192,7 @@ function TopTab() {
       </div>
       {q.isLoading ? <Loading text={t("Comparing the products on Google…")} /> : q.error ? <ErrorAlert error={q.error} /> : !d || !d.configured ? <IntegrationNotice service="trends" /> : (
         <>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2" data-testid="top-period">
-            <div data-testid="top-best"><Card className="h-full space-y-2 p-5">
-              <h3 className="flex items-center gap-2 font-semibold"><ArrowUpRight className="h-4 w-4 text-emerald-500" />{t(d.comparable ? "Sold best" : "Grew the most")}</h3>
-              <p className="text-xs muted">{d.comparable ? t("100 = the most searched product in this period; the others in comparison.") : t("Each product is measured on its own scale here, so only the change is comparable.")}</p>
-              <ol className="space-y-0.5">{d.mostWanted.slice(0, 5).map((i, k) => row(i, k, d.comparable ? "index" : "change", "good"))}</ol>
-            </Card></div>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3" data-testid="top-period">
             <div data-testid="top-worst"><Card className="h-full space-y-2 p-5">
               <h3 className="flex items-center gap-2 font-semibold"><ArrowDownRight className="h-4 w-4 text-rose-500" />{t(d.comparable ? "Sold least" : "Fell the most")}</h3>
               <p className="text-xs muted">{d.comparable ? t("The least searched of the watched products in this period.") : t("Each product is measured on its own scale here, so only the change is comparable.")}</p>
