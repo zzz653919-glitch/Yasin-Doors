@@ -26,6 +26,7 @@ type Concept = {
   title: string; summary: string; why: string; environment: string; atmosphere: string; accessories: string[];
   model: { use: boolean; age: "adult" | "child" | "none"; description: string; pose: string; styling: string };
   lighting: string; camera: string; composition: string; style: string; effects: string; scenePrompt: string;
+  styleFamily?: string; palette?: string;
   local: Partial<Record<"title" | "summary" | "why" | "environment" | "accessories" | "model" | "photography", string>>;
 };
 type Product = {
@@ -48,7 +49,7 @@ type Project = {
   photos: { uploadId: string; url: string }[]; cardGroups: string[]; imageCount: number; createdAt: string; updatedAt: string; items?: Item[];
   similar?: { id: string; name: string; originalUrl: string; conceptTitle: string } | null;
 };
-type Options = { imageAi: boolean; visionAi: boolean; counts: number[]; suggestions: string[] };
+type Options = { imageAi: boolean; visionAi: boolean; counts: number[]; suggestions: string[]; styles?: Record<string, string> };
 
 const AUDIENCE: Record<string, string> = { women: "Women", men: "Men", unisex: "Unisex", kids: "Kids", baby: "Baby", pets: "Pets", general: "Everyone" };
 const SEASON: Record<string, string> = { winter: "Winter", spring: "Spring", summer: "Summer", autumn: "Autumn", all: "All-season", uncertain: "Not clear" };
@@ -204,8 +205,8 @@ function ProductCard({ p, onPhoto, onAnalyse, busy, onMain, onScene, sceneBusy }
 }
 
 /** The AI's creative concept, explained before generating; can be replaced, fine-tuned or picked from history. */
-function ConceptCard({ p, onNew, busyNew, onPick, onSave, saving }: {
-  p: Project; onNew: () => void; busyNew: boolean; onPick: (id: string) => void; onSave: (edit: Partial<Concept>) => void; saving: boolean;
+function ConceptCard({ p, onNew, busyNew, onPick, onSave, saving, styles }: {
+  p: Project; onNew: () => void; busyNew: boolean; onPick: (id: string) => void; onSave: (edit: Partial<Concept>) => void; saving: boolean; styles: Record<string, string>;
 }) {
   const { t } = useI18n();
   const c = p.config.concept;
@@ -228,6 +229,7 @@ function ConceptCard({ p, onNew, busyNew, onPick, onSave, saving }: {
       </div>
       <div className="rounded-xl bg-gradient-to-br from-brand-50 to-violet-50 p-3 dark:from-brand-500/10 dark:to-violet-500/10">
         <p className="text-base font-bold" data-testid="scene-concept-title">{titleOf(c)}</p>
+        {c.styleFamily && styles[c.styleFamily] && <Badge tone="brand" className="mt-1">{t(styles[c.styleFamily])}</Badge>}
         <p className="mt-1 text-sm">{c.local.summary || c.summary}</p>
       </div>
       <div className="space-y-1.5">
@@ -348,10 +350,12 @@ export default function ScenesTab({ kind = "scene" }: { kind?: Kind }) {
   const wanted = ctl?.mode === "custom" ? ctl.instructions.trim() : "";
   // a new concept is designed first when the current one was made for other directions
   const redesign = Boolean(p?.config.concept && !p.config.concept.edited && p.config.concept.forInstructions !== wanted);
-  const textRequest = (count > 1 && variety === "concepts") || redesign;
+  // the concept on screen is used first if no photo was made with it yet; every other photo gets a fresh concept
+  const currentUsed = Boolean(p?.config.concept && (p.items ?? []).some((i) => i.concept?.id === p.config.concept!.id));
+  const textRequest = variety === "concepts" ? (redesign || currentUsed || count > 1) : redesign;
 
   const generate = useMutation({
-    mutationFn: () => post<{ items: Item[]; concepts: Concept[]; limitMessage: string | null; limitResetsAt: string | null }>(`/scenes/projects/${projectId}/generate`, { count, variety: count > 1 ? variety : "shots", ...(ctl ?? {}) }),
+    mutationFn: () => post<{ items: Item[]; concepts: Concept[]; limitMessage: string | null; limitResetsAt: string | null }>(`/scenes/projects/${projectId}/generate`, { count, variety, ...(ctl ?? {}) }),
     onSuccess: (r) => {
       setDirty(false); refresh();
       if (r.limitMessage) toast("error", `${t("Only {n} photos were started: the plan limit is used up.", { n: r.items.length })}${r.limitResetsAt ? ` ${renewsText(r.limitResetsAt, sub.data?.usage.timezone)}` : ""}`);
@@ -518,7 +522,7 @@ export default function ScenesTab({ kind = "scene" }: { kind?: Kind }) {
         <div className="space-y-5">
           <ProductCard p={p} onScene={() => toScene.mutate()} sceneBusy={toScene.isPending} busy={analyse.isPending} onAnalyse={() => analyse.mutate(undefined)} onPhoto={(f) => analyse.mutate(f)} onMain={(id) => id !== p.uploadId && mainPhoto.mutate(id)} />
           <div ref={conceptRef}>
-            <ConceptCard p={p} busyNew={newConcept.isPending} onNew={() => newConcept.mutate()} onPick={(id) => editConcept.mutate({ conceptId: id })}
+            <ConceptCard p={p} styles={o?.styles ?? {}} busyNew={newConcept.isPending} onNew={() => newConcept.mutate()} onPick={(id) => editConcept.mutate({ conceptId: id })}
               saving={editConcept.isPending} onSave={(c) => editConcept.mutate({ concept: c })} />
           </div>
           <Card className="space-y-4 p-4">
@@ -550,9 +554,9 @@ export default function ScenesTab({ kind = "scene" }: { kind?: Kind }) {
                     className={cx("flex-1 rounded-lg border py-1.5 text-sm font-bold transition", count === n ? "border-brand-500 bg-brand-600 text-white" : "border-slate-200 hover:border-brand-300 dark:border-slate-700")}>{n}</button>
                 ))}
               </div>
-              {count > 1 && (
+              {(
                 <div className="mt-2 grid grid-cols-2 gap-1.5" role="radiogroup" data-testid="scene-variety">
-                  {([["concepts", "Different concepts", "Each photo is a new idea"], ["shots", "One concept", "Different shots of the current idea"]] as const).map(([v, label, hint]) => (
+                  {([["concepts", "New look every time", "Each photo is a new campaign: style, setting, light, colours and pose"], ["shots", "Keep this concept", "More shots of the concept above"]] as const).map(([v, label, hint]) => (
                     <button key={v} type="button" role="radio" aria-checked={variety === v} onClick={() => setVariety(v)} data-variety={v}
                       className={cx("rounded-lg border p-2 text-left text-xs", variety === v ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10" : "border-slate-200 dark:border-slate-700")}>
                       <b className="block">{t(label)}</b><span className="muted">{t(hint)}</span>
@@ -613,6 +617,7 @@ export default function ScenesTab({ kind = "scene" }: { kind?: Kind }) {
                       </button>
                     )}
                     {g.id === "original" && <span className="absolute right-2 top-2 rounded-md bg-slate-900/80 px-1.5 py-0.5 text-[10px] font-bold text-white">{t("Original")}</span>}
+                    {it?.concept?.styleFamily && o?.styles?.[it.concept.styleFamily] && <span className="absolute right-2 top-2 rounded-md bg-slate-900/75 px-1.5 py-0.5 text-[10px] font-semibold text-white" data-testid="scene-style">{t(o.styles[it.concept.styleFamily])}</span>}
                     {it?.instructions && <span className="absolute bottom-2 left-2 max-w-[90%] truncate rounded-md bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700" title={it.instructions}>✎ {it.instructions}</span>}
                   </div>
                   <p className="truncate px-2 pt-2 text-xs font-semibold" title={g.label}>{g.label}</p>

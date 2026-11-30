@@ -29,6 +29,7 @@ import { features } from "../../config.js";
 import { completeJson, LANGUAGE_NAME } from "../../services/llm.js";
 import { assertWithinLimit, recordAiRequest } from "../../services/plans.js";
 import { createGeneration, getGeneration } from "../studio/service.js";
+import { FAMILY_KEYS, recentStyles, STYLE_FAMILIES, styleBrief, type StyleFamily } from "../../services/styleEngine.js";
 
 export const scenesRouter = Router();
 scenesRouter.use(requireAuth);
@@ -85,6 +86,8 @@ export type Concept = {
   environment: string; atmosphere: string; accessories: string[];
   model: { use: boolean; age: "adult" | "child" | "none"; description: string; pose: string; styling: string };
   lighting: string; camera: string; composition: string; style: string; effects: string;
+  /** Style family (Dynamic Creative Style Engine) and colour palette. */
+  styleFamily: StyleFamily | "other"; palette: string;
   /** A detailed scene description written by the AI for the image model. */
   scenePrompt: string;
   local: Partial<Record<(typeof CONCEPT_LOCAL)[number], string>>;
@@ -171,6 +174,8 @@ export function cleanConcept(raw: Record<string, unknown>, product: Product, for
     composition: str(raw.composition, 200),
     style: str(raw.style, 160),
     effects: str(raw.effects, 160),
+    styleFamily: oneOf(raw.styleFamily, [...FAMILY_KEYS, "other"] as const, "other"),
+    palette: str(raw.palette, 160),
     scenePrompt: str(raw.scenePrompt, 1500),
     local: localOf(raw.local, CONCEPT_LOCAL, ["summary", "why"]),
   };
@@ -186,7 +191,8 @@ Rules for every concept:
 - The product stays exactly as it is and is the clear, well-lit main subject; props complement it and never hide it.
 - "scenePrompt": 4–8 sentences for an image model describing the whole photograph — setting, surfaces, props, model and pose, light, camera and lens, composition, mood — and how the product (called "the product from the reference image") is presented. Never describe changes to the product itself.
 - When several concepts are asked for, make them genuinely different (different setting, atmosphere and composition), not small variations.
-- If the seller gives directions, follow them while you keep the creative responsibility.`;
+- If the seller gives directions, follow them while you keep the creative responsibility.
+DYNAMIC STYLE: every new image must look like a completely different professional campaign. Vary the style family, setting, camera angle and perspective, lighting and shadows, colour palette, composition, props and, with people, the model and pose. Style families: ${FAMILY_KEYS.map((f) => `${f} (${STYLE_FAMILIES[f].look})`).join("; ")}. Choose families that suit the product; never pick one only to be different if it does not suit it.`;
 
 const TRYON_RULES = `
 VIRTUAL TRY-ON: this is a try-on photo shoot. Decide whether the product is worn or carried on the body (clothing, shoes, socks, watches, bracelets, glasses, hats, caps, bags, jewellery, belts, scarves…). If it is, every concept shows a person wearing or carrying THIS product exactly where it belongs ("tryon.placement"), in a pose that shows it best; the rest of the outfit is simple and complementary and never competes with the product ("tryon.outfit"). If the product is not worn (furniture, food, electronics, cosmetics bottles…), set "tryon.wearable": false and explain why in "tryon.reason".`;
@@ -197,7 +203,7 @@ const PRODUCT_JSON = `"product": {"productName": "short generic name", "category
   "season": "winter|spring|summer|autumn|all|uncertain", "seasonConfidence": "high|medium|low", "notVisible": "what the photo does not show", "photoHasPerson": true|false}`;
 const CONCEPT_JSON = `{"title": "2–4 word concept name", "summary": "one or two sentences: the concept", "why": "why this suits the product", "environment": "", "atmosphere": "",
   "accessories": ["props / styling items"], "model": {"use": true|false, "age": "adult|child|none", "description": "", "pose": "", "styling": ""},
-  "lighting": "", "camera": "angle and lens", "composition": "", "style": "photography style", "effects": "special visual effects or empty", "scenePrompt": ""}`;
+  "lighting": "", "camera": "angle and lens", "composition": "", "style": "photography style", "styleFamily": "${FAMILY_KEYS.join("|")}|other", "palette": "colour palette", "effects": "special visual effects or empty", "scenePrompt": ""}`;
 
 async function userLanguage(userId: string) {
   return (await get<{ language: string }>("SELECT language FROM user_settings WHERE user_id = ?", userId))?.language ?? "en";
@@ -227,6 +233,7 @@ Return JSON only, in English: {${needProduct ? `${productJson},\n` : ""}"concept
     opts.previous ? `This is another photo of a product analysed before: ${JSON.stringify({ ...opts.previous, local: undefined })}. Update the analysis with what this photo shows.` : "",
     `Design ${opts.count} original advertising concept${opts.count > 1 ? "s, each clearly different from the others" : ""} for it.`,
     opts.avoid.length ? `Do not repeat these earlier concepts: ${opts.avoid.slice(0, 12).join("; ")}.` : "",
+    styleBrief([opts.product?.category, opts.product?.subcategory, opts.product?.productType, opts.product?.productName, opts.previous?.category, opts.previous?.productName].filter(Boolean).join(" "), await recentStyles(userId), opts.count),
     opts.instructions ? `The seller's directions: "${opts.instructions}".` : "Auto creative mode: decide everything yourself.",
     tryon && opts.modelPref && opts.modelPref !== "auto" ? `The seller wants ${opts.modelPref === "woman" ? "a woman" : "a man"} as the model (unless the product is for children).` : "",
     tryon && opts.product?.tryon ? `How it is worn: ${opts.product.tryon.placement}.` : "",
@@ -281,7 +288,8 @@ export function buildScenePrompt(p: Product, c: Concept, instructions: string, v
     c.lighting ? `Lighting: ${c.lighting}.` : "",
     c.camera ? `Camera: ${c.camera}.` : "",
     c.composition ? `Composition: ${c.composition}.` : "",
-    c.style ? `Photography style: ${c.style}.` : "",
+    c.style ? `Photography style: ${c.style}${c.styleFamily && c.styleFamily !== "other" ? ` (${STYLE_FAMILIES[c.styleFamily].name})` : ""}.` : "",
+    c.palette ? `Colour palette: ${c.palette}.` : "",
     c.effects ? `Visual effects: ${c.effects}.` : "",
     instructions ? `Seller's directions: ${instructions}.` : "",
     "The product is the main subject: sharp, fully visible, well lit. Realistic materials, light and shadows; high-end advertising quality. No text, captions, watermarks or borders. Logos and labels must not be distorted.",
@@ -386,7 +394,7 @@ const accepted = (c: Concept, cfg: Config): Concept => ({ ...c, forInstructions:
 
 // ---------------------------------------------------------------- API
 scenesRouter.get("/options", (_req, res) => {
-  res.json({ imageAi: features.imageGeneration, visionAi: features.llm, counts: COUNTS, ratios: Object.keys(RATIOS), qualities: ["low", "medium", "high"], suggestions: SUGGESTIONS });
+  res.json({ imageAi: features.imageGeneration, visionAi: features.llm, styles: Object.fromEntries(FAMILY_KEYS.map((f) => [f, STYLE_FAMILIES[f].name])), counts: COUNTS, ratios: Object.keys(RATIOS), qualities: ["low", "medium", "high"], suggestions: SUGGESTIONS });
 });
 
 scenesRouter.get("/projects", async (req, res) => {
@@ -426,12 +434,13 @@ scenesRouter.post("/projects", requireVerified, serviceLimiter, async (req, res)
   let p = await ownedProject(user.id, id);
   let started: Awaited<ReturnType<typeof startMany>> | null = null;
   try {
-    const r = await direct(user.id, up.id, { count: 1, instructions: b.instructions, avoid: [], kind: b.kind, modelPref: b.modelPref });
+    // Several photos at once: each gets its own concept, all designed in this one AI call.
+    const r = await direct(user.id, up.id, { count: Math.max(1, b.generate), instructions: b.instructions, avoid: [], kind: b.kind, modelPref: b.modelPref });
     await saveDirection(user.id, p, r, { setCurrent: true, rename: true });
     p = await ownedProject(user.id, id);
     if (b.generate > 0 && !(b.kind === "tryon" && r.product.tryon?.wearable === false)) {
       // The photos are counted in the plan; a limit reached here is shown, the analysis is kept.
-      try { started = await startMany(user.id, p, r.product, Array.from({ length: b.generate }, () => r.concepts[0]), configOf(p)); }
+      try { started = await startMany(user.id, p, r.product, Array.from({ length: b.generate }, (_, i) => r.concepts[i % r.concepts.length]), configOf(p), null); }
       catch (err) { if (!(err instanceof AppError && err.code === "LIMIT_REACHED")) throw err; started = { created: [], limitMessage: err.message, limitResetsAt: (err.details as { resetsAt?: string } | undefined)?.resetsAt ?? null }; }
     }
   } catch (err) {
@@ -591,7 +600,11 @@ async function startScene(userId: string, p: ProjectRow, product: Product, c: Co
   const prompt = buildScenePrompt(product, c, cfg.mode === "custom" ? cfg.instructions : "", variant, p.kind === "tryon");
   const g = await createGeneration(userId, {
     uploadId: p.upload_id, productName: product.productName, category: "Other", style: "auto", background: "auto",
-    settings: { size: RATIOS[cfg.ratio], quality: cfg.quality, lighting: "soft", instructions: `${p.kind === "tryon" ? "Virtual try-on" : "Smart scene"} · ${c.title}`, customPrompt: prompt },
+    settings: {
+      size: RATIOS[cfg.ratio], quality: cfg.quality, lighting: "soft", instructions: `${p.kind === "tryon" ? "Virtual try-on" : "Smart scene"} · ${c.title}`, customPrompt: prompt,
+      // remembered so the next images avoid this look
+      creativeStyle: { family: c.styleFamily, title: c.title, environment: c.environment, camera: c.camera, lighting: c.lighting, composition: c.composition, palette: c.palette, pose: c.model.use ? c.model.pose : undefined },
+    },
   });
   const row: ItemRow = {
     id: newId(), project_id: p.id, user_id: userId, generation_id: g.id as string,
@@ -638,7 +651,8 @@ scenesRouter.post("/projects/:id/generate", requireVerified, serviceLimiter, asy
   let p = await ownedProject(user.id, param(req, "id"));
   const b = parseBody(req, z.object({
     count: z.number().int().refine((n) => (COUNTS as readonly number[]).includes(n), "Choose 1, 2 or 4 photos").default(1),
-    variety: z.enum(["concepts", "shots"]).default("shots"),
+    /** "concepts" (default): every photo gets a fresh creative concept; "shots": shots of the current concept. */
+    variety: z.enum(["concepts", "shots"]).default("concepts"),
     mode: z.enum(["auto", "custom"]).optional(),
     instructions: z.string().trim().max(400).optional(),
     quality: z.enum(["low", "medium", "high"]).optional(),
@@ -653,9 +667,14 @@ scenesRouter.post("/projects/:id/generate", requireVerified, serviceLimiter, asy
   const wanted = cfg.mode === "custom" ? cfg.instructions : "";
   let concepts: Concept[];
   let designed: Concept[] = [];
-  if (b.variety === "concepts" && b.count > 1) {
-    designed = (await direct(user.id, p.upload_id, { product: s.product, count: b.count, instructions: wanted, avoid: avoidOf(p), kind: p.kind, modelPref: cfg.modelPref })).concepts;
-    concepts = Array.from({ length: b.count }, (_, i) => designed[i % designed.length]);
+  // A concept shown to the seller but not photographed yet is used first (they saw and accepted it).
+  const current = cfg.concept;
+  const unused = Boolean(current && (current.edited || current.forInstructions === wanted)
+    && !(await get("SELECT 1 FROM scene_items WHERE project_id = ? AND json_extract(config_json, '$.concept.id') = ?", p.id, current.id)));
+  if (b.variety === "concepts") {
+    const need = b.count - (unused ? 1 : 0);
+    if (need > 0) designed = (await direct(user.id, p.upload_id, { product: s.product, count: need, instructions: wanted, avoid: avoidOf(p), kind: p.kind, modelPref: cfg.modelPref })).concepts;
+    concepts = [...(unused ? [current!] : []), ...Array.from({ length: need }, (_, i) => designed[i % designed.length])];
   } else {
     let c = cfg.concept;
     if (!c || (!c.edited && c.forInstructions !== wanted)) {

@@ -131,16 +131,25 @@ test("API: creative director — concept, custom directions, different concepts,
     assert.equal(s.config.mode, "custom");
     assert.equal(s.config.concept.forInstructions, "Make it more luxurious");
     assert.match(prompts.at(-1)!, /Seller's directions: Make it more luxurious/);
-    // the same directions again: no new concept needed
+    // "same look": another shot of the current concept, no new AI concept
     const before = sent.length;
-    await client.post(`/api/scenes/projects/${p.id}/generate`, { count: 1 });
+    await client.post(`/api/scenes/projects/${p.id}/generate`, { count: 1, variety: "shots" });
     assert.equal(sent.length, before, "the concept already follows the directions");
     s = await settle(client, p.id);
+    // by default every new photo gets a fresh concept that avoids the recent looks
+    const fresh = await client.post(`/api/scenes/projects/${p.id}/generate`, { count: 1 });
+    assert.equal(sent.length, before + 1, "a fresh concept was designed");
+    assert.notEqual(fresh.data.items[0].concept.title, s.config.concept.title);
+    assert.match(sent.at(-1)!.text, /Style families you may use now/);
+    assert.match(sent.at(-1)!.text, /recent images looked like this/);
+    s = await settle(client, p.id);
+    await run("DELETE FROM scene_items WHERE id = ?", fresh.data.items[0].id);
+    s = (await client.get(`/api/scenes/projects/${p.id}`)).data.project;
 
     // a new concept on request, fine-tuning by hand, and choosing an earlier one
     const nc = await client.post(`/api/scenes/projects/${p.id}/concepts`, { count: 1 });
     assert.equal(nc.status, 200, JSON.stringify(nc.data));
-    assert.equal(nc.data.project.config.concept.title, "Paper Volcano Studio");
+    assert.equal(nc.data.project.config.concept.title, "Treehouse Club");
     const ed = await client.patch(`/api/scenes/projects/${p.id}`, { concept: { environment: "my garden", accessories: ["kite"], model: { use: false, description: "", pose: "", styling: "" } } });
     assert.equal(ed.data.project.config.concept.environment, "my garden");
     assert.equal(ed.data.project.config.concept.model.age, "none");
@@ -151,7 +160,7 @@ test("API: creative director — concept, custom directions, different concepts,
     assert.equal(useIt.data.project.config.concept.title, "Dino Expedition");
     assert.equal(useIt.data.project.config.concept.forInstructions, "Make it more luxurious", "a concept picked by hand is not redesigned");
     const n0 = sent.length;
-    await client.post(`/api/scenes/projects/${p.id}/generate`, { count: 1 });
+    await client.post(`/api/scenes/projects/${p.id}/generate`, { count: 1, variety: "shots" });
     assert.equal(sent.length, n0);
     await settle(client, p.id);
     assert.equal((await client.patch(`/api/scenes/projects/${p.id}`, { conceptId: "11111111-2222-4333-8444-555555555555" })).status, 400);
@@ -260,7 +269,8 @@ test("API: virtual try-on — worn-product detection, model choice, automatic ph
     assert.match(prompts[0], /plain navy shirt/);
     assert.match(prompts[0], /THE PRODUCT MUST STAY EXACTLY THE SAME/);
     assert.match(prompts[0], /An adult model: an adult woman/);
-    assert.match(prompts[1], /Shot 2/);
+    assert.match(texts[0], /Design 2 original advertising concepts/, "each automatic photo gets its own concept, in the same AI call");
+    assert.doesNotMatch(prompts[1], /Shot 2/);
     // switching to a man updates the current concept
     const man = await client.patch(`/api/scenes/projects/${p.id}`, { modelPref: "man" });
     assert.match(man.data.project.config.concept.model.description, /adult man/);
