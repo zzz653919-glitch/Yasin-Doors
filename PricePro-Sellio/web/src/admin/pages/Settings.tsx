@@ -75,7 +75,7 @@ function TwoFactor() {
 }
 
 type S = { registrationOpen: boolean; maintenance: { enabled: boolean; message: string }; requireAdmin2fa: boolean; accountEmails: boolean; defaultTimezone: string; manualPayment: { enabled: boolean; cardNumber: string; cardholder: string; bank: string; cardType: string; uzsPerUsd: number }; ai: { imageModel: string | null; textProvider: "gemini" | "openai" | null; openaiTextModel: string | null; geminiModel: string | null }; marketplaceSpecs?: Record<string, Partial<Spec>> };
-type Spec = { label: string; ratio: "1:1" | "3:4" | "4:5" | "2:3"; background: string; fill: number; shadow: "none" | "soft"; modelPhotos: boolean; size: string };
+type Spec = { label: string; ratio: "1:1" | "3:4" | "4:5" | "2:3"; background: string; fill: number; shadow: "none" | "soft"; modelPhotos: boolean; plainMain?: boolean; size: string };
 type Sys = { platform: string; database: { ok: boolean; driver: string; error: string | null }; storage: { ok: boolean; driver: string }; email: { ok: boolean; settings: unknown }; integrations: { name: string; configured: boolean; envVar: string; lastSuccess: string | null; lastFailure: string | null }[] };
 
 function PlatformSettings() {
@@ -120,8 +120,8 @@ function PlatformSettings() {
               {Object.keys(defaults).map((k) => {
                 const v = specOf(k);
                 return (
-                  <div key={k} className="grid grid-cols-2 items-end gap-2 rounded-lg bg-slate-50 p-2 text-xs sm:grid-cols-6 dark:bg-slate-800/50" data-platform={k}>
-                    <p className="col-span-2 font-semibold sm:col-span-1">{t(v.label)}<span className="block font-normal muted">{v.size}</span></p>
+                  <div key={k} className="grid grid-cols-1 items-end gap-2 rounded-lg bg-slate-50 p-2 text-xs min-[400px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 dark:bg-slate-800/50" data-platform={k}>
+                    <p className="font-semibold min-[400px]:col-span-2 md:col-span-3 xl:col-span-1">{t(v.label)}<span className="block font-normal muted">{v.size}</span></p>
                     <label className="space-y-0.5"><span className="muted">{t("Ratio")}</span>
                       <Select value={v.ratio} onChange={(e) => spec(k, { ratio: e.target.value as Spec["ratio"] })} options={["1:1", "3:4", "4:5", "2:3"].map((r) => ({ value: r, label: r }))} /></label>
                     <label className="space-y-0.5"><span className="muted">{t("Background")}</span>
@@ -130,7 +130,10 @@ function PlatformSettings() {
                       <Input type="number" min={50} max={95} value={v.fill} onChange={(e) => spec(k, { fill: Math.max(50, Math.min(95, Number(e.target.value) || 85)) })} /></label>
                     <label className="space-y-0.5"><span className="muted">{t("Shadow")}</span>
                       <Select value={v.shadow} onChange={(e) => spec(k, { shadow: e.target.value as Spec["shadow"] })} options={[{ value: "soft", label: t("soft shadow") }, { value: "none", label: t("no shadow") }]} /></label>
-                    <label className="flex items-center gap-1.5 pb-2"><input type="checkbox" className="accent-brand-600" checked={v.modelPhotos} onChange={(e) => spec(k, { modelPhotos: e.target.checked })} />{t("Model photos allowed")}</label>
+                    <div className="space-y-1 pb-1">
+                      <label className="flex items-center gap-1.5"><input type="checkbox" className="accent-brand-600" checked={v.modelPhotos} onChange={(e) => spec(k, { modelPhotos: e.target.checked })} />{t("Model photos allowed")}</label>
+                      <label className="flex items-center gap-1.5" title={t("On: the first image is the product on the plain background above. Off: the AI designs its background too.")}><input type="checkbox" className="accent-brand-600" checked={Boolean(v.plainMain)} onChange={(e) => spec(k, { plainMain: e.target.checked })} data-testid="spec-plain-main" />{t("Main image on a plain background")}</label>
+                    </div>
                   </div>
                 );
               })}

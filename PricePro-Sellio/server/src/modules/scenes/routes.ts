@@ -31,6 +31,7 @@ import { assertWithinLimit, recordAiRequest } from "../../services/plans.js";
 import { createGeneration, getGeneration } from "../studio/service.js";
 import { FAMILY_KEYS, PREMIUM_FAMILIES, recentStyles, STYLE_FAMILIES, styleBrief, type StyleFamily } from "../../services/styleEngine.js";
 import { colourName, marketSpec, marketSpecs, type MarketSpec } from "../../services/marketplaceSpecs.js";
+import { CARD_ICONS } from "../cards/routes.js";
 
 export const scenesRouter = Router();
 scenesRouter.use(requireAuth);
@@ -41,7 +42,7 @@ const RATIOS = { "1:1": "square", "2:3": "portrait", "3:2": "landscape" } as con
 const COUNTS = [1, 2, 4] as const;
 /** Optional directions the seller can add with one click (Custom mode); free text is allowed too. */
 const SUGGESTIONS = ["Make it more luxurious", "Use a natural outdoor environment", "Create a winter atmosphere", "Use a human model", "No human model", "Make the background minimal", "Make it bright and playful", "Make it cinematic and dramatic"];
-const PRODUCT_LOCAL = ["productName", "category", "style", "intendedUse", "notVisible"] as const;
+const PRODUCT_LOCAL = ["productName", "category", "productType", "colors", "style", "intendedUse", "notVisible"] as const;
 const CONCEPT_LOCAL = ["title", "summary", "why", "environment", "accessories", "model", "photography"] as const;
 
 export type Product = {
@@ -53,11 +54,48 @@ export type Product = {
   local: Partial<Record<(typeof PRODUCT_LOCAL)[number], string>>;
   /** Virtual try-on only: whether and how the product is worn. */
   tryon?: TryOn;
+  /** Product information for the description and the cards, written in the seller's language. */
+  info?: ProductInfo;
 };
+
+/**
+ * What the AI could tell from the photo, for the cards and the description (seller language). `sure: false` marks
+ * a reasonable guess that must not be shown as a fact; `unknown` lists what the photo cannot tell (price, size…).
+ */
+export type ProductInfo = {
+  brand: string; description: string;
+  facts: { label: string; value: string; sure: boolean }[];
+  benefits: { text: string; icon: string }[];
+  unknown: string[];
+};
+/** Product data the seller entered or corrected; it always wins over the AI's analysis. */
+export type Details = {
+  name?: string; brand?: string; material?: string; size?: string; description?: string;
+  price?: number; oldPrice?: number; currency?: (typeof CURRENCIES)[number];
+  specs?: { label: string; value: string }[];
+  /** Labels of AI facts the seller removed as wrong. */
+  hidden?: string[];
+};
+export const CURRENCIES = ["UZS", "USD", "RUB", "KZT", "EUR"] as const;
+export const detailsSchema = z.object({
+  name: z.string().trim().max(120).optional(), brand: z.string().trim().max(60).optional(),
+  material: z.string().trim().max(120).optional(), size: z.string().trim().max(120).optional(),
+  description: z.string().trim().max(1500).optional(),
+  price: z.number().positive().max(1e12).optional(), oldPrice: z.number().positive().max(1e12).optional(),
+  currency: z.enum(CURRENCIES).optional(),
+  specs: z.array(z.object({ label: z.string().trim().min(1).max(40), value: z.string().trim().min(1).max(80) })).max(12).optional(),
+  hidden: z.array(z.string().trim().max(60)).max(30).optional(),
+});
+/** The information blocks a card can show; the AI picks 1–3 per image so the card is never crowded. */
+export const CARD_BLOCKS = ["price", "material", "features", "benefits", "specs"] as const;
 
 /** Where a wearable product goes on the body. */
 export const SLOTS = ["top", "bottom", "dress", "outerwear", "full_outfit", "footwear", "socks", "wrist", "eyewear", "headwear", "bag", "neck", "ears", "fingers", "belt", "scarf", "other"] as const;
-export type TryOn = { wearable: boolean; slot: (typeof SLOTS)[number]; placement: string; outfit: string; reason: string; local: { placement?: string; reason?: string } };
+export type TryOn = {
+  wearable: boolean; slot: (typeof SLOTS)[number]; placement: string; outfit: string; reason: string; local: { placement?: string; reason?: string };
+  /** The AI's judgement: does showing it worn by a person present THIS product best (marketplace photos follow it)? */
+  onModel?: boolean;
+};
 /** How much of the model the photo shows, so the product is clearly visible where it is worn. */
 const FRAMING: Record<TryOn["slot"], string> = {
   top: "waist-up to full-body framing; the whole garment visible, front facing or three-quarter",
@@ -85,10 +123,21 @@ export type Concept = {
   forInstructions: string;
   title: string; summary: string; why: string;
   environment: string; atmosphere: string; accessories: string[];
-  model: { use: boolean; age: "adult" | "child" | "none"; description: string; pose: string; styling: string };
+  model: { use: boolean; age: "adult" | "child" | "none"; description: string; pose: string; styling: string;
+    /** How the person presents the product (the AI decides): worn, held, used or presented. */
+    interaction?: Interaction };
   lighting: string; camera: string; composition: string; style: string; effects: string;
   /** Style family (Dynamic Creative Style Engine) and colour palette. */
   styleFamily: StyleFamily | "other"; palette: string;
+  /** Design plan details: hex palette, where the product sits, the card headline and its typography. */
+  colors?: string[]; productPosition?: string;
+  typography?: { headline: string; font: string; placement: "top" | "bottom" | "left" | "right" | "none"; color: string;
+    /** Up to 3 short feature highlights for the card, only what the photo supports (seller language). */
+    features?: string[] };
+  /** Marketplace mode: the image's job in the listing ("main" follows the platform's main-image rules). */
+  listingRole?: "main" | "lifestyle" | "detail" | "feature";
+  /** Which product information this image's card shows (the AI decides; never all at once). */
+  cardInfo?: (typeof CARD_BLOCKS)[number][];
   /** A detailed scene description written by the AI for the image model. */
   scenePrompt: string;
   local: Partial<Record<(typeof CONCEPT_LOCAL)[number], string>>;
@@ -99,8 +148,13 @@ export type Concept = {
 };
 
 export type ModelPref = "auto" | "woman" | "man";
-export type StudioMode = "premium" | "creative" | "marketplace";
-export const STUDIO_MODES = ["premium", "creative", "marketplace"] as const;
+/** "auto": the universal studio — the AI decides presentation, people, scenes and the cards (one workflow). */
+export type StudioMode = "auto" | "premium" | "creative" | "marketplace";
+export const STUDIO_MODES = ["auto", "premium", "creative", "marketplace"] as const;
+/** Modes that make a set of listing images and cards for a platform. */
+export const isListing = (m: StudioMode | undefined) => m === "marketplace" || m === "auto";
+export const INTERACTIONS = ["wearing", "holding", "using", "presenting", "none"] as const;
+export type Interaction = (typeof INTERACTIONS)[number];
 export type Config = {
   mode: "auto" | "custom"; instructions: string; quality: "low" | "medium" | "high"; ratio: keyof typeof RATIOS; concept: Concept | null; modelPref?: ModelPref;
   /** Premium, Creative or Marketplace images. */
@@ -109,6 +163,8 @@ export type Config = {
   platform?: string;
   /** Smart scene: "auto" = wearable products are shown on a model (virtual try-on) when the mode allows it. */
   tryon?: "auto" | "off";
+  /** Product data from the seller (name, price, material, specs…): used in the plans, the images and the cards. */
+  details?: Details;
 };
 type Stored = { product: Product; concepts: Concept[] };
 
@@ -141,13 +197,24 @@ export function cleanProduct(raw: Record<string, unknown>): Product {
     photoHasPerson: raw.photoHasPerson === true,
     local: localOf(raw.local, PRODUCT_LOCAL, ["notVisible"]),
     ...(raw.tryon && typeof raw.tryon === "object" ? { tryon: cleanTryOn(raw.tryon as Record<string, unknown>) } : {}),
+    ...(raw.info && typeof raw.info === "object" ? { info: cleanInfo(raw.info as Record<string, unknown>) } : {}),
   };
+}
+
+const ICON_SET = new Set<string>(CARD_ICONS);
+export function cleanInfo(i: Record<string, unknown>): ProductInfo {
+  const facts = (Array.isArray(i.facts) ? i.facts : []).filter((f): f is Record<string, unknown> => Boolean(f) && typeof f === "object")
+    .map((f) => ({ label: str(f.label, 40), value: str(f.value, 80), sure: f.sure !== false && f.sure !== "false" })).filter((f) => f.label && f.value).slice(0, 10);
+  const benefits = (Array.isArray(i.benefits) ? i.benefits : []).filter((b): b is Record<string, unknown> => Boolean(b) && typeof b === "object")
+    .map((b) => ({ text: str(b.text, 60), icon: ICON_SET.has(String(b.icon)) ? String(b.icon) : "check" })).filter((b) => b.text).slice(0, 4);
+  return { brand: str(i.brand, 60), description: str(i.description, 1200), facts, benefits, unknown: list(i.unknown, 8, 60) };
 }
 
 export function cleanTryOn(t: Record<string, unknown>): TryOn {
   const slot = oneOf(t.slot, SLOTS, "other");
   return {
     wearable: t.wearable === true || t.wearable === "true",
+    onModel: t.onModel === undefined ? undefined : t.onModel === true || t.onModel === "true",
     slot, placement: str(t.placement, 300), outfit: str(t.outfit, 300), reason: str(t.reason, 300),
     local: localOf(t.local, ["placement", "reason"] as const, ["placement", "reason"]),
   };
@@ -163,6 +230,15 @@ export function wornBy(c: Concept, p: Product, pref: ModelPref = "auto"): Concep
   const description = who && !new RegExp(pref === "woman" ? "\\b(woman|female|girl)\\b" : "\\b(man|male)\\b", "i").test(c.model.description)
     ? `${who}${c.model.description ? `, ${c.model.description.replace(/^(an? )?(adult )?(woman|man|female|male|person|model)[, ]*/i, "")}` : ""}` : c.model.description;
   return { ...c, model: { ...c.model, use: true, age: child ? "child" : "adult", description } };
+}
+
+/** Fonts the card editor has (the AI picks the headline font from these). */
+export const CARD_FONTS = ["Montserrat", "Playfair Display", "Inter", "Oswald", "Nunito", "Rubik", "Poppins", "Raleway", "Cormorant Garamond", "Bebas Neue", "DM Serif Display", "Bodoni Moda", "Archivo Black", "Anton", "Plus Jakarta Sans"] as const;
+function cleanTypography(v: unknown): Concept["typography"] {
+  const t = (v ?? {}) as Record<string, unknown>;
+  const font = CARD_FONTS.find((f) => f.toLowerCase() === String(t.font ?? "").trim().toLowerCase()) ?? "Montserrat";
+  const color = typeof t.color === "string" && /^#[0-9a-fA-F]{6}$/.test(t.color.trim()) ? t.color.trim().toUpperCase() : "#111111";
+  return { headline: str(t.headline, 60), font, placement: oneOf(t.placement, ["top", "bottom", "left", "right", "none"] as const, "top"), color, features: list(t.features, 3, 40) };
 }
 
 /** Makes a concept from the model safe and complete. A child model only for children's products. */
@@ -181,7 +257,8 @@ export function cleanConcept(raw: Record<string, unknown>, product: Product, for
     environment: str(raw.environment, 300),
     atmosphere: str(raw.atmosphere, 200),
     accessories: list(raw.accessories, 6, 80),
-    model: { use, age, description: use ? str(m.description, 200) : "", pose: use ? str(m.pose, 160) : "", styling: use ? str(m.styling, 200) : "" },
+    model: { use, age, description: use ? str(m.description, 200) : "", pose: use ? str(m.pose, 160) : "", styling: use ? str(m.styling, 200) : "",
+      interaction: use ? oneOf(m.interaction, INTERACTIONS.filter((x) => x !== "none"), product.tryon?.wearable ? "wearing" : "holding") : "none" },
     lighting: str(raw.lighting, 200),
     camera: str(raw.camera, 160),
     composition: str(raw.composition, 200),
@@ -189,6 +266,11 @@ export function cleanConcept(raw: Record<string, unknown>, product: Product, for
     effects: str(raw.effects, 160),
     styleFamily: oneOf(raw.styleFamily, [...FAMILY_KEYS, "other"] as const, "other"),
     palette: str(raw.palette, 160),
+    colors: (Array.isArray(raw.colors) ? raw.colors : []).filter((x): x is string => typeof x === "string" && /^#[0-9a-fA-F]{6}$/.test(x.trim())).map((x) => x.trim().toUpperCase()).slice(0, 6),
+    productPosition: str(raw.productPosition, 160),
+    typography: cleanTypography(raw.typography),
+    listingRole: oneOf(raw.listingRole, ["main", "lifestyle", "detail", "feature"] as const, "lifestyle"),
+    cardInfo: [...new Set((Array.isArray(raw.cardInfo) ? raw.cardInfo : []).map((x) => String(x).trim().toLowerCase()))].filter((x): x is (typeof CARD_BLOCKS)[number] => (CARD_BLOCKS as readonly string[]).includes(x)).slice(0, 3),
     scenePrompt: str(raw.scenePrompt, 1500),
     local: localOf(raw.local, CONCEPT_LOCAL, ["summary", "why"]),
   };
@@ -196,6 +278,7 @@ export function cleanConcept(raw: Record<string, unknown>, product: Product, for
 
 const DIRECTOR_SYSTEM = `You are an award-winning creative director, art director, commercial product photographer and stylist.
 First understand the product in the photo (the item being sold — not the person or background around it). Describe only what you can see; never invent brand names, materials or features.
+ACCURACY: never invent a price, discount, material, composition, dimensions, weight, volume, ingredients or technical specifications from a photo. A material or property you only guess is marked "sure": false; what the photo cannot tell goes into "info.unknown". Data the seller provides is authoritative: use it as given and never contradict or extend it.
 Then INVENT original advertising concepts for THIS product. There is no list of backgrounds, props or seasons to choose from: imagine the scene yourself, as a top agency would for a campaign.
 Rules for every concept:
 - Every element must have a reason connected to this product's type, materials, colours, style, use and audience. Do not use a generic studio backdrop unless it truly is the best idea. Do not add flowers, snow, neon, luxury decor or a human model to products they do not suit.
@@ -209,21 +292,57 @@ DYNAMIC STYLE: every new image must look like a completely different professiona
 
 const TRYON_RULES = `
 VIRTUAL TRY-ON: this is a try-on photo shoot. Decide whether the product is worn or carried on the body (clothing, shoes, socks, watches, bracelets, glasses, hats, caps, bags, jewellery, belts, scarves…). If it is, every concept shows a person wearing or carrying THIS product exactly where it belongs ("tryon.placement"), in a pose that shows it best; the rest of the outfit is simple and complementary and never competes with the product ("tryon.outfit"). If the product is not worn (furniture, food, electronics, cosmetics bottles…), set "tryon.wearable": false and explain why in "tryon.reason".`;
-const MODE_RULES: Record<Exclude<StudioMode, "marketplace">, string> = {
+/** AI photo: the AI decides how to present the product — worn by a person, alone, in a lifestyle setting or another scene. */
+const PRESENT_RULES = `
+PRESENTATION: decide yourself, for each concept, how THIS product is shown best: worn or carried by a suitable person, the product alone, in a lifestyle setting, or another fitting advertising scene. Base it on the actual product: clothing is usually best worn; shoes, bags, watches, glasses and jewellery may be worn or shown as a product scene, whichever suits this item; perfume gets a premium product scene; electronics a fitting technology setting; furniture a realistic interior; food an appetising scene. When a person wears or carries it, it is exactly this product where it belongs ("tryon.placement"), and the rest of the outfit never competes with it ("tryon.outfit"). Set "tryon.onModel" to whether a person shows this product best. When a concept uses a person, set "model.interaction": "wearing" (only for products worn on the body), "holding" (carried or held in the hands — e.g. a bag, perfume, a phone), "using" (in use, e.g. headphones on, a tool in action) or "presenting" (shown towards the camera).`;
+
+/** Marketplace mode: the AI designs listing images within the platform's rules (no fixed template). */
+function marketRules(spec: MarketSpec, withMain = true) {
+  if (!withMain) return `
+MARKETPLACE MODE for ${spec.label}: design images that sell this product in a ${spec.label} listing, deciding everything yourself from the actual product. Platform rules for every image: format ${spec.ratio}; the product fills about ${spec.fill}% of the frame, fully visible, sharp, true to its real colours and proportions; no watermarks, borders, price tags or text drawn in the image (the headline in "typography" is added later as editable text, so leave calm space for it where you place it).
+The listing already has its MAIN image on a plain background, so do NOT design another plain or empty background: every concept is another selling image ("listingRole": "lifestyle", "detail" or "feature") with its own designed environment, background colour palette, light, camera angle, composition and decorative elements chosen for THIS product; each clearly different from the others and from the earlier concepts, the product always the clear, fully visible hero.`;
+  return `
+MARKETPLACE MODE for ${spec.label}: design images that sell this product in a ${spec.label} listing, deciding everything yourself from the actual product. Platform rules for every image: format ${spec.ratio}; the product fills about ${spec.fill}% of the frame, fully visible, sharp, true to its real colours and proportions; no watermarks, borders, price tags or text drawn in the image (the headline in "typography" is added later as editable text, so leave calm space for it where you place it).
+The FIRST concept is the MAIN listing image ("listingRole": "main"): a clean ${colourName(spec.background)} (${spec.background}) background, ${spec.shadow === "soft" ? "a soft natural shadow" : "no shadow"}, the product ${spec.modelPhotos ? "alone or worn by a model if that shows it best" : "alone (no models on this platform)"}, nothing else in the frame.
+Any further concepts are other selling images of the same listing ("lifestyle", "detail" or "feature"): choose a fitting environment, background, colour palette, light, camera angle, composition and decorative elements for THIS product; each clearly different from the others, the product always the clear, fully visible hero.`;
+}
+
+/** The universal studio: the AI designs a whole listing — hero card image, people when they help, scenes — for the platform. */
+function universalRules(spec: MarketSpec, withMain = true) {
+  const base = `
+UNIVERSAL PRODUCT STUDIO for ${spec.label}: you are the creative director, photographer, stylist and card designer in one. From the actual product decide everything yourself — no template: whether a person helps (wearing, holding, using or presenting it) or the product is best alone, the environment, background, palette, light, camera, composition, decorative elements and the card's typography. Platform rules for every image: format ${spec.ratio}; the product (or the product on the model) is the clear hero, fully visible, sharp, true to its real colours and proportions; no watermarks, borders, price tags or text drawn in the image — the headline and feature highlights in "typography" are added later as editable card text, so leave calm space where you place them.${spec.modelPhotos ? "" : " This platform does not allow people in its images: no person in any concept."}
+Do not give every product the same plain white background: design backgrounds that suit THIS product (a clean studio colour or gradient, a fitting surface, a simple set or a real environment) and differ between the concepts.`;
+  if (!withMain) return `${base}
+The listing already has its main image, so every concept is another selling image ("listingRole": "lifestyle", "detail" or "feature"), each clearly different from the others and from the earlier concepts.`;
+  return `${base}
+The FIRST concept is the main card image ("listingRole": "main"): ${spec.plainMain
+    ? `the platform requires a clean ${colourName(spec.background)} (${spec.background}) background with nothing else in the frame, ${spec.shadow === "soft" ? "a soft natural shadow" : "no shadow"}`
+    : "the most attractive, uncluttered presentation of the product — a designed background that suits it, the product large and centred"}${spec.modelPhotos ? "; shown on or with a person only if that sells it best" : ""}.
+Further concepts are other selling images: "lifestyle" (in a real setting or in use, with a person when that helps), "detail" (close-up of real visible details) or "feature" (a composition with space for the feature highlights).`;
+}
+
+const MODE_RULES: Record<"premium" | "creative", string> = {
   premium: `
 PREMIUM MODE: design luxury, high-end commercial concepts only. Colour palette limited to black, white, gold, beige, champagne and ivory (plus the product's own colours). Elegant luxury sets: polished marble or travertine, velvet, silk, brushed brass or gold, smoked glass, sculpted stone pedestals, mirror reflections. Professional studio lighting with sculpted highlights, cinematic shadows and refined reflections. Sophisticated, minimal, balanced compositions with few, refined props. Between images vary the set, surface, camera and light while staying premium.`,
   creative: `
 CREATIVE MODE: act as an independent creative director. Invent unique advertising ideas: unexpected but relevant settings, experimental camera angles and perspectives, creative lighting and compositions, complementary props you choose yourself, and a different atmosphere every time. Never repeat recent designs.`,
 };
 
-const TRYON_JSON = `{"wearable": true|false, "slot": "${SLOTS.join("|")}", "placement": "exactly how and where it is worn, e.g. worn on the left wrist, dial facing out", "outfit": "complementary clothing that does not compete", "reason": "one sentence LOCAL"}`;
+const TRYON_JSON = `{"wearable": true|false, "slot": "${SLOTS.join("|")}", "placement": "exactly how and where it is worn, e.g. worn on the left wrist, dial facing out", "outfit": "complementary clothing that does not compete", "reason": "one sentence LOCAL", "onModel": true|false}`;
 
+const INFO_JSON = `{"brand": "only if a brand name or logo is clearly readable, else empty", "description": "3–5 sentences in the SELLER language for the product page: what it is, what it is made of (only if known), what makes it useful, its important characteristics, who or what it suits and its practical advantages — specific to THIS product, no generic filler, no invented facts",
+    "facts": [{"label": "4–8 characteristics: always the product type, category and colour, then what matters for this category; label in the SELLER language, chosen for this category (e.g. clothing: material, colour, style, season; shoes: type, material, sole; electronics: device type, functions; furniture: type, material, design; perfume: product type, packaging; food: product type)", "value": "", "sure": true|false}],
+    "benefits": [{"text": "2–6 word advantage supported by the photo or seller data (SELLER language)", "icon": "${CARD_ICONS.join("|")}"}],
+    "unknown": ["what cannot be determined from the photo, in the SELLER language (e.g. price, dimensions, exact material)"]}`;
 const PRODUCT_JSON = `"product": {"productName": "short generic name", "category": "", "subcategory": "", "productType": "", "colors": [""], "shape": "", "materials": ["only if visible or obvious"], "texture": "", "style": "",
   "visibleDetails": ["prints, logos, text, hardware… exactly as seen"], "intendedUse": "", "audience": "women|men|unisex|kids|baby|pets|general",
-  "season": "winter|spring|summer|autumn|all|uncertain", "seasonConfidence": "high|medium|low", "notVisible": "what the photo does not show", "photoHasPerson": true|false}`;
+  "season": "winter|spring|summer|autumn|all|uncertain", "seasonConfidence": "high|medium|low", "notVisible": "what the photo does not show", "photoHasPerson": true|false,
+  "info": ${INFO_JSON}}`;
 const CONCEPT_JSON = `{"title": "2–4 word concept name", "summary": "one or two sentences: the concept", "why": "why this suits the product", "environment": "", "atmosphere": "",
-  "accessories": ["props / styling items"], "model": {"use": true|false, "age": "adult|child|none", "description": "", "pose": "", "styling": ""},
-  "lighting": "", "camera": "angle and lens", "composition": "", "style": "photography style", "styleFamily": "${FAMILY_KEYS.join("|")}|other", "palette": "colour palette", "effects": "special visual effects or empty", "scenePrompt": ""}`;
+  "accessories": ["props / styling items"], "model": {"use": true|false, "age": "adult|child|none", "description": "", "pose": "", "styling": "", "interaction": "wearing|holding|using|presenting|none"},
+  "lighting": "", "camera": "angle and lens", "composition": "", "style": "photography style", "styleFamily": "${FAMILY_KEYS.join("|")}|other", "palette": "colour palette", "colors": ["#RRGGBB", "3–5 hex colours of the palette"], "productPosition": "where and how large the product sits in the frame", "effects": "special visual effects or empty",
+  "typography": {"headline": "a 2–5 word selling headline for the card (in the SELLER language), only supported facts, or empty", "font": "${CARD_FONTS.join("|")}", "placement": "top|bottom|left|right|none", "color": "#RRGGBB readable on the background", "features": ["0–3 feature highlights of 1–4 words (SELLER language), only what the photo shows or the analysis supports"]},
+  "listingRole": "main|lifestyle|detail|feature", "cardInfo": ["1–3 of: price (only when the seller gave a price), material (only when known), features, benefits, specs — the information that deserves attention on THIS image's card; different images may show different information"], "scenePrompt": ""}`;
 
 async function userLanguage(userId: string) {
   return (await get<{ language: string }>("SELECT language FROM user_settings WHERE user_id = ?", userId))?.language ?? "en";
@@ -236,8 +355,14 @@ async function userLanguage(userId: string) {
 export async function direct(userId: string, uploadId: string, opts: {
   product?: Product | null; previous?: Product | null; count: number; instructions: string; avoid: string[]; kind?: Kind; modelPref?: ModelPref;
   studioMode?: StudioMode;
+  /** Marketplace mode: the platform's image rules. */
+  market?: MarketSpec;
+  /** Marketplace mode: whether the first concept is the main (plain background) image; false when the project already has one. */
+  withMain?: boolean;
   /** "always": virtual try-on project; "auto": wearable products are shown worn; "off": no try-on. */
   tryonMode?: "always" | "auto" | "off";
+  /** Product data from the seller (authoritative). */
+  details?: Details;
 }): Promise<Stored> {
   const tryonMode = opts.tryonMode ?? (opts.kind === "tryon" ? "always" : "off");
   const tryon = tryonMode !== "off";
@@ -247,14 +372,17 @@ export async function direct(userId: string, uploadId: string, opts: {
   const up = await getOwnedUpload(userId, uploadId);
   const lang = await userLanguage(userId);
   const needProduct = !opts.product;
+  // a product analysed before product information existed: ask for it now (same call)
+  const needInfo = !needProduct && !opts.product?.info;
   const conceptLocal = CONCEPT_LOCAL.map((k) => `"${k}": ""`).join(", ");
   const productLocal = PRODUCT_LOCAL.map((k) => `"${k}": ""`).join(", ");
   const langName = LANGUAGE_NAME[lang] ?? "English";
   let productJson = lang === "en" ? PRODUCT_JSON : PRODUCT_JSON.replace(/}$/, `, "local": {${productLocal}} (these texts in ${langName}, for the seller)}`);
   // The try-on assessment is always made: every mode decides whether the product is shown worn.
   productJson = productJson.replace(/}$/, `, "tryon": ${TRYON_JSON.replace("LOCAL", lang === "en" ? "" : `, "local": {"placement": "", "reason": ""} (in ${langName})`)}}`);
-  const system = `${DIRECTOR_SYSTEM}${studioMode !== "marketplace" ? MODE_RULES[studioMode] : ""}${tryon ? TRYON_RULES : ""}
-Return JSON only, in English: {${needProduct ? `${productJson},\n` : ""}"concepts": [${opts.count} × ${CONCEPT_JSON}]}`
+  const system = `${DIRECTOR_SYSTEM}${studioMode === "auto" ? universalRules(opts.market ?? marketSpec(undefined), opts.withMain !== false) : studioMode === "marketplace" ? marketRules(opts.market ?? marketSpec(undefined), opts.withMain !== false) : MODE_RULES[studioMode]}${tryonMode === "always" ? TRYON_RULES : tryonMode === "auto" ? PRESENT_RULES : ""}
+The SELLER language for "typography.headline" is ${langName}.
+Return JSON only, in English: {${needProduct ? `${productJson},\n` : needInfo ? `"productInfo": ${INFO_JSON},\n` : ""}"concepts": [${opts.count} × ${CONCEPT_JSON}]}`
     + (lang === "en" ? "" : `\nIn every concept also add "local": {${conceptLocal}} written in ${LANGUAGE_NAME[lang] ?? "English"} for the seller ("model": the person decision in one short phrase, "photography": light, camera and style in one short phrase).`);
   const parts = [
     opts.product ? `The product (already analysed): ${JSON.stringify({ ...opts.product, local: undefined })}.` : "",
@@ -265,74 +393,113 @@ Return JSON only, in English: {${needProduct ? `${productJson},\n` : ""}"concept
     opts.instructions ? `The seller's directions: "${opts.instructions}".` : "Auto creative mode: decide everything yourself.",
     tryon && opts.modelPref && opts.modelPref !== "auto" ? `The seller wants ${opts.modelPref === "woman" ? "a woman" : "a man"} as the model (unless the product is for children).` : "",
     tryon && opts.product?.tryon ? `How it is worn: ${opts.product.tryon.placement}.` : "",
+    sellerData(opts.details),
   ].filter(Boolean).join("\n");
   const raw = await completeJson<Record<string, unknown>>({
-    system, prefer: "openai", maxTokens: 1800 + 1100 * opts.count,
+    system, prefer: "openai", maxTokens: 2800 + 1200 * opts.count,
     messages: [{ role: "user", content: parts, images: [{ mime: up.mime, data: await readUpload(up) }] }],
   });
   const rawProduct = (raw.product ?? {}) as Record<string, unknown>;
-  const product = opts.product ?? cleanProduct(rawProduct);
+  // the information object is sometimes returned next to "product" instead of inside it: keep it either way
+  const rawInfo = [rawProduct.info, raw.info, raw.productInfo].find((x) => x && typeof x === "object") as Record<string, unknown> | undefined;
+  const product = opts.product
+    ? (needInfo && rawInfo ? { ...opts.product, info: cleanInfo(rawInfo) } : opts.product)
+    : cleanProduct({ ...rawProduct, ...(rawInfo ? { info: rawInfo } : {}) });
   const concepts = (Array.isArray(raw.concepts) ? raw.concepts : raw.concept ? [raw.concept] : [])
     .filter((c): c is Record<string, unknown> => Boolean(c) && typeof c === "object")
     .slice(0, opts.count)
     .map((c) => cleanConcept(c, product, opts.instructions))
     .map((c) => ({ ...c, mode: studioMode }))
-    .map((c) => ((tryonMode === "always" ? product.tryon?.wearable !== false : tryonMode === "auto" && product.tryon?.wearable === true) ? wornBy(c, product, opts.modelPref) : c))
+    // Marketplace: at most one main image — the first concept, and only when one is wanted.
+    .map((c, i) => (isListing(studioMode) && c.listingRole === "main" && (opts.withMain === false || i > 0) ? { ...c, listingRole: "lifestyle" as const } : c))
+    // Try-on projects always show the product worn; otherwise the AI's own choice is kept (and a person wearing
+    // a wearable product gets the try-on rules: the model choice, a child for children's products).
+    .map((c) => ((tryonMode === "always" ? product.tryon?.wearable !== false : tryonMode === "auto" && product.tryon?.wearable === true && c.model.use) ? wornBy(c, product, opts.modelPref) : c))
     .filter((c) => c.scenePrompt || c.environment);
   if (!concepts.length) throw new AppError(502, "UPSTREAM_ERROR", "The AI returned no usable creative concept. Try again.", { service: "llm" });
   await recordAiRequest(userId, "scene_concepts");
   return { product, concepts };
 }
 
+/** Drops empty values; the previous price only counts when it is higher than the price. */
+export function tidyDetails(d: z.infer<typeof detailsSchema>): Details {
+  const out: Details = {};
+  for (const k of ["name", "brand", "material", "size", "description"] as const) if (d[k]) out[k] = d[k];
+  if (d.price) { out.price = d.price; out.currency = d.currency ?? "UZS"; if (d.oldPrice && d.oldPrice > d.price) out.oldPrice = d.oldPrice; }
+  if (d.specs?.length) out.specs = d.specs;
+  if (d.hidden?.length) out.hidden = d.hidden;
+  return out;
+}
+
+/** The seller's product data for the AI (stage 1) — authoritative; also says whether a price exists for the cards. */
+export function sellerData(d: Details | undefined) {
+  const facts = [
+    d?.name && `name: ${d.name}`, d?.brand && `brand: ${d.brand}`, d?.material && `material: ${d.material}`, d?.size && `size / dimensions: ${d.size}`,
+    ...(d?.specs ?? []).map((x) => `${x.label}: ${x.value}`),
+    d?.price ? `price: ${d.price} ${d.currency ?? ""}`.trim() : "", d?.oldPrice && d.price && d.oldPrice > d.price ? `previous price: ${d.oldPrice} ${d.currency ?? ""}`.trim() : "",
+    d?.description && `seller's description: ${d.description}`,
+    d?.hidden?.length && `the seller marked these as wrong — do not use them: ${d.hidden.join(", ")}`,
+  ].filter(Boolean);
+  return `${facts.length ? `Seller-provided product data (authoritative; use it as given, never contradict or extend it): ${facts.join("; ")}.` : "The seller has not provided product data."} ${d?.price ? "A price is available for the cards." : "No price is available: never use \"price\" in cardInfo and never mention a price or discount."}`;
+}
+/** The seller's facts the image model must respect (material, size, brand). */
+const sellerFacts = (d: Details | undefined) => [d?.material && `material: ${d.material}`, d?.size && `size: ${d.size}`, d?.brand && `brand: ${d.brand}`].filter(Boolean).join("; ");
+/** What the analysis is sure about (type, colour…), so the image keeps the real product's look; never drawn as text. */
+const knownFacts = (p: Product, d: Details | undefined) => {
+  const hidden = new Set((d?.hidden ?? []).map((x) => x.toLowerCase()));
+  return (p.info?.facts ?? []).filter((f) => f.sure && !hidden.has(f.label.toLowerCase())).slice(0, 8).map((f) => `${f.label}: ${f.value}`).join("; ");
+};
+
 /** Stage 2 prompt: the AI's scene, wrapped in fixed product-identity rules. */
-const MODE_IMAGE: Record<Exclude<StudioMode, "marketplace">, string> = {
+const MODE_IMAGE: Record<"premium" | "creative", string> = {
   premium: "PREMIUM MODE — a luxury, high-end commercial photograph: an elegant luxury set; colour palette limited to black, white, gold, beige, champagne and ivory plus the product's own colours; professional studio lighting with sculpted highlights; cinematic shadows and refined reflections; a sophisticated, balanced composition with few, refined props; flawless high-end finish.",
   creative: "CREATIVE MODE — an original, unexpected but relevant advertising idea with creative lighting, an experimental camera angle and a distinctive atmosphere; every element supports the product.",
 };
 const MARKET_ANGLES = ["front view, straight on at the product's height", "three-quarter view from the front left", "side view (or back view for clothing and bags)", "close-up of the most important detail, still on the same plain background"];
 
-/** Marketplace mode: a clean listing photo that follows the platform's image rules. */
-export function buildMarketplacePrompt(p: Product, c: Concept, spec: MarketSpec, person: boolean, variant = 0) {
+/** Stage 2 prompt in Marketplace mode: the AI's design plan within the platform's rules. */
+export function buildMarketplacePrompt(p: Product, c: Concept, spec: MarketSpec, person: boolean, variant = 0, seller?: Details) {
   const product = [p.productName, p.productType && `(${p.productType})`].filter(Boolean).join(" ");
   const details = [p.colors.length ? `colours: ${p.colors.join(", ")}` : "", p.materials.length ? `materials: ${p.materials.join(", ")}` : "", p.visibleDetails.length ? `details: ${p.visibleDetails.join("; ")}` : ""].filter(Boolean).join("; ");
   const crop = spec.ratio !== "1:1" && spec.ratio !== "2:3";
   const child = p.audience === "kids" || p.audience === "baby";
+  const main = c.listingRole === "main";
+  // Marketplace mode keeps the platform's plain main image; the universal studio only when the platform requires it.
+  const plain = main && (c.mode !== "auto" || spec.plainMain);
+  const how = c.model.interaction && c.model.interaction !== "none" ? c.model.interaction : "wearing";
+  const texts = [c.typography?.headline ? "a headline" : "", c.typography?.features?.length ? "feature highlights" : ""].filter(Boolean).join(" and ");
+  const panels = (c.cardInfo ?? []).some((b) => b === "price" || b === "benefits" || b === "specs");
+  const space = texts && c.typography!.placement !== "none"
+    ? ` Leave calm empty space at the ${c.typography!.placement} for ${texts} (added later as card text; draw no text).${panels ? ` Also keep the ${c.typography!.placement === "bottom" ? "top" : "bottom"} corners free of important product details: small price and information panels go there.` : ""}`
+    : "";
+  const personWho = `${child ? "a child model of a suitable age, fully and modestly dressed, natural catalogue pose" : "an adult model"}${c.model.description ? ` (${c.model.description})` : ""}`;
+  const personRule = "A new, fictional person — never copy any person from the reference photo. Correct anatomy, natural hands and fingers.";
   return [
-    `Professional e-commerce marketplace product photo for ${spec.label} of the product in the reference image: ${product}${details ? ` — ${details}` : ""}.`,
+    `Professional e-commerce ${main ? "main listing" : "listing"} image for ${spec.label} of the product in the reference image: ${product}${details ? ` — ${details}` : ""}.`,
+    sellerFacts(seller) ? `Seller's product data (true; keep the product consistent with it): ${sellerFacts(seller)}.` : "",
+    knownFacts(p, seller) ? `Identified product facts (keep the product consistent with them; draw no text): ${knownFacts(p, seller)}.` : "",
     "THE PRODUCT MUST STAY EXACTLY THE SAME as in the reference image: the same shape, proportions, colours, print and pattern, logos, text, labels, materials and every visible detail. Do not redesign, simplify, recolour or replace it, and do not add features it does not have.",
-    `Background: a seamless, perfectly even ${colourName(spec.background)} background (${spec.background}) filling the whole frame — no gradient, no texture, no room, no scene, no props, no decorations.`,
-    person
-      ? `Shown worn: ${child ? "a child model of a suitable age, fully and modestly dressed, natural catalogue pose" : "an adult model"} wearing the product ${p.tryon?.placement || "as it is meant to be worn"}, standing naturally on the same plain background; plain neutral styling${p.tryon?.outfit ? ` (${p.tryon.outfit})` : ""} that does not compete with the product. A new, fictional person — never copy any person from the reference photo. Natural fit, correct anatomy.`
-      : "The product alone: no person, no hands, no mannequin visible (clothing shown with an invisible-mannequin / ghost look that keeps its 3D shape; shoes as a pair; accessories neatly presented).",
-    `Framing: the product centred and filling about ${spec.fill}% of the image's longer side, even margins on all sides, the whole product visible and nothing cropped.${crop ? ` Leave extra plain background above and below — the image will be cropped to ${spec.ratio}.` : ""}`,
-    `Lighting: soft, even, colour-accurate studio lighting; true-to-life colours and materials; ${spec.shadow === "soft" ? "a soft natural contact shadow directly under the product" : "no shadow and no reflection"}.`,
-    `Camera: ${MARKET_ANGLES[variant % MARKET_ANGLES.length]}; no lens distortion; accurate proportions and scale.`,
-    "No text, captions, price tags, badges, watermarks, borders, frames, collages or extra items; no logos other than those on the product. Sharp, high-resolution commercial product photography.",
+    `Design concept "${c.title}": ${c.summary}`,
+    p.notVisible ? `The reference does not show: ${p.notVisible}. Keep those parts simple and consistent with the visible design — do not invent details for them.` : "",
+    plain
+      ? `Background: a seamless, perfectly even ${colourName(spec.background)} background (${spec.background}) filling the whole frame — no scene and no props.`
+      : [main ? "The main card image: an uncluttered composition, the product large and clearly the hero." : "", c.scenePrompt, c.environment && `Setting: ${c.environment}.`, c.atmosphere && `Atmosphere: ${c.atmosphere}.`, c.accessories.length ? `Decorative elements (few, complementary, never covering the product): ${c.accessories.join(", ")}.` : ""].filter(Boolean).join("\n"),
+    c.palette || c.colors?.length ? `Colour palette: ${[c.palette, c.colors?.join(", ")].filter(Boolean).join(" — ")}.` : "",
+    person && how === "wearing"
+      ? `Shown worn: ${personWho} wearing the product ${p.tryon?.placement || "as it is meant to be worn"}${c.model.pose ? `, ${c.model.pose}` : ""}; styling that does not compete with the product${p.tryon?.outfit ? ` (${p.tryon.outfit})` : ""}. It is exactly this item, not a similar one: natural fit, drape and folds that follow the body. ${personRule}`
+      : person
+        ? `Shown with a person: ${personWho} ${how === "holding" ? "naturally holding or carrying" : how === "using" ? "using" : "presenting"} the product${c.model.pose ? `, ${c.model.pose}` : ""}; the hands never cover its front, logo or main details, and it keeps its real size relative to the person. ${personRule}`
+        : main ? "The product alone: no person, no hands, no mannequin visible (clothing with an invisible-mannequin look that keeps its 3D shape; shoes as a pair)." : "",
+    `Product position: ${c.productPosition || "centred"}, filling about ${spec.fill}% of the image's longer side, the whole product visible and nothing cropped.${crop ? ` Keep extra space above and below — the image will be cropped to ${spec.ratio}.` : ""}${space}`,
+    `Lighting: ${c.lighting || "soft, even, colour-accurate studio lighting"}; true-to-life colours and materials${plain ? `; ${spec.shadow === "soft" ? "a soft natural contact shadow directly under the product" : "no shadow and no reflection"}` : ""}.`,
+    `Camera: ${c.camera || "straight on at the product's height"}${variant > 0 ? `; this shot: ${MARKET_ANGLES[variant % MARKET_ANGLES.length]}` : ""}; no lens distortion; accurate proportions and scale.`,
+    c.composition ? `Composition: ${c.composition}.` : "",
+    "No text, captions, price tags, badges, watermarks, borders, frames or collages; no logos other than those on the product. Sharp, high-resolution commercial product photography.",
     c.forInstructions ? `Seller's directions (only if they do not break the marketplace rules): ${c.forInstructions}.` : "",
   ].filter(Boolean).join("\n");
 }
 
-/** The fixed concept of Marketplace mode (no AI text request), explained in the seller's language. */
-export function marketplaceConcept(p: Product, spec: MarketSpec, platform: string, person: boolean, lang: string, instructions: string): Concept {
-  const L = {
-    uz: { title: `${spec.label} uchun e'lon rasmi`, summary: `Toza ${spec.background} fon, mahsulot markazda va kadrning ~${spec.fill}% qismini egallaydi, ortiqcha bezaksiz — platforma talablari bo'yicha.`, why: "Marketplace'da xaridor mahsulotni aniq ko'rishi kerak: toza fon, haqiqiy ranglar va to'g'ri proporsiyalar.", environment: `Bir tekis ${spec.background} fon`, accessories: "Yo'q", model: person ? "Model kiygan holda, oddiy fonda" : "Odamsiz, faqat mahsulot", photography: `Yumshoq tekis studiya yorug'ligi · ${spec.ratio} · ${spec.shadow === "soft" ? "yengil soya" : "soyasiz"}` },
-    ru: { title: `Фото для ${spec.label}`, summary: `Чистый фон ${spec.background}, товар по центру и занимает ~${spec.fill}% кадра, без лишнего декора — по правилам площадки.`, why: "На маркетплейсе покупатель должен ясно видеть товар: чистый фон, верные цвета и пропорции.", environment: `Ровный фон ${spec.background}`, accessories: "Нет", model: person ? "На модели, на простом фоне" : "Без человека, только товар", photography: `Мягкий ровный студийный свет · ${spec.ratio} · ${spec.shadow === "soft" ? "лёгкая тень" : "без тени"}` },
-  }[lang as "uz" | "ru"];
-  const c: Concept = {
-    id: newId(), createdAt: nowIso(), forInstructions: instructions, mode: "marketplace", platform,
-    title: `${spec.label} listing photo`,
-    summary: `A clean ${colourName(spec.background)} background, the product centred and filling about ${spec.fill}% of the frame, no decoration — following the platform's image rules.`,
-    why: "On a marketplace the buyer must see the product clearly: a clean background, true colours and accurate proportions.",
-    environment: `seamless ${spec.background} background`, atmosphere: "clean and neutral", accessories: [],
-    model: { use: false, age: "none", description: "", pose: "", styling: "" },
-    lighting: "soft even colour-accurate studio lighting", camera: "straight on, no distortion", composition: `centred, ~${spec.fill}% fill, even margins`,
-    style: "e-commerce catalogue photography", effects: "", styleFamily: "minimal", palette: spec.background, scenePrompt: "",
-    local: L ?? {},
-  };
-  return person ? wornBy({ ...c, model: { ...c.model, pose: "standing naturally, facing the camera", styling: p.tryon?.outfit ?? "" } }, p) : c;
-}
-
-export function buildScenePrompt(p: Product, c: Concept, instructions: string, variant = 0, tryon = false) {
+export function buildScenePrompt(p: Product, c: Concept, instructions: string, variant = 0, tryon = false, seller?: Details) {
   const product = [p.productName, p.productType && `(${p.productType})`].filter(Boolean).join(" ");
   const details = [
     p.colors.length ? `colours: ${p.colors.join(", ")}` : "",
@@ -346,6 +513,8 @@ export function buildScenePrompt(p: Product, c: Concept, instructions: string, v
       : `An adult model${c.model.description ? `: ${c.model.description}` : ""}.`;
   return [
     `Professional commercial advertising photograph of the product in the reference image: ${product}${details ? ` — ${details}` : ""}.`,
+    sellerFacts(seller) ? `Seller's product data (true; keep the product consistent with it): ${sellerFacts(seller)}.` : "",
+    knownFacts(p, seller) ? `Identified product facts (keep the product consistent with them; draw no text): ${knownFacts(p, seller)}.` : "",
     "THE PRODUCT MUST STAY EXACTLY THE SAME as in the reference image: the same shape, proportions, colours, print and pattern, logos, text, labels, materials, stitching and every visible detail. Do not redesign, simplify, recolour or replace it with a similar item, and do not add features it does not have.",
     p.notVisible ? `The reference does not show: ${p.notVisible}. Keep those parts simple and consistent with the visible design.` : "",
     tryon && p.tryon?.wearable ? [
@@ -354,7 +523,7 @@ export function buildScenePrompt(p: Product, c: Concept, instructions: string, v
       p.tryon.outfit ? `Rest of the outfit (simple, complementary, never covering or competing with the product): ${p.tryon.outfit}.` : "",
       `Framing: ${FRAMING[p.tryon.slot]}.`,
     ].filter(Boolean).join("\n") : "",
-    c.mode && c.mode !== "marketplace" ? MODE_IMAGE[c.mode] : "",
+    c.mode === "premium" || c.mode === "creative" ? MODE_IMAGE[c.mode] : "",
     `Creative concept "${c.title}": ${c.summary}`,
     c.scenePrompt,
     c.environment ? `Setting: ${c.environment}.` : "",
@@ -383,28 +552,39 @@ const DEFAULT_CONFIG: Config = { mode: "auto", instructions: "", quality: "mediu
 
 /** How a project uses virtual try-on: always (try-on projects), automatically for wearable products, or not. */
 const tryonModeOf = (kind: Kind, cfg: Config): "always" | "auto" | "off" =>
-  kind === "tryon" ? "always" : cfg.tryon === "off" || (cfg.studioMode === "marketplace" && !marketSpec(cfg.platform).modelPhotos) ? "off" : "auto";
+  kind === "tryon" ? "always" : cfg.tryon === "off" || (isListing(cfg.studioMode) && !marketSpec(cfg.platform).modelPhotos) ? "off" : "auto";
 /** Whether this product is shown on a person in this project. */
-function personFor(kind: Kind, cfg: Config, p: Product) {
-  const m = tryonModeOf(kind, cfg);
-  return m === "always" ? p.tryon?.wearable !== false : m === "auto" && p.tryon?.wearable === true;
-}
 /** A concept still matches the settings (mode, marketplace, directions) unless the seller edited it by hand. */
 const matches = (c: Concept | null | undefined, cfg: Config, wanted: string): c is Concept =>
-  Boolean(c) && (c!.edited || (c!.forInstructions === wanted && (c!.mode ?? "creative") === (cfg.studioMode ?? "creative") && (cfg.studioMode !== "marketplace" || c!.platform === cfg.platform)));
+  Boolean(c) && (c!.edited || (c!.forInstructions === wanted && (c!.mode ?? "creative") === (cfg.studioMode ?? "creative") && (!isListing(cfg.studioMode) || c!.platform === cfg.platform)));
 
 /**
- * The concept design step for the project's mode: Premium and Creative ask the AI creative director; Marketplace
- * builds the platform's listing concept itself (the AI is only asked to analyse a product it does not know yet).
+ * Stage 1 for every mode: the AI (vision) analyses the product and designs the concepts — for Marketplace mode
+ * within the chosen platform's image rules.
  */
-async function design(userId: string, uploadId: string, kind: Kind, cfg: Config, opts: { product?: Product | null; previous?: Product | null; count: number; avoid: string[] }): Promise<Stored> {
+/** Whether the project already has a main (plain background) marketplace image for this platform that did not fail. */
+async function hasMainImage(projectId: string, platform: string | undefined) {
+  return Boolean(await get(
+    `SELECT 1 FROM scene_items i LEFT JOIN generations g ON g.id = i.generation_id
+     WHERE i.project_id = ? AND json_extract(i.config_json, '$.concept.listingRole') = 'main'
+       AND COALESCE(json_extract(i.config_json, '$.concept.platform'), 'uzum') = ? AND COALESCE(g.status, 'failed') <> 'failed'`,
+    projectId, platform ?? "uzum"));
+}
+
+async function design(userId: string, uploadId: string, kind: Kind, cfg: Config, opts: {
+  product?: Product | null; previous?: Product | null; count: number; avoid: string[];
+  /** The project: in Marketplace mode a second main image is not designed when it already has one. */
+  projectId?: string; withMain?: boolean;
+}): Promise<Stored> {
   const studioMode = cfg.studioMode ?? "creative";
   const instructions = cfg.mode === "custom" ? cfg.instructions : "";
-  const base = { instructions, kind, modelPref: cfg.modelPref, studioMode, tryonMode: tryonModeOf(kind, cfg) };
-  if (studioMode !== "marketplace") return direct(userId, uploadId, { ...opts, ...base });
-  const product = opts.product ?? (await direct(userId, uploadId, { previous: opts.previous, count: 1, avoid: [], ...base })).product;
-  const platform = cfg.platform ?? "uzum";
-  return { product, concepts: [marketplaceConcept(product, marketSpec(platform), platform, personFor(kind, cfg, product), await userLanguage(userId), instructions)] };
+  const market = isListing(studioMode);
+  const withMain = market && opts.withMain !== false && !(opts.projectId && await hasMainImage(opts.projectId, cfg.platform));
+  const r = await direct(userId, uploadId, {
+    ...opts, instructions, kind, modelPref: cfg.modelPref, studioMode, tryonMode: tryonModeOf(kind, cfg), details: cfg.details,
+    ...(market ? { market: marketSpec(cfg.platform), withMain } : {}),
+  });
+  return market ? { ...r, concepts: r.concepts.map((c) => ({ ...c, platform: cfg.platform ?? "uzum" })) } : r;
 }
 /** The My Projects type and title prefix of each kind. */
 const PROJECT_TYPE = { scene: "scene_project", tryon: "tryon_project" } as const;
@@ -437,8 +617,8 @@ async function serializeItem(userId: string, i: ItemRow) {
     const g = await getGeneration(userId, i.generation_id);
     gen = { status: g.status, resultUrl: g.resultUrl, resultUploadId: g.resultUploadId, error: g.error };
   } catch { /* removed from the history */ }
-  const c = safeJson<{ concept?: Concept; instructions?: string; quality?: string; ratio?: string }>(i.config_json, {});
-  return { id: i.id, generationId: i.generation_id, concept: c.concept ?? null, instructions: c.instructions ?? "", quality: c.quality ?? null, ratio: c.ratio ?? null, prompt: i.prompt, createdAt: i.created_at, ...gen };
+  const c = safeJson<{ concept?: Concept; instructions?: string; quality?: string; ratio?: string; favorite?: boolean }>(i.config_json, {});
+  return { id: i.id, generationId: i.generation_id, favorite: Boolean(c.favorite), concept: c.concept ?? null, instructions: c.instructions ?? "", quality: c.quality ?? null, ratio: c.ratio ?? null, prompt: i.prompt, createdAt: i.created_at, ...gen };
 }
 
 /** An earlier project of the same kind of product, whose concept can be reused. */
@@ -502,8 +682,11 @@ scenesRouter.get("/options", (_req, res) => {
 
 scenesRouter.get("/projects", async (req, res) => {
   const user = currentUser(req);
-  const kind = req.query.kind === "tryon" ? "tryon" : "scene";
-  const rows = await all<ProjectRow>("SELECT * FROM scene_projects WHERE user_id = ? AND kind = ? ORDER BY updated_at DESC LIMIT 100", user.id, kind);
+  // "all": AI photo lists smart-scene and earlier try-on projects together
+  const kind = req.query.kind === "tryon" ? "tryon" : req.query.kind === "all" ? null : "scene";
+  const rows = kind
+    ? await all<ProjectRow>("SELECT * FROM scene_projects WHERE user_id = ? AND kind = ? ORDER BY updated_at DESC LIMIT 100", user.id, kind)
+    : await all<ProjectRow>("SELECT * FROM scene_projects WHERE user_id = ? ORDER BY updated_at DESC LIMIT 100", user.id);
   res.json({ items: await Promise.all(rows.map((p) => serializeProject(user.id, p, false))) });
 });
 
@@ -522,6 +705,8 @@ scenesRouter.post("/projects", requireVerified, serviceLimiter, async (req, res)
     studioMode: z.enum(STUDIO_MODES).default("creative"),
     platform: z.string().refine((k) => k in marketSpecs(), "Unknown marketplace").default("uzum"),
     tryon: z.enum(["auto", "off"]).default("auto"),
+    /** Optional product data from the seller (name, price, material…), used from the first plan on. */
+    details: detailsSchema.optional(),
     generate: z.number().int().refine((n) => n === 0 || (COUNTS as readonly number[]).includes(n), "Choose 1, 2 or 4 photos").default(0),
     quality: z.enum(["low", "medium", "high"]).default("medium"),
     ratio: z.enum(Object.keys(RATIOS) as [keyof typeof RATIOS, ...(keyof typeof RATIOS)[]]).optional(),
@@ -533,7 +718,7 @@ scenesRouter.post("/projects", requireVerified, serviceLimiter, async (req, res)
   const id = newId(), now = nowIso();
   const name = (up.original_name ?? "").replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").trim().slice(0, 120) || "Product";
   // Try-on photos are portrait by default: a person fits better.
-  const config: Config = { ...DEFAULT_CONFIG, mode: b.instructions ? "custom" : "auto", instructions: b.instructions, modelPref: b.modelPref, quality: b.quality, ratio: b.ratio ?? (b.kind === "tryon" ? "2:3" : "1:1"), studioMode: b.studioMode, platform: b.platform, tryon: b.tryon };
+  const config: Config = { ...DEFAULT_CONFIG, mode: b.instructions ? "custom" : "auto", instructions: b.instructions, modelPref: b.modelPref, quality: b.quality, ratio: b.ratio ?? (b.kind === "tryon" ? "2:3" : "1:1"), studioMode: b.studioMode, platform: b.platform, tryon: b.tryon, ...(b.details ? { details: tidyDetails(b.details) } : {}) };
   await run("INSERT INTO scene_projects (id,user_id,kind,name,upload_id,config_json,settings_json,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
     id, user.id, b.kind, name, up.id, JSON.stringify(config), JSON.stringify({ photos: [up.id] }), now, now);
   await run("INSERT OR IGNORE INTO projects (id,user_id,type,ref_id,title,created_at,updated_at) VALUES (?,?,?,?,?,?,?)", newId(), user.id, PROJECT_TYPE[b.kind], id, `${TITLE[b.kind]} — ${name}`, now, now);
@@ -546,9 +731,8 @@ scenesRouter.post("/projects", requireVerified, serviceLimiter, async (req, res)
     p = await ownedProject(user.id, id);
     if (b.generate > 0 && !(b.kind === "tryon" && r.product.tryon?.wearable === false)) {
       // The photos are counted in the plan; a limit reached here is shown, the analysis is kept.
-      // Marketplace photos are shots of one listing concept (different angles); the other modes use a concept each.
-      const market = config.studioMode === "marketplace";
-      try { started = await startMany(user.id, p, r.product, Array.from({ length: b.generate }, (_, i) => r.concepts[i % r.concepts.length]), configOf(p), market ? 0 : null); }
+      // Each photo is its own concept, all designed in the one AI call above.
+      try { started = await startMany(user.id, p, r.product, Array.from({ length: b.generate }, (_, i) => r.concepts[i % r.concepts.length]), configOf(p), null); }
       catch (err) { if (!(err instanceof AppError && err.code === "LIMIT_REACHED")) throw err; started = { created: [], limitMessage: err.message, limitResetsAt: (err.details as { resetsAt?: string } | undefined)?.resetsAt ?? null }; }
     }
   } catch (err) {
@@ -573,7 +757,7 @@ scenesRouter.post("/projects/:id/analyze", requireVerified, serviceLimiter, asyn
   const p = await ownedProject(user.id, param(req, "id"));
   const cfg = configOf(p);
   try {
-    const r = await design(user.id, p.upload_id, p.kind, cfg, { count: 1, avoid: avoidOf(p) });
+    const r = await design(user.id, p.upload_id, p.kind, cfg, { count: 1, avoid: avoidOf(p), projectId: p.id });
     await saveDirection(user.id, p, r, { setCurrent: true, rename: !stored(p) });
   } catch (err) { await keepError(p, err); }
   res.json({ project: await serializeProject(user.id, await ownedProject(user.id, p.id)) });
@@ -590,7 +774,7 @@ scenesRouter.post("/projects/:id/concepts", requireVerified, serviceLimiter, asy
   const mode = b.mode ?? cfg.mode, instructions = b.instructions ?? cfg.instructions;
   await run("UPDATE scene_projects SET config_json = ? WHERE id = ?", JSON.stringify({ ...cfg, mode, instructions }), p.id);
   const fresh = await ownedProject(user.id, p.id);
-  const r = await design(user.id, p.upload_id, p.kind, { ...cfg, mode, instructions }, { product: s.product, count: b.count, avoid: avoidOf(p) });
+  const r = await design(user.id, p.upload_id, p.kind, { ...cfg, mode, instructions }, { product: s.product, count: b.count, avoid: avoidOf(p), projectId: p.id });
   await saveDirection(user.id, fresh, r, { setCurrent: true });
   res.json({ project: await serializeProject(user.id, await ownedProject(user.id, p.id)), concepts: r.concepts });
 });
@@ -608,7 +792,7 @@ scenesRouter.post("/projects/:id/photo", requireVerified, serviceLimiter, async 
   const fresh = await ownedProject(user.id, p.id);
   const cfg = configOf(fresh);
   try {
-    const r = await design(user.id, up.id, p.kind, cfg, { previous: stored(p)?.product ?? null, count: 1, avoid: avoidOf(p) });
+    const r = await design(user.id, up.id, p.kind, cfg, { previous: stored(p)?.product ?? null, count: 1, avoid: avoidOf(p), projectId: p.id });
     // A concept the seller edited by hand is kept as the current one.
     await saveDirection(user.id, fresh, r, { setCurrent: !cfg.concept?.edited });
   } catch (err) { await keepError(fresh, err); }
@@ -642,6 +826,8 @@ scenesRouter.patch("/projects/:id", async (req, res) => {
     cardGroups: z.array(z.uuid()).max(50).optional(),
     /** Use an earlier photo of this project as the main one. */
     uploadId: z.uuid().optional(),
+    /** The seller's product data (replaces the saved data); used by the next plans, images and cards. */
+    details: detailsSchema.optional(),
   }));
   const cfg = configOf(p);
   const settings = safeJson<Record<string, unknown>>(p.settings_json, {});
@@ -653,10 +839,7 @@ scenesRouter.patch("/projects/:id", async (req, res) => {
   if (b.studioMode) cfg.studioMode = b.studioMode;
   if (b.platform) cfg.platform = b.platform;
   if (b.tryon) cfg.tryon = b.tryon;
-  if ((b.studioMode || b.platform || b.tryon) && cfg.studioMode === "marketplace") {
-    const product = stored(p)?.product;
-    if (product) cfg.concept = marketplaceConcept(product, marketSpec(cfg.platform), cfg.platform ?? "uzum", personFor(p.kind, cfg, product), await userLanguage(user.id), cfg.mode === "custom" ? cfg.instructions : "");
-  }
+  if (b.details) cfg.details = tidyDetails(b.details);
   if (b.modelPref && b.modelPref !== cfg.modelPref) {
     cfg.modelPref = b.modelPref;
     // the current concept is shown with the chosen model (try-on)
@@ -701,6 +884,9 @@ scenesRouter.post("/projects/:id/apply-from", async (req, res) => {
   if (!s) throw badRequest("The product has not been analysed yet. Press Analyse again.");
   const copy: Concept = { ...c, id: newId(), createdAt: nowIso() };
   const cfg = configOf(p);
+  // the seller's product data comes along when this project has none (the same product, entered once)
+  const srcDetails = configOf(src).details;
+  if (!cfg.details && srcDetails) cfg.details = srcDetails;
   await run("UPDATE scene_projects SET analysis_json = ?, config_json = ?, updated_at = ? WHERE id = ?",
     JSON.stringify({ product: s.product, concepts: [copy, ...s.concepts].slice(0, 30) }), JSON.stringify({ ...cfg, concept: accepted(copy, cfg) }), nowIso(), p.id);
   res.json({ project: await serializeProject(user.id, await ownedProject(user.id, p.id)) });
@@ -716,10 +902,13 @@ scenesRouter.delete("/projects/:id", async (req, res) => {
 });
 
 async function startScene(userId: string, p: ProjectRow, product: Product, c: Concept, cfg: Config, variant: number) {
-  const market = c.mode === "marketplace";
+  const market = isListing(c.mode);
   const spec = marketSpec(c.platform ?? cfg.platform);
-  const person = market ? c.model.use : personFor(p.kind, cfg, product) || (p.kind === "tryon" && c.model.use);
-  const prompt = market ? buildMarketplacePrompt(product, c, spec, person, variant) : buildScenePrompt(product, c, cfg.mode === "custom" ? cfg.instructions : "", variant, person);
+  // A person is shown when the AI decided so: Marketplace mode only for wearable products; the universal studio
+  // also for holding, using or presenting (never "wearing" a product the analysis says is not worn).
+  const person = c.mode === "auto" ? c.model.use && spec.modelPhotos && (c.model.interaction !== "wearing" || product.tryon?.wearable !== false)
+    : market ? c.model.use && product.tryon?.wearable === true && spec.modelPhotos : p.kind === "tryon" ? product.tryon?.wearable !== false : tryonModeOf(p.kind, cfg) !== "off" && c.model.use && product.tryon?.wearable === true;
+  const prompt = market ? buildMarketplacePrompt(product, c, spec, person, variant, cfg.details) : buildScenePrompt(product, c, cfg.mode === "custom" ? cfg.instructions : "", variant, person, cfg.details);
   // Marketplace images use the platform's format; 3:4 and 4:5 are cut from a portrait image.
   const size = market ? (spec.ratio === "1:1" ? "square" : "portrait") : RATIOS[cfg.ratio];
   const cropRatio = market && spec.ratio !== "1:1" && spec.ratio !== "2:3" ? spec.ratio : undefined;
@@ -762,7 +951,10 @@ async function startMany(userId: string, p: ProjectRow, product: Product, concep
       throw err;
     }
   }
-  await run("UPDATE scene_projects SET updated_at = ? WHERE id = ?", nowIso(), p.id);
+  const now = nowIso();
+  await run("UPDATE scene_projects SET updated_at = ? WHERE id = ?", now, p.id);
+  // My Projects lists the latest work first
+  await run("UPDATE projects SET updated_at = ? WHERE user_id = ? AND type = ? AND ref_id = ?", now, userId, PROJECT_TYPE[p.kind], p.id);
   return { created, limitMessage, limitResetsAt };
 }
 
@@ -794,29 +986,29 @@ scenesRouter.post("/projects/:id/generate", requireVerified, serviceLimiter, asy
   const wanted = cfg.mode === "custom" ? cfg.instructions : "";
   let concepts: Concept[];
   let designed: Concept[] = [];
+  let product = s.product;
   // A concept shown to the seller but not photographed yet is used first (they saw and accepted it).
   const current = cfg.concept;
   const unused = matches(current, cfg, wanted)
     && !(await get("SELECT 1 FROM scene_items WHERE project_id = ? AND json_extract(config_json, '$.concept.id') = ?", p.id, current.id));
-  if (cfg.studioMode === "marketplace") {
-    // Marketplace: consistent listing photos — shots of one platform concept from different angles.
-    let c = cfg.concept;
-    if (!matches(c, cfg, wanted)) { designed = (await design(user.id, p.upload_id, p.kind, cfg, { product: s.product, count: 1, avoid: [] })).concepts; c = designed[0]; }
-    concepts = Array.from({ length: b.count }, () => c!);
-  } else if (b.variety === "concepts") {
+  // Marketplace: every image is a new design (shots of one concept would repeat the same plain main image).
+  const variety = isListing(cfg.studioMode) ? "concepts" : b.variety;
+  if (variety === "concepts") {
     const need = b.count - (unused ? 1 : 0);
-    if (need > 0) designed = (await design(user.id, p.upload_id, p.kind, cfg, { product: s.product, count: need, avoid: avoidOf(p) })).concepts;
+    if (need > 0) { const r = await design(user.id, p.upload_id, p.kind, cfg, { product: s.product, count: need, avoid: avoidOf(p), projectId: p.id, withMain: !(unused && current?.listingRole === "main") }); designed = r.concepts; product = r.product; }
     concepts = [...(unused ? [current!] : []), ...Array.from({ length: need }, (_, i) => designed[i % designed.length])];
   } else {
     let c = cfg.concept;
     if (!matches(c, cfg, wanted)) {
-      designed = (await design(user.id, p.upload_id, p.kind, cfg, { product: s.product, count: 1, avoid: avoidOf(p) })).concepts;
+      const r = await design(user.id, p.upload_id, p.kind, cfg, { product: s.product, count: 1, avoid: avoidOf(p), projectId: p.id });
+      designed = r.concepts; product = r.product;
       c = designed[0];
     }
     concepts = Array.from({ length: b.count }, () => c!);
   }
-  if (designed.length) { await saveDirection(user.id, p, { product: s.product, concepts: designed }, { setCurrent: true }); p = await ownedProject(user.id, p.id); }
-  const r = await startMany(user.id, p, s.product, concepts, cfg, b.variety === "concepts" && cfg.studioMode !== "marketplace" ? null : undefined);
+  // the design may have completed the analysis (product information): keep what it returned
+  if (designed.length) { await saveDirection(user.id, p, { product, concepts: designed }, { setCurrent: true }); p = await ownedProject(user.id, p.id); }
+  const r = await startMany(user.id, p, product, concepts, cfg, variety === "concepts" ? null : undefined);
   res.status(202).json({ items: await Promise.all(r.created.map((i) => serializeItem(user.id, i))), concepts: designed, limitMessage: r.limitMessage, limitResetsAt: r.limitResetsAt });
 });
 
@@ -863,6 +1055,16 @@ scenesRouter.post("/items/:id/use-concept", async (req, res) => {
   await run("UPDATE scene_projects SET analysis_json = ?, config_json = ?, updated_at = ? WHERE id = ?",
     JSON.stringify({ product: s?.product, concepts }), JSON.stringify({ ...configOf(p), concept: accepted(c, configOf(p)) }), nowIso(), p.id);
   res.json({ project: await serializeProject(user.id, await ownedProject(user.id, p.id)) });
+});
+
+/** Mark a photo as a favourite (or not). */
+scenesRouter.patch("/items/:id", async (req, res) => {
+  const user = currentUser(req);
+  const i = await ownedItem(user.id, param(req, "id"));
+  const b = parseBody(req, z.object({ favorite: z.boolean() }));
+  const c = safeJson<Record<string, unknown>>(i.config_json, {});
+  await run("UPDATE scene_items SET config_json = ? WHERE id = ?", JSON.stringify({ ...c, favorite: b.favorite }), i.id);
+  res.json({ item: await serializeItem(user.id, await ownedItem(user.id, i.id)) });
 });
 
 scenesRouter.delete("/items/:id", async (req, res) => {

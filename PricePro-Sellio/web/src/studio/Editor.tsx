@@ -1,11 +1,12 @@
 import {
   AlignCenter, AlignLeft, AlignRight, ArrowDown, ArrowLeft, ArrowUp, Bold, Copy, Download, Eye, Heart, ImagePlus, Italic, Layers, Plus,
-  Redo2, RotateCcw, Shapes, Square, Strikethrough, Trash2, Type, Undo2, Upload,
+  Redo2, RotateCcw, Settings2, Shapes, Square, Strikethrough, Trash2, Type, Undo2, Upload,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Button, Modal, Select, cx, useToast } from "../components/ui";
 import { useI18n } from "../lib/i18n";
 import { ensureFonts, fontWeight, FONTS } from "./fonts";
+import { FontPicker } from "../components/FontPicker";
 import { exportDoc, loadSource, renderTo, sourceUrl, type ExportType } from "./render";
 import { ICON_NAMES, iconSrc, parseIcon } from "./icons";
 import { CATEGORIES, docFromTemplate, getTemplateDef } from "./templates";
@@ -224,7 +225,7 @@ function Stage({ doc, selected, onSelect, set, commit, tick, onEditText, onRepla
             onPointerDown={(e) => start(e, sel, "move")}>
             {HANDLES.map((dir) => (
               <span key={dir} data-handle={dir} onPointerDown={(e) => start(e, sel, "resize", dir)}
-                className="absolute h-3.5 w-3.5 rounded-full border-2 border-[var(--v-sky)] bg-white shadow sm:h-3 sm:w-3"
+                className="absolute h-3.5 w-3.5 rounded-full border-2 border-[var(--v-sky)] bg-white shadow before:absolute before:-inset-3 before:rounded-full before:content-[''] sm:h-3 sm:w-3 sm:before:-inset-1.5"
                 style={{
                   left: dir.includes("w") ? -7 : dir.includes("e") ? "calc(100% - 7px)" : "calc(50% - 7px)",
                   top: dir.includes("n") ? -7 : dir.includes("s") ? "calc(100% - 7px)" : "calc(50% - 7px)",
@@ -289,7 +290,7 @@ function TextProps({ e, upd, focusRef }: { e: TextEl; upd: (p: Partial<TextEl>, 
       <Section title={t("Text")}>
         <textarea ref={focusRef} value={e.text} onChange={(x) => upd({ text: x.target.value }, `text:${e.id}`)} rows={3} className="input min-h-[80px] w-full resize-y" aria-label={t("Text")} />
         <div className="grid grid-cols-2 gap-2">
-          <Select value={e.font} onChange={(x) => upd({ font: x.target.value, weight: fontWeight(x.target.value, e.weight) })} options={FONTS.map((f) => ({ value: f.family, label: f.family }))} aria-label={t("Font")} />
+          <FontPicker variant="list" testId="editor-font" value={e.font} onChange={(v) => upd({ font: v, weight: fontWeight(v, e.weight) })} options={FONTS.map((f) => ({ value: f.family, label: f.family, head: f.family }))} />
           <Select value={String(e.weight)} onChange={(x) => upd({ weight: Number(x.target.value) })} options={(fam?.weights ?? [400, 700]).map((w) => ({ value: String(w), label: String(w) }))} aria-label={t("Weight")} />
         </div>
         <Slider label={t("Font size")} value={e.size} min={10} max={260} onChange={(v) => upd({ size: v }, `size:${e.id}`)} />
@@ -335,6 +336,12 @@ function ImageProps({ e, upd, onUpload, onCutOut, cutting }: { e: ImageEl; upd: 
       <Slider label={t("Zoom")} value={e.zoom ?? 1} min={0.3} max={3} step={0.01} onChange={(v) => upd({ zoom: v }, `zoom:${e.id}`)} suffix="×" />
       <Slider label={t("Move picture left / right")} value={e.dx ?? 0} min={-0.6} max={0.6} step={0.005} onChange={(v) => upd({ dx: v }, `dx:${e.id}`)} />
       <Slider label={t("Move picture up / down")} value={e.dy ?? 0} min={-0.6} max={0.6} step={0.005} onChange={(v) => upd({ dy: v }, `dy:${e.id}`)} />
+      {e.shadow && <Slider label={t("Shadow strength")} value={e.shadowK ?? 1} min={0} max={2} step={0.05} onChange={(v) => upd({ shadowK: v }, `shk:${e.id}`)} />}
+      <div className="grid grid-cols-[auto_1fr] items-center gap-2" data-testid="image-border">
+        <ColorInput label={t("Border")} value={e.border?.color ?? "#ffffff"} onChange={(c) => upd({ border: { color: c, width: e.border?.width || 6 }, ...((e.mask ?? "none") === "none" ? { mask: "rounded" as const, radius: e.radius ?? 0 } : {}) }, `bc:${e.id}`)} />
+        <Slider label={t("Border width")} value={e.border?.width ?? 0} min={0} max={40} onChange={(v) => upd({ border: { color: e.border?.color ?? "#ffffff", width: v }, ...((e.mask ?? "none") === "none" && v > 0 ? { mask: "rounded" as const, radius: e.radius ?? 0 } : {}) }, `bw:${e.id}`)} />
+      </div>
+      {e.mask === "rounded" && <Slider label={t("Corner radius")} value={e.radius ?? 0} min={0} max={300} onChange={(v) => upd({ radius: v }, `ir:${e.id}`)} />}
       <div className="flex flex-wrap gap-3 text-xs font-semibold">
         <label className="flex items-center gap-2"><input type="checkbox" checked={Boolean(e.shadow)} onChange={(x) => upd({ shadow: x.target.checked })} />{t("Shadow")}</label>
         <label className="flex items-center gap-2"><input type="checkbox" checked={Boolean(e.flip)} onChange={(x) => upd({ flip: x.target.checked })} />{t("Mirror")}</label>
@@ -398,6 +405,8 @@ export type CardMode = {
   fileName: string;
   /** Extra tab in the side panel (the AI texts). */
   extra?: { label: string; content: ReactNode };
+  /** Extra tools for a selected picture (AI change of the words in it); `apply` puts a new picture in its place. */
+  imageTool?: (el: ImageEl, apply: (src: string) => Promise<void>) => ReactNode;
   status?: ReactNode;
 };
 
@@ -436,7 +445,8 @@ export default function Editor({ templateId = "", photo, onBack, favorite = fals
   const [custom, setCustom] = useState({ w: String(doc.w), h: String(doc.h) });
   const [customOpen, setCustomOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
-  const uploadTarget = useRef<string | "new" | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const uploadTarget = useRef<string | "new" | "bg" | null>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
   const sel = doc.els.find((e) => e.id === selected) ?? null;
 
@@ -483,7 +493,8 @@ export default function Editor({ templateId = "", photo, onBack, favorite = fals
     setSelected(null); setShowRestored(false);
   };
   const productImage = productOf(doc);
-  const pickFile = (target: string | "new") => { uploadTarget.current = target; fileRef.current?.click(); };
+  const pickFile = (target: string | "new" | "bg") => { uploadTarget.current = target; fileRef.current?.click(); };
+  const bgPicture = doc.els.find((e): e is ImageEl => e.type === "image" && e.id.startsWith("bgpic"));
   const onFile = async (file: File | undefined, targetId?: string | "new") => {
     if (!file) return;
     try {
@@ -493,6 +504,13 @@ export default function Editor({ templateId = "", photo, onBack, favorite = fals
       const src = card ? await card.storeImage(read.src) : read.src;
       await loadSource(src);
       const target = targetId ?? uploadTarget.current;
+      if (target === "bg") {
+        // A picture behind everything that fills the whole card (replaces an earlier background picture).
+        const pic: ImageEl = { id: `bgpic-${newId()}`, type: "image", src, x: 0, y: 0, w: 1, h: 1, fit: "cover", mask: "none", name: "Background picture" };
+        set((d) => ({ ...d, els: [pic, ...d.els.filter((e) => !e.id.startsWith("bgpic"))] }));
+        toast("success", t("Background picture placed."));
+        return;
+      }
       const old = target && target !== "new" ? doc.els.find((e): e is ImageEl => e.id === target && e.type === "image") : undefined;
       if (old) upd(old.id, { src, ...placePhoto(doc, old, cutout) });
       else add({ id: newId(), type: "image", src, x: 0.3, y: 0.3, w: 0.4, h: 0.4, fit: cutout ? "contain" : "cover", mask: cutout ? "none" : "rounded", radius: 36, shadow: true, name: "Picture" });
@@ -576,7 +594,7 @@ export default function Editor({ templateId = "", photo, onBack, favorite = fals
         {!card && <IconBtn title={t(favorite ? "Remove from favorites" : "Add to favorites")} on={favorite} onClick={() => onToggleFavorite?.()}><Heart className={cx("h-4 w-4", favorite && "fill-current")} /></IconBtn>}
         <IconBtn title={t("Undo")} onClick={undo} disabled={!canUndo}><Undo2 className="h-4 w-4" /></IconBtn>
         <IconBtn title={t("Redo")} onClick={redo} disabled={!canRedo}><Redo2 className="h-4 w-4" /></IconBtn>
-        <Button size="sm" variant="secondary" icon={<RotateCcw className="h-4 w-4" />} onClick={startOver} title={t("Reset to the original template")} data-testid="reset">
+        <Button size="sm" variant="secondary" icon={<RotateCcw className="h-4 w-4" />} onClick={startOver} title={t(card ? "Reset to the original AI design" : "Reset to the original template")} data-testid="reset">
           <span className="hidden sm:inline">{t("Original")}</span>
         </Button>
       </div>
@@ -617,7 +635,12 @@ export default function Editor({ templateId = "", photo, onBack, favorite = fals
               onReplaceImage={(id) => { setSelected(id); const el = doc.els.find((e) => e.id === id); if (el?.type === "image" && parseIcon(el.src)) setTab("element"); else pickFile(id); }}
               onDropFile={(f, id) => void onFile(f, id ?? productImage?.id ?? "new")} />
           </div>
-          <div className="flex flex-wrap gap-2">
+          {sel && (
+            <Button size="sm" variant="secondary" className="w-full lg:hidden" icon={<Settings2 className="h-4 w-4" />} onClick={() => panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })} data-testid="edit-selected-mobile">
+              {t("Edit the selected element")}
+            </Button>
+          )}
+          <div className="flex flex-wrap gap-2 [&>button]:flex-1 sm:[&>button]:flex-none">
             <Button icon={<Download className="h-4 w-4" />} loading={busy === "image/png"} onClick={() => void doExport("image/png")} data-testid="export-png">{t("Download PNG")}</Button>
             <Button variant="secondary" icon={<Download className="h-4 w-4" />} loading={busy === "image/jpeg"} onClick={() => void doExport("image/jpeg")} data-testid="export-jpg">{t("Download JPG")}</Button>
             <Button variant="secondary" icon={<Download className="h-4 w-4" />} loading={busy === "image/webp"} onClick={() => void doExport("image/webp")} data-testid="export-webp">{t("Download WEBP")}</Button>
@@ -627,7 +650,7 @@ export default function Editor({ templateId = "", photo, onBack, favorite = fals
         </div>
 
         {/* side panel */}
-        <div className="card min-w-0 p-3 sm:p-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
+        <div ref={panelRef} className="card min-w-0 scroll-mt-20 p-3 sm:p-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
           <div className="seg mb-4 w-full overflow-x-auto text-xs [scrollbar-width:none] [&>button]:shrink-0 [&>button]:whitespace-nowrap" role="tablist">
             {tabs.map((x) => <button key={x.v} type="button" role="tab" aria-selected={tab === x.v} className={cx("seg-btn flex-1 justify-center", tab === x.v && "is-on")} onClick={() => setTab(x.v)}>{x.label}</button>)}
           </div>
@@ -641,6 +664,11 @@ export default function Editor({ templateId = "", photo, onBack, favorite = fals
                 </Button>
                 {productImage && !productImage.src.startsWith("art:") && (
                   <Button className="w-full" variant="secondary" loading={busy === "cut"} onClick={() => void removeBg(productImage)}>{t("Remove background")}</Button>
+                )}
+                {card?.imageTool && productImage && !productImage.src.startsWith("art:") && (
+                  <Button className="w-full" variant="secondary" icon={<Type className="h-4 w-4" />} onClick={() => { setSelected(productImage.id); setTab("element"); }} data-testid="ai-picture-open">
+                    {t("Change the words in the picture with AI")}
+                  </Button>
                 )}
                 <p className="text-[11px] muted">{t("Your photo goes exactly where the sample picture was. A plain background is removed automatically; a photo with a real background takes the template's frame (a circle stays a circle).")}</p>
                 <p className="text-[11px] muted">{t("Tip: drag a photo onto the design, or double-click the picture to replace it.")}</p>
@@ -675,11 +703,16 @@ export default function Editor({ templateId = "", photo, onBack, favorite = fals
               {!sel && (
                 <Section title={t("Background")}>
                   <FillInput label={t("Background color")} value={doc.bg} onChange={(f) => set((d) => ({ ...d, bg: f }), { merge: "bg" })} />
+                  <div className="flex flex-wrap gap-2">
+                    <Button size="sm" variant="secondary" icon={<ImagePlus className="h-4 w-4" />} loading={busy === "upload"} onClick={() => pickFile("bg")} data-testid="bg-picture">{t(bgPicture ? "Replace background picture" : "Use a picture as background")}</Button>
+                    {bgPicture && <Button size="sm" variant="ghost" icon={<Trash2 className="h-4 w-4" />} onClick={() => set((d) => ({ ...d, els: d.els.filter((e) => !e.id.startsWith("bgpic")) }))} data-testid="bg-picture-remove">{t("Remove background picture")}</Button>}
+                  </div>
                   <p className="text-[11px] muted">{t("Click any element on the design to edit it.")}</p>
                 </Section>
               )}
               {sel?.type === "text" && <TextProps e={sel} upd={(p, m) => upd(sel.id, p, m)} focusRef={textRef} />}
               {sel?.type === "image" && parseIcon(sel.src) && <IconProps e={sel} upd={(p, m) => upd(sel.id, p, m)} />}
+              {sel?.type === "image" && !parseIcon(sel.src) && card?.imageTool?.(sel, async (src) => { await loadSource(src); upd(sel.id, { src }); })}
               {sel?.type === "image" && !parseIcon(sel.src) && <ImageProps e={sel} upd={(p, m) => upd(sel.id, p, m)} onUpload={() => pickFile(sel.id)} onCutOut={() => void removeBg(sel)} cutting={busy === "cut"} />}
               {sel?.type === "shape" && <ShapeProps e={sel} upd={(p, m) => upd(sel.id, p, m)} />}
               {sel && (
