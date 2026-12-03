@@ -1,0 +1,1162 @@
+Language ||| Til ||| Язык
+Main ||| Asosiy ||| Главное меню
+Rookery home ||| Rookery bosh sahifasi ||| Главная Rookery
+Chess academy ||| Shaxmat akademiyasi ||| Шахматная академия
+Primary ||| Asosiy menyu ||| Основная навигация
+Learn something today ||| Bugun biror narsa o'rganing ||| Научитесь чему-нибудь сегодня
+Rookery stores everything on this device ||| Rookery hamma narsani shu qurilmada saqlaydi ||| Rookery хранит всё на этом устройстве
+Switch theme ||| Mavzuni almashtirish ||| Сменить тему
+Primary mobile ||| Asosiy menyu (mobil) ||| Основная навигация (мобильная)
+Light theme ||| Yorug' mavzu ||| Светлая тема
+Dark theme ||| Qorong'i mavzu ||| Тёмная тема
+{n} day streak|{n} day streak ||| {n} kunlik seriya ||| {n} день подряд|{n} дня подряд|{n} дней подряд
+Keep it going! ||| Davom eting! ||| Так держать!
+Works offline ||| Internetsiz ishlaydi ||| Работает офлайн
+Offline — all good ||| Oflayn — hammasi joyida ||| Офлайн — всё в порядке
+Loading ||| Yuklanmoqda ||| Загрузка
+Something went wrong ||| Xatolik yuz berdi ||| Что-то пошло не так
+Back to Home ||| Bosh sahifaga qaytish ||| На главную
+Rookery could not start: {error} ||| Rookery ishga tushmadi: {error} ||| Не удалось запустить Rookery: {error}
+Chessboard ||| Shaxmat taxtasi ||| Шахматная доска
+Confirm ||| Tasdiqlash ||| Подтвердить
+Cancel ||| Bekor qilish ||| Отмена
+{move} walks into checkmate: the reply {reply} ends the game. ||| {move} yurishi matga olib keladi: {reply} javobi o'yinni tugatadi. ||| {move} ведёт к мату: ответ {reply} заканчивает партию.
+Hint ||| Maslahat ||| Подсказка
+Reset ||| Qayta boshlash ||| Сбросить
+Good move — now watch the reply… ||| Yaxshi yurish — endi javobni kuzating… ||| Хороший ход — теперь смотрите на ответ…
+Your turn again — keep going. ||| Yana sizning navbatingiz — davom eting. ||| Снова ваш ход — продолжайте.
+Not quite. ||| To'liq emas. ||| Не совсем.
+{move} is legal, but it doesn't solve this exercise. ||| {move} qoidaga mos, lekin bu mashqni yechmaydi. ||| {move} возможен по правилам, но не решает это упражнение.
+Press Hint if you need a nudge. ||| Yordam kerak bo'lsa, «Maslahat» tugmasini bosing. ||| Нажмите «Подсказка», если нужна помощь.
+Correct! ||| To'g'ri! ||| Верно!
+(after a few tries) ||| (bir necha urinishdan keyin) ||| (после нескольких попыток)
+Look for the piece that can make a real difference here. ||| Bu yerda haqiqiy farq qila oladigan figurani qidiring. ||| Найдите фигуру, которая здесь может изменить ход событий.
+Look at the highlighted piece. ||| Ajratib ko'rsatilgan figuraga qarang. ||| Посмотрите на выделенную фигуру.
+Here is the move ||| Mana yurish ||| Вот ход
+Play the highlighted move to continue. ||| Davom etish uchun ajratib ko'rsatilgan yurishni qiling. ||| Сделайте выделенный ход, чтобы продолжить.
+Check answer ||| Javobni tekshirish ||| Проверить ответ
+Clear ||| Tozalash ||| Очистить
+{n} wrong (red). ||| {n} tasi noto'g'ri (qizil). ||| Неверных: {n} (красные).
+You're missing {n}. ||| {n} tasi yetishmayapti. ||| Не хватает: {n}.
+Try again — look at how this piece moves. ||| Yana urinib ko'ring — bu figura qanday yurishiga qarang. ||| Попробуйте ещё раз — посмотрите, как ходит эта фигура.
+Well done — {right} of {total} correct. ||| Barakalla — {total} tadan {right} tasi to'g'ri. ||| Отлично — верно {right} из {total}.
+{right} of {total} correct. Let's try again! ||| {total} tadan {right} tasi to'g'ri. Yana urinib ko'ramiz! ||| Верно {right} из {total}. Попробуем ещё раз!
+Square {n} of {total} ||| Maydon {n} / {total} ||| Поле {n} из {total}
+Answers ||| Javoblar ||| Ответы
+Not quite — try another answer. ||| To'liq emas — boshqa javobni tanlang. ||| Не совсем — выберите другой ответ.
+Good morning ||| Xayrli tong ||| Доброе утро
+Good afternoon ||| Xayrli kun ||| Добрый день
+Good evening ||| Xayrli kech ||| Добрый вечер
+Keep climbing, {name}. ||| Olg'a intiling, {name}. ||| Продолжайте расти, {name}.
+Learn chess, one move at a time. ||| Shaxmatni bir yurishdan o'rganing. ||| Учитесь шахматам — ход за ходом.
+Rookery is an offline chess academy: lessons that fit your level, puzzles, and a computer opponent — all on this device. ||| Rookery — internetsiz ishlaydigan shaxmat akademiyasi: darajangizga mos darslar, boshqotirmalar va kompyuter raqib — hammasi shu qurilmada. ||| Rookery — шахматная академия, работающая без интернета: уроки по вашему уровню, задачи и компьютерный соперник — всё на этом устройстве.
+Continue: {title} ||| Davom etish: {title} ||| Продолжить: {title}
+Review your path ||| Yo'lingizni ko'rib chiqing ||| Просмотреть ваш путь
+Find my level ||| Darajamni aniqlash ||| Определить мой уровень
+Play the computer ||| Kompyuter bilan o'ynash ||| Играть с компьютером
+{done} of {total} {level} lessons ||| {total} tadan {done} ta «{level}» darsi ||| {done} из {total} уроков уровня «{level}»
+Daily puzzle ||| Kunlik boshqotirma ||| Задача дня
+Solved today ✓ ||| Bugun yechildi ✓ ||| Решена сегодня ✓
+Ready when you are ||| Tayyor bo'lsangiz boshlaymiz ||| Готово, когда вы готовы
+A fresh puzzle every day, matched to your level. ||| Har kuni yangi boshqotirma, darajangizga mos. ||| Каждый день новая задача по вашему уровню.
+Streak ||| Seriya ||| Серия
+Solve a puzzle to start tracking accuracy. ||| Aniqlikni kuzatish uchun boshqotirma yeching. ||| Решите задачу, чтобы начать отслеживать точность.
+Puzzle accuracy {pct}%. ||| Boshqotirma aniqligi {pct}%. ||| Точность решения задач: {pct}%.
+Curriculum ||| O'quv dasturi ||| Программа обучения
+{n} lesson|{n} lessons ||| {n} ta dars ||| {n} урок|{n} урока|{n} уроков
+From the first move to master-level endgames. ||| Birinchi yurishdan ustalar darajasidagi endshpilgacha. ||| От первого хода до эндшпилей мастерского уровня.
+Choose your level first ||| Avval darajangizni tanlang ||| Сначала выберите свой уровень
+Lessons are matched to your level. Take the placement test or pick a level yourself. ||| Darslar darajangizga moslashtiriladi. Daraja aniqlash testini topshiring yoki darajani o'zingiz tanlang. ||| Уроки подбираются под ваш уровень. Пройдите тест на определение уровня или выберите уровень сами.
+Choose my level ||| Darajamni tanlash ||| Выбрать мой уровень
+Up next ||| Keyingisi ||| Далее
+Review ||| Takrorlash ||| Повторение
+Focus ||| Diqqat ||| Фокус
+Completed ||| Tugallangan ||| Пройден
+{n} min ||| {n} daqiqa ||| {n} мин
+Learn ||| O'rganish ||| Обучение
+{level} path ||| «{level}» yo'li ||| Путь «{level}»
+You finished every {level} lesson! ||| Siz «{level}» darajasidagi barcha darslarni tugatdingiz! ||| Вы прошли все уроки уровня «{level}»!
+Ready for {level}? ||| «{level}» darajasiga tayyormisiz? ||| Готовы к уровню «{level}»?
+Move up to {level} ||| «{level}» darajasiga o'tish ||| Перейти на уровень «{level}»
+Based on your answers, lessons on <b>{skills}</b> are marked <i>Focus</i> and come first. ||| Javoblaringizga ko'ra, <b>{skills}</b> bo'yicha darslar <i>Diqqat</i> deb belgilangan va birinchi o'rinda turadi. ||| По вашим ответам уроки по теме <b>{skills}</b> помечены как <i>Фокус</i> и идут первыми.
+Review before you continue ||| Davom etishdan oldin takrorlang ||| Повторите перед продолжением
+Your lessons ||| Sizning darslaringiz ||| Ваши уроки
+All levels ||| Barcha darajalar ||| Все уровни
+Your level ||| Sizning darajangiz ||| Ваш уровень
+Ahead ||| Oldinda ||| Впереди
+{done}/{total} lessons ||| {done}/{total} ta dars ||| {done}/{total} уроков
+Not the right level? ||| Daraja mos emasmi? ||| Уровень не подходит?
+Change it ||| O'zgartiring ||| Измените его
+or ||| yoki ||| или
+retake the placement test ||| daraja aniqlash testini qayta topshiring ||| пройдите тест на определение уровня заново
+Lesson not found ||| Dars topilmadi ||| Урок не найден
+That lesson does not exist. ||| Bunday dars mavjud emas. ||| Такого урока не существует.
+Back to lessons ||| Darslarga qaytish ||| Назад к урокам
+All lessons ||| Barcha darslar ||| Все уроки
+Board ||| Taxta ||| Доска
+{level} lesson ||| «{level}» darsi ||| Урок уровня «{level}»
+Lesson progress ||| Dars jarayoni ||| Прогресс урока
+Continue ||| Davom etish ||| Продолжить
+Back ||| Orqaga ||| Назад
+Try it: click the piece to see where it can go, then move it. The board only allows legal moves. ||| Sinab ko'ring: figurani bosib, qayerga yura olishini ko'ring, keyin yuring. Taxta faqat qoidaga mos yurishlarga ruxsat beradi. ||| Попробуйте: нажмите на фигуру, чтобы увидеть, куда она может пойти, и сделайте ход. Доска допускает только ходы по правилам.
+Reset position ||| Pozitsiyani qayta tiklash ||| Сбросить позицию
+Captured a {piece}! ||| {piece} olindi! ||| Взята фигура — {piece}!
+That gives check! The position will reset. ||| Bu shoh e'lon qiladi! Pozitsiya qayta tiklanadi. ||| Это шах! Позиция будет сброшена.
+Your turn ||| Sizning navbatingiz ||| Ваш ход
+You already solved this exercise ✓ ||| Bu mashqni allaqachon yechgansiz ✓ ||| Вы уже решили это упражнение ✓
+Try it again ||| Yana urinib ko'ring ||| Попробовать снова
+Solve it to continue ||| Davom etish uchun yeching ||| Решите, чтобы продолжить
+Final quiz ||| Yakuniy test ||| Итоговый тест
+Question {n} of {total} ||| Savol {n} / {total} ||| Вопрос {n} из {total}
+{n} correct ||| {n} ta to'g'ri ||| Верно: {n}
+Next question ||| Keyingi savol ||| Следующий вопрос
+See result ||| Natijani ko'rish ||| Посмотреть результат
+{right} of {total} correct ||| {total} tadan {right} tasi to'g'ri ||| Верно {right} из {total}
+You passed the quiz. ||| Siz testdan o'tdingiz. ||| Вы прошли тест.
+You need at least {n} correct to complete the lesson. Review and try again! ||| Darsni tugatish uchun kamida {n} ta to'g'ri javob kerak. Takrorlab, qayta urinib ko'ring! ||| Чтобы завершить урок, нужно минимум {n} верных ответов. Повторите материал и попробуйте снова!
+Finish lesson ||| Darsni tugatish ||| Завершить урок
+Try the quiz again ||| Testni qayta topshirish ||| Пройти тест заново
+Review the lesson ||| Darsni takrorlash ||| Повторить урок
+Almost there — finish all the exercises and the quiz to complete this lesson. ||| Deyarli tayyor — darsni tugatish uchun barcha mashqlar va testni bajaring. ||| Почти готово — выполните все упражнения и тест, чтобы завершить урок.
+Go to the first unfinished step ||| Birinchi tugallanmagan qadamga o'tish ||| Перейти к первому незавершённому шагу
+Lesson complete! ||| Dars tugadi! ||| Урок пройден!
+You revisited this lesson. ||| Siz bu darsni qayta ko'rib chiqdingiz. ||| Вы повторили этот урок.
+Added to your progress. ||| Yutuqlaringizga qo'shildi. ||| Добавлено в ваш прогресс.
+Quiz: {right}/{total}. ||| Test: {right}/{total}. ||| Тест: {right}/{total}.
+Next: {title} ||| Keyingisi: {title} ||| Далее: {title}
+Play a game ||| O'yin o'ynash ||| Сыграть партию
+Placement test ||| Daraja aniqlash testi ||| Тест на определение уровня
+Let's find your starting point ||| Boshlang'ich nuqtangizni aniqlaymiz ||| Определим вашу отправную точку
+You will answer {n} questions: piece movement, check and checkmate, hanging pieces, forks, pins and skewers, opening principles, mates in one and two moves, and simple endgames. Some are multiple choice, some you solve on the board. ||| Siz {n} ta savolga javob berasiz: figuralar yurishi, shoh va mat, himoyasiz figuralar, vilka, bog'lash va tikish, debyut tamoyillari, bir va ikki yurishli matlar hamda oddiy endshpillar. Ba'zilari variantli savol, ba'zilarini taxtada yechasiz. ||| Вас ждут {n} вопросов: ходы фигур, шах и мат, незащищённые фигуры, вилки, связки и «шашлыки», принципы дебюта, маты в один и два хода, простые эндшпили. Часть вопросов с выбором ответа, часть нужно решить на доске.
+No feedback is shown while you answer. The questions get harder; if they become too hard the test ends early. The result is an <b>estimate</b> of your level — not an official rating — and you can retake it or choose a level yourself at any time. ||| Javob berayotganda natija ko'rsatilmaydi. Savollar qiyinlashib boradi; juda qiyin bo'lib qolsa, test erta tugaydi. Natija darajangizning <b>taxminiy bahosi</b>, rasmiy reyting emas — istalgan vaqt qayta topshirishingiz yoki darajani o'zingiz tanlashingiz mumkin. ||| Пока вы отвечаете, правильность не показывается. Вопросы становятся сложнее; если они окажутся слишком трудными, тест завершится раньше. Результат — это <b>оценка</b> вашего уровня, а не официальный рейтинг; вы можете пройти тест заново или выбрать уровень сами в любой момент.
+Start the test ||| Testni boshlash ||| Начать тест
+Exit ||| Chiqish ||| Выйти
+I don't know ||| Bilmayman ||| Не знаю
+Your estimated level ||| Taxminiy darajangiz ||| Ваш предполагаемый уровень
+You answered {right} of {total} questions correctly ({pct}%) ||| Siz {total} ta savoldan {right} tasiga to'g'ri javob berdingiz ({pct}%) ||| Вы ответили правильно на {right} из {total} вопросов ({pct}%)
+The test ended early because the later questions were too hard ||| Keyingi savollar juda qiyin bo'lgani uchun test erta tugadi ||| Тест завершён раньше, так как следующие вопросы оказались слишком сложными
+This is an estimate, not an official rating. ||| Bu taxminiy baho, rasmiy reyting emas. ||| Это оценка, а не официальный рейтинг.
+Strengths ||| Kuchli tomonlar ||| Сильные стороны
+No clear strengths yet — that is fine, this is where we start. ||| Hozircha aniq kuchli tomonlar yo'q — bu normal, aynan shu yerdan boshlaymiz. ||| Пока нет явных сильных сторон — это нормально, мы с этого и начинаем.
+To work on ||| Ustida ishlash kerak ||| Над чем поработать
+Nothing stands out — great! ||| Ajralib turadigan zaif joy yo'q — ajoyib! ||| Ничего не выделяется — отлично!
+By skill ||| Ko'nikmalar bo'yicha ||| По навыкам
+Recommended start ||| Tavsiya etilgan boshlanish ||| Рекомендуемое начало
+Choose a lesson ||| Dars tanlang ||| Выберите урок
+This lesson covers one of your weaker skills. ||| Bu dars zaifroq ko'nikmalaringizdan birini qamrab oladi. ||| Этот урок охватывает один из ваших слабых навыков.
+Start {title} ||| Boshlash: {title} ||| Начать: {title}
+See my learning path ||| O'quv yo'limni ko'rish ||| Посмотреть мой путь обучения
+Choose a different level ||| Boshqa daraja tanlash ||| Выбрать другой уровень
+Retake the test ||| Testni qayta topshirish ||| Пройти тест заново
+Play ||| O'ynash ||| Играть
+The engine runs entirely on this device, so you can play without an internet connection. ||| Dvigatel butunlay shu qurilmada ishlaydi, shuning uchun internetsiz o'ynashingiz mumkin. ||| Движок полностью работает на этом устройстве, поэтому можно играть без интернета.
+You play ||| Siz o'ynaysiz ||| Вы играете
+Your colour ||| Sizning rangingiz ||| Ваш цвет
+White ||| Oq ||| Белые
+Black ||| Qora ||| Чёрные
+Random ||| Tasodifiy ||| Случайно
+Difficulty ||| Qiyinlik darajasi ||| Сложность
+Levels are relative: each one searches deeper than the one before. They are not official ratings. ||| Darajalar nisbiy: har biri oldingisidan chuqurroq hisoblaydi. Ular rasmiy reyting emas. ||| Уровни относительны: каждый считает глубже предыдущего. Это не официальные рейтинги.
+Time control ||| Vaqt nazorati ||| Контроль времени
+Practice mode ||| Mashq rejimi ||| Режим тренировки
+Enable undo and move hints. Practice games don't count toward results. ||| Yurishni qaytarish va yurish maslahatlarini yoqadi. Mashq o'yinlari natijaga hisoblanmaydi. ||| Включает отмену хода и подсказки. Тренировочные партии не учитываются в результатах.
+Engine status: ||| Dvigatel holati: ||| Состояние движка:
+checking… ||| tekshirilmoqda… ||| проверка…
+Start game ||| O'yinni boshlash ||| Начать игру
+ready (runs locally in a background worker) ||| tayyor (fon rejimida mahalliy ishlaydi) ||| готов (работает локально в фоновом потоке)
+ready (runs locally) ||| tayyor (mahalliy ishlaydi) ||| готов (работает локально)
+unavailable ||| mavjud emas ||| недоступен
+Your recent games will appear here. ||| So'nggi o'yinlaringiz shu yerda ko'rinadi. ||| Ваши последние партии появятся здесь.
+Recent games ||| So'nggi o'yinlar ||| Последние партии
+Win ||| G'alaba ||| Победа
+Loss ||| Mag'lubiyat ||| Поражение
+Draw ||| Durang ||| Ничья
+vs level {level} ||| {level}-daraja bilan ||| против уровня {level}
+Practice ||| Mashq ||| Тренировка
+You vs {name} ||| Siz — {name} ||| Вы — {name}
+New game ||| Yangi o'yin ||| Новая игра
+Game board ||| O'yin taxtasi ||| Игровая доска
+Viewing an earlier position. ||| Oldingi pozitsiya ko'rilmoqda. ||| Просмотр предыдущей позиции.
+Back to game ||| O'yinga qaytish ||| Вернуться к игре
+Move list ||| Yurishlar ro'yxati ||| Список ходов
+Make your first move. Click a piece, then a highlighted square — or drag it. ||| Birinchi yurishni qiling. Figurani bosing, so'ng ajratib ko'rsatilgan katakni bosing — yoki sudrab olib boring. ||| Сделайте первый ход. Нажмите на фигуру, затем на подсвеченное поле — или перетащите её.
+Resign ||| Taslim bo'lish ||| Сдаться
+Offer draw ||| Durang taklif qilish ||| Предложить ничью
+Undo ||| Qaytarish ||| Отменить
+Flip board ||| Taxtani aylantirish ||| Перевернуть доску
+Restart ||| Qayta boshlash ||| Начать заново
+Copy PGN ||| PGN nusxalash ||| Скопировать PGN
+Leave this game? ||| Bu o'yinni tark etasizmi? ||| Покинуть эту партию?
+The game in progress will be abandoned and not counted. ||| Davom etayotgan o'yin to'xtatiladi va hisobga olinmaydi. ||| Текущая партия будет прервана и не засчитана.
+Leave game ||| O'yinni tark etish ||| Покинуть партию
+Restart the game? ||| O'yinni qayta boshlaysizmi? ||| Начать партию заново?
+The current game will be abandoned. ||| Joriy o'yin to'xtatiladi. ||| Текущая партия будет прервана.
+Captured pieces ||| Olingan figuralar ||| Взятые фигуры
+You ||| Siz ||| Вы
+Computer ||| Kompyuter ||| Компьютер
+Level {n} ||| {n}-daraja ||| Уровень {n}
+Computer is thinking ||| Kompyuter o'ylamoqda ||| Компьютер думает
+Check! Your move. ||| Shoh! Sizning yurishingiz. ||| Шах! Ваш ход.
+Your move ||| Sizning yurishingiz ||| Ваш ход
+Resign this game? ||| Bu o'yinda taslim bo'lasizmi? ||| Сдаться в этой партии?
+The computer will be awarded the win. ||| G'alaba kompyuterga beriladi. ||| Победа будет присуждена компьютеру.
+Computer is considering your offer ||| Kompyuter taklifingizni ko'rib chiqmoqda ||| Компьютер обдумывает ваше предложение
+Looking for a good move ||| Yaxshi yurish qidirilmoqda ||| Ищем хороший ход
+Close ||| Yopish ||| Закрыть
+You won ||| Siz yutdingiz ||| Вы выиграли
+Computer won ||| Kompyuter yutdi ||| Компьютер выиграл
+You won! ||| Siz yutdingiz! ||| Вы выиграли!
+Computer wins ||| Kompyuter yutdi ||| Компьютер победил
+vs {name} (level {n}) ||| {name} ({n}-daraja) bilan ||| против {name} (уровень {n})
+practice ||| mashq ||| тренировка
+Rematch (swap colours) ||| Revansh (ranglarni almashtirish) ||| Реванш (поменять цвета)
+Review game ||| O'yinni ko'rib chiqish ||| Разобрать партию
+Completed lesson “{title}” ||| Dars tugallandi: «{title}» ||| Пройден урок «{title}»
+Puzzle solved first try ||| Boshqotirma birinchi urinishda yechildi ||| Задача решена с первой попытки
+Puzzle solved with help ||| Boshqotirma yordam bilan yechildi ||| Задача решена с подсказкой
+Puzzle missed ||| Boshqotirma yechilmadi ||| Задача не решена
+(practice) ||| (mashq) ||| (тренировка)
+Progress ||| Yutuqlar ||| Прогресс
+Your journey ||| Sizning yo'lingiz ||| Ваш путь
+Everything below is calculated from what you actually did on this device. ||| Quyidagi hamma narsa shu qurilmada haqiqatda qilgan ishlaringiz asosida hisoblanadi. ||| Всё ниже рассчитано по тому, что вы реально делали на этом устройстве.
+(estimate) ||| (taxminiy) ||| (оценка)
+Lessons completed ||| Tugallangan darslar ||| Пройдено уроков
+Puzzle accuracy ||| Boshqotirma aniqligi ||| Точность в задачах
+Day streak · best {n} ||| Kunlik seriya · eng yaxshisi {n} ||| Серия дней · рекорд {n}
+Recommended next ||| Keyingi tavsiya ||| Рекомендуем дальше
+Start ||| Boshlash ||| Начать
+You have completed every lesson on your path. Try puzzles or play the computer! ||| Yo'lingizdagi barcha darslarni tugatdingiz. Boshqotirmalarni yechib ko'ring yoki kompyuter bilan o'ynang! ||| Вы прошли все уроки своего пути. Попробуйте задачи или сыграйте с компьютером!
+Choose your level to get recommendations. ||| Tavsiyalar olish uchun darajangizni tanlang. ||| Выберите уровень, чтобы получать рекомендации.
+Lessons by level ||| Darajalar bo'yicha darslar ||| Уроки по уровням
+Strengths & weaknesses ||| Kuchli va zaif tomonlar ||| Сильные и слабые стороны
+Work on: {skill} ||| Ustida ishlang: {skill} ||| Поработайте над: {skill}
+Take the placement test or solve a few exercises and your strengths will show up here. ||| Daraja aniqlash testini topshiring yoki bir nechta mashq yeching — kuchli tomonlaringiz shu yerda ko'rinadi. ||| Пройдите тест на определение уровня или решите несколько упражнений — ваши сильные стороны появятся здесь.
+Recent results ||| So'nggi natijalar ||| Последние результаты
+Nothing here yet ||| Hozircha hech narsa yo'q ||| Пока ничего нет
+Finish a lesson, a puzzle or a game and it will show up here. ||| Darsni, boshqotirmani yoki o'yinni tugating — u shu yerda ko'rinadi. ||| Завершите урок, задачу или партию — они появятся здесь.
+Activity · last 4 weeks ||| Faollik · so'nggi 4 hafta ||| Активность · последние 4 недели
+Current streak ||| Joriy seriya ||| Текущая серия
+Longest ||| Eng uzun ||| Самая длинная
+Puzzle records ||| Boshqotirma rekordlari ||| Рекорды по задачам
+Solved ||| Yechilgan ||| Решено
+Best first-try streak ||| Birinchi urinishdagi eng yaxshi seriya ||| Лучшая серия с первой попытки
+Achievements ||| Yutuqlar ||| Достижения
+Your progress is stored only on this device. It will not appear on other devices or browsers, and clearing browser data removes it. You can export a backup in Settings. ||| Yutuqlaringiz faqat shu qurilmada saqlanadi. U boshqa qurilma yoki brauzerlarda ko'rinmaydi, brauzer ma'lumotlarini tozalash uni o'chirib yuboradi. Zaxira nusxasini Sozlamalarda eksport qilishingiz mumkin. ||| Ваш прогресс хранится только на этом устройстве. Он не появится на других устройствах и в других браузерах, а очистка данных браузера его удалит. Резервную копию можно экспортировать в настройках.
+No puzzles bundled ||| Boshqotirmalar topilmadi ||| Задачи не найдены
+Run <code>node scripts/build-puzzles.mjs</code> to generate the puzzle set. ||| Boshqotirmalar to'plamini yaratish uchun <code>node scripts/build-puzzles.mjs</code> buyrug'ini ishga tushiring. ||| Запустите <code>node scripts/build-puzzles.mjs</code>, чтобы сгенерировать набор задач.
+Puzzles ||| Boshqotirmalar ||| Задачи
+Sharpen your tactics ||| Taktikangizni charxlang ||| Отточите тактику
+Every puzzle has one best move, checked by an engine. Hints and explanations are always available. ||| Har bir boshqotirmada bitta eng yaxshi yurish bor, u dvigatel bilan tekshirilgan. Maslahat va izohlar doim mavjud. ||| В каждой задаче один лучший ход, проверенный движком. Подсказки и объяснения всегда доступны.
+Puzzles solved ||| Yechilgan boshqotirmalar ||| Решено задач
+First-try accuracy ||| Birinchi urinish aniqligi ||| Точность с первой попытки
+Best streak (record) ||| Eng yaxshi seriya (rekord) ||| Лучшая серия (рекорд)
+Today's puzzle is waiting ||| Bugungi boshqotirma kutmoqda ||| Задача на сегодня ждёт
+{level} level ||| «{level}» darajasi ||| Уровень «{level}»
+solved on the first try! ||| birinchi urinishda yechildi! ||| решена с первой попытки!
+solved with help. ||| yordam bilan yechildi. ||| решена с подсказкой.
+Play again ||| Qayta o'ynash ||| Играть снова
+Solve it ||| Yechish ||| Решить
+Train a theme ||| Mavzuni mashq qiling ||| Тренируйте тему
+Puzzle level ||| Boshqotirma darajasi ||| Уровень задач
+{solved}/{total} solved ||| {solved}/{total} ta yechilgan ||| решено {solved}/{total}
+No puzzles at this level yet. Try another level. ||| Bu darajada hozircha boshqotirma yo'q. Boshqa darajani sinab ko'ring. ||| На этом уровне пока нет задач. Попробуйте другой уровень.
+Mixed ||| Aralash ||| Смешанные
+A bit of everything at your level. ||| Darajangizda hammasidan ozdan. ||| Понемногу всего на вашем уровне.
+All puzzles ||| Barcha boshqotirmalar ||| Все задачи
+White to move ||| Oq yuradi ||| Ход белых
+Black to move ||| Qora yuradi ||| Ход чёрных
+Show solution ||| Yechimni ko'rsatish ||| Показать решение
+Find the best move. ||| Eng yaxshi yurishni toping. ||| Найдите лучший ход.
+Find the best move — then keep going: there are {n} moves to find. ||| Eng yaxshi yurishni toping — so'ng davom eting: topish kerak bo'lgan {n} ta yurish bor. ||| Найдите лучший ход — и продолжайте: нужно найти ходов: {n}.
+Solved on the first try! 🎉 ||| Birinchi urinishda yechildi! 🎉 ||| Решено с первой попытки! 🎉
+Solved — with a little help. ||| Yechildi — ozgina yordam bilan. ||| Решено — с небольшой помощью.
+Not this time. ||| Bu safar emas. ||| В этот раз не вышло.
+Solution: ||| Yechim: ||| Решение:
+Back to puzzles ||| Boshqotirmalarga qaytish ||| Назад к задачам
+More puzzles ||| Yana boshqotirmalar ||| Ещё задачи
+Next puzzle ||| Keyingi boshqotirma ||| Следующая задача
+Settings ||| Sozlamalar ||| Настройки
+Make it yours ||| O'zingizga moslang ||| Настройте под себя
+Everything here is saved on this device. ||| Bu yerdagi hamma narsa shu qurilmada saqlanadi. ||| Всё здесь сохраняется на этом устройстве.
+Appearance ||| Ko'rinish ||| Оформление
+Theme ||| Mavzu ||| Тема
+Dark ||| Qorong'i ||| Тёмная
+Light ||| Yorug' ||| Светлая
+Pieces ||| Figuralar ||| Фигуры
+Board & sound ||| Taxta va tovush ||| Доска и звук
+Show coordinates ||| Koordinatalarni ko'rsatish ||| Показывать координаты
+Letters and numbers around the board. ||| Taxta atrofidagi harflar va raqamlar. ||| Буквы и цифры вокруг доски.
+Highlight legal moves ||| Mumkin yurishlarni ajratib ko'rsatish ||| Подсвечивать возможные ходы
+Dots on the squares a selected piece can reach. ||| Tanlangan figura bora oladigan kataklardagi nuqtalar. ||| Точки на полях, куда может пойти выбранная фигура.
+Always promote to a queen ||| Doim farzinga aylantirish ||| Всегда превращать в ферзя
+Skip the promotion picker. ||| Aylantirish tanlovini o'tkazib yuborish. ||| Пропускать выбор фигуры при превращении.
+Animations ||| Animatsiyalar ||| Анимации
+Smooth piece movement. ||| Figuralarning silliq harakati. ||| Плавное движение фигур.
+Sound effects ||| Ovoz effektlari ||| Звуковые эффекты
+Synthesised sounds — no files to download. ||| Sintezlangan tovushlar — yuklab olinadigan fayllar yo'q. ||| Синтезированные звуки — без загружаемых файлов.
+Share anonymous usage statistics ||| Anonim foydalanish statistikasini yuborish ||| Отправлять анонимную статистику использования
+Tells the site owner which lessons and puzzles get used. No name, account or progress is sent. ||| Sayt egasiga qaysi dars va boshqotirmalar ishlatilishini bildiradi. Ism, akkaunt yoki yutuqlar yuborilmaydi. ||| Показывает владельцу сайта, какие уроки и задачи используются. Имя, аккаунт и прогресс не отправляются.
+Preview ||| Ko'rib chiqish ||| Предпросмотр
+Not chosen yet. ||| Hali tanlanmagan. ||| Пока не выбран.
+from the placement test (an estimate) ||| daraja aniqlash testidan (taxminiy) ||| по результатам теста (оценка)
+chosen by you ||| siz tanlagansiz ||| выбран вами
+Retake the placement test ||| Daraja aniqlash testini qayta topshirish ||| Пройти тест на определение уровня заново
+Choose level manually ||| Darajani qo'lda tanlash ||| Выбрать уровень вручную
+Computer opponent & offline use ||| Kompyuter raqib va oflayn ishlatish ||| Компьютерный соперник и офлайн-режим
+Checking the engine… ||| Dvigatel tekshirilmoqda… ||| Проверяем движок…
+Your data ||| Ma'lumotlaringiz ||| Ваши данные
+Rookery has no accounts and no server. Your level, progress and settings are stored <b>only on this device and in this browser</b> (IndexedDB). Clearing your browser data erases them, and they do not sync to other devices. ||| Rookery'da akkauntlar ham, server ham yo'q. Darajangiz, yutuqlaringiz va sozlamalaringiz <b>faqat shu qurilma va shu brauzerda</b> (IndexedDB) saqlanadi. Brauzer ma'lumotlarini tozalash ularni o'chiradi va ular boshqa qurilmalar bilan sinxronlanmaydi. ||| В Rookery нет аккаунтов и сервера. Ваш уровень, прогресс и настройки хранятся <b>только на этом устройстве и в этом браузере</b> (IndexedDB). Очистка данных браузера удалит их, а на другие устройства они не синхронизируются.
+Export backup ||| Zaxira nusxasini eksport qilish ||| Экспортировать резервную копию
+Import backup ||| Zaxira nusxasini import qilish ||| Импортировать резервную копию
+Reset progress ||| Yutuqlarni tiklash ||| Сбросить прогресс
+Erase everything ||| Hammasini o'chirish ||| Стереть всё
+Reset progress? ||| Yutuqlar tiklansinmi? ||| Сбросить прогресс?
+Lessons, puzzles, games, streaks, achievements and your level will be cleared. Settings are kept. ||| Darslar, boshqotirmalar, o'yinlar, seriyalar, yutuqlar va darajangiz tozalanadi. Sozlamalar saqlanib qoladi. ||| Уроки, задачи, партии, серии, достижения и ваш уровень будут очищены. Настройки сохранятся.
+Erase everything? ||| Hammasi o'chirilsinmi? ||| Стереть всё?
+All progress and settings on this device will be deleted. ||| Shu qurilmadagi barcha yutuqlar va sozlamalar o'chiriladi. ||| Весь прогресс и все настройки на этом устройстве будут удалены.
+Storage: {mode}. ||| Saqlash: {mode}. ||| Хранилище: {mode}.
+localStorage (fallback) ||| localStorage (zaxira) ||| localStorage (запасной вариант)
+memory only — progress will not survive a reload in this browser ||| faqat xotirada — yutuqlar bu brauzerda sahifa qayta yuklanganda yo'qoladi ||| только в памяти — прогресс не сохранится после перезагрузки в этом браузере
+Online ||| Onlayn ||| Онлайн
+Offline ||| Oflayn ||| Офлайн
+the app is cached and works offline. ||| ilova keshlangan va internetsiz ishlaydi. ||| приложение закэшировано и работает офлайн.
+offline caching activates after the first full load. ||| oflayn keshlash birinchi to'liq yuklashdan keyin yoqiladi. ||| офлайн-кэш включится после первой полной загрузки.
+offline caching needs the app to be served over http (see README); file:// is not supported. ||| oflayn keshlash uchun ilova http orqali ishga tushirilishi kerak (README ga qarang); file:// qo'llab-quvvatlanmaydi. ||| для офлайн-кэша приложение должно работать по http (см. README); file:// не поддерживается.
+<b>Built-in engine ready</b> — runs on this device ({mode}), no internet needed. Response {ms} ms. It is a custom alpha-beta search engine (8 levels), not Stockfish. ||| <b>O'rnatilgan dvigatel tayyor</b> — shu qurilmada ishlaydi ({mode}), internet kerak emas. Javob vaqti {ms} ms. Bu maxsus alfa-beta qidiruv dvigateli (8 daraja), Stockfish emas. ||| <b>Встроенный движок готов</b> — работает на этом устройстве ({mode}), интернет не нужен. Отклик {ms} мс. Это собственный альфа-бета-движок (8 уровней), а не Stockfish.
+main thread ||| asosiy oqim ||| основной поток
+Engine failed to start: {error} ||| Dvigatel ishga tushmadi: {error} ||| Не удалось запустить движок: {error}
+Change your level ||| Darajangizni o'zgartiring ||| Смените свой уровень
+Welcome to Rookery ||| Rookery'ga xush kelibsiz ||| Добро пожаловать в Rookery
+What is your chess level? ||| Shaxmat darajangiz qanday? ||| Каков ваш уровень игры в шахматы?
+Rookery builds a lesson path around you. Take a short placement test, or pick the level that fits. You can change it any time in Settings. ||| Rookery siz uchun dars yo'lini tuzadi. Qisqa daraja aniqlash testini topshiring yoki mos darajani tanlang. Uni istalgan vaqt Sozlamalarda o'zgartirishingiz mumkin. ||| Rookery выстраивает путь обучения под вас. Пройдите короткий тест на определение уровня или выберите подходящий. Его можно сменить в любой момент в настройках.
+Take the placement test ||| Daraja aniqlash testini topshirish ||| Пройти тест на определение уровня
+{n} short questions about rules, tactics, openings and endgames. About 8 minutes. Recommended. ||| Qoidalar, taktika, debyut va endshpil haqida {n} ta qisqa savol. Taxminan 8 daqiqa. Tavsiya etiladi. ||| {n} коротких вопросов о правилах, тактике, дебютах и эндшпилях. Около 8 минут. Рекомендуется.
+You already know roughly how well you play. ||| Qanchalik yaxshi o'ynashingizni taxminan bilasiz. ||| Вы примерно знаете, насколько хорошо играете.
+Pick your level ||| Darajangizni tanlang ||| Выберите свой уровень
+Unsure? The placement test will tell you — your result is an estimate, and you can always change level later. ||| Ishonchingiz komil emasmi? Daraja aniqlash testi aytib beradi — natija taxminiy, darajani keyin ham o'zgartirishingiz mumkin. ||| Не уверены? Тест подскажет — результат приблизителен, а уровень всегда можно сменить позже.
+Beginner ||| Boshlovchi ||| Новичок
+Knows little or nothing about chess. ||| Shaxmat haqida kam narsa biladi yoki umuman bilmaydi. ||| Почти ничего не знает о шахматах.
+Learn how the pieces move, what check and checkmate mean, and a few opening ideas. ||| Figuralar qanday yurishini, shoh va mat nima ekanini hamda bir nechta debyut g'oyalarini o'rganing. ||| Узнайте, как ходят фигуры, что такое шах и мат, и несколько идей дебюта.
+Elementary ||| Boshlang'ich ||| Начальный
+Understands the rules and basic tactics. ||| Qoidalarni va oddiy taktikani tushunadi. ||| Понимает правила и базовую тактику.
+Spot forks, pins and skewers, defend your pieces and find short checkmates. ||| Vilka, bog'lash va tikishlarni payqang, figuralaringizni himoya qiling va qisqa matlarni toping. ||| Замечайте вилки, связки и «шашлыки», защищайте фигуры и находите короткие маты.
+Intermediate ||| O'rta ||| Средний
+Understands tactics and basic positional ideas. ||| Taktikani va oddiy pozitsion g'oyalarni tushunadi. ||| Понимает тактику и базовые позиционные идеи.
+Combine tactics, plan around weaknesses and convert rook endgames. ||| Taktikalarni birlashtiring, zaif joylar atrofida reja tuzing va rux endshpillarini g'alabaga aylantiring. ||| Сочетайте тактические приёмы, стройте план вокруг слабостей и реализуйте ладейные эндшпили.
+Advanced ||| Ilg'or ||| Продвинутый
+Handles complex tactics and strategic positions. ||| Murakkab taktika va strategik pozitsiyalarni uddalaydi. ||| Справляется со сложной тактикой и стратегическими позициями.
+Calculate candidate moves, prevent your opponent's plans and prepare your openings. ||| Nomzod yurishlarni hisoblang, raqibingiz rejalarining oldini oling va debyutlaringizni tayyorlang. ||| Считайте ходы-кандидаты, предотвращайте планы соперника и готовьте дебюты.
+Expert ||| Ekspert ||| Эксперт
+Strong tactical and positional understanding. ||| Kuchli taktik va pozitsion tushuncha. ||| Сильное тактическое и позиционное понимание.
+Deep calculation, imbalances, endgame technique and master-game analysis. ||| Chuqur hisoblash, nomutanosibliklar, endshpil texnikasi va usta o'yinlari tahlili. ||| Глубокий расчёт, дисбалансы, эндшпильная техника и разбор партий мастеров.
+Piece movement ||| Figuralar yurishi ||| Ходы фигур
+Check, mate & rules ||| Shoh, mat va qoidalar ||| Шах, мат и правила
+Captures & loose pieces ||| Olishlar va himoyasiz figuralar ||| Взятия и незащищённые фигуры
+Forks, pins & skewers ||| Vilka, bog'lash va tikish ||| Вилки, связки и «шашлыки»
+Opening principles ||| Debyut tamoyillari ||| Принципы дебюта
+Checkmate patterns ||| Mat shakllari ||| Матовые комбинации
+Endgames ||| Endshpillar ||| Эндшпили
+Positional play ||| Pozitsion o'yin ||| Позиционная игра
+Calculation ||| Hisoblash ||| Расчёт
+Forks ||| Vilkalar ||| Вилки
+Pins ||| Bog'lashlar ||| Связки
+Mate in 1 ||| 1 yurishda mat ||| Мат в 1 ход
+Deliver checkmate in a single move. ||| Bir yurishda mat qo'ying. ||| Поставьте мат одним ходом.
+Mate in 2 ||| 2 yurishda mat ||| Мат в 2 хода
+Force checkmate on your second move. ||| Ikkinchi yurishingizda majburiy mat qo'ying. ||| Поставьте мат вторым ходом.
+Attack two pieces at once. ||| Bir vaqtning o'zida ikkita figuraga hujum qiling. ||| Атакуйте две фигуры одновременно.
+Win material with a piece that cannot move. ||| Yura olmaydigan figura yordamida material yuting. ||| Выигрывайте материал с помощью фигуры, которая не может ходить.
+Skewers ||| Tikishlar ||| «Шашлыки»
+Attack the big piece, win the one behind it. ||| Katta figurani urib, orqasidagisini yutib oling. ||| Атакуйте крупную фигуру — выигрывайте ту, что за ней.
+Discovered attacks ||| Ochilgan hujumlar ||| Вскрытые нападения
+Move one piece, unleash another. ||| Bir figurani yurib, boshqasini ozod qiling. ||| Сдвиньте одну фигуру — освободите другую.
+Know thyself ||| O'zingni angla ||| Познай себя
+Complete the placement test ||| Daraja aniqlash testini tugating ||| Пройдите тест на определение уровня
+First game ||| Birinchi o'yin ||| Первая партия
+Finish a game against the computer ||| Kompyuterga qarshi o'yinni tugating ||| Завершите партию против компьютера
+First victory ||| Birinchi g'alaba ||| Первая победа
+Beat the computer ||| Kompyuterni yuting ||| Победите компьютер
+Checkmate! ||| Mat! ||| Мат!
+Win a game by checkmate ||| O'yinni mat bilan yuting ||| Выиграйте партию матом
+Strong opponent ||| Kuchli raqib ||| Сильный соперник
+Beat computer level 5 or higher ||| Kompyuterning 5-yoki undan yuqori darajasini yuting ||| Победите компьютер 5-го уровня или выше
+Student ||| Talaba ||| Ученик
+Complete your first lesson ||| Birinchi darsingizni tugating ||| Пройдите свой первый урок
+Dedicated ||| Qat'iyatli ||| Целеустремлённый
+Complete 5 lessons ||| 5 ta darsni tugating ||| Пройдите 5 уроков
+Scholar ||| Olim ||| Знаток
+Complete 10 lessons ||| 10 ta darsni tugating ||| Пройдите 10 уроков
+Path complete ||| Yo'l tugadi ||| Путь пройден
+Finish every lesson in your level ||| Darajangizdagi barcha darslarni tugating ||| Пройдите все уроки своего уровня
+Perfect quiz ||| Mukammal test ||| Идеальный тест
+Score 100% on a lesson quiz ||| Dars testida 100% natija oling ||| Наберите 100% в тесте урока
+Puzzle starter ||| Boshqotirma boshlovchisi ||| Начинающий решатель
+Solve your first puzzle ||| Birinchi boshqotirmangizni yeching ||| Решите свою первую задачу
+Puzzle fan ||| Boshqotirma ishqibozi ||| Любитель задач
+Solve 10 puzzles ||| 10 ta boshqotirma yeching ||| Решите 10 задач
+Puzzle master ||| Boshqotirma ustasi ||| Мастер задач
+Solve 25 puzzles ||| 25 ta boshqotirma yeching ||| Решите 25 задач
+On a roll ||| Zo'r ketyapti ||| В ударе
+Solve 5 puzzles in a row ||| Ketma-ket 5 ta boshqotirma yeching ||| Решите 5 задач подряд
+Unstoppable ||| To'xtatib bo'lmas ||| Неудержимый
+Solve 10 puzzles in a row ||| Ketma-ket 10 ta boshqotirma yeching ||| Решите 10 задач подряд
+Daily habit ||| Kundalik odat ||| Ежедневная привычка
+Solve a daily puzzle ||| Kunlik boshqotirmani yeching ||| Решите задачу дня
+Three days ||| Uch kun ||| Три дня
+Learn on 3 days in a row ||| Ketma-ket 3 kun o'rganing ||| Занимайтесь 3 дня подряд
+One week ||| Bir hafta ||| Одна неделя
+Learn on 7 days in a row ||| Ketma-ket 7 kun o'rganing ||| Занимайтесь 7 дней подряд
+Rookie ||| Yangi boshlovchi ||| Новобранец
+Plays quickly and often overlooks tactics. Great for learning the rules. ||| Tez o'ynaydi va taktikani tez-tez ko'rmay qoladi. Qoidalarni o'rganish uchun ajoyib. ||| Играет быстро и часто пропускает тактику. Отлично подходит для изучения правил.
+Sees one move ahead for both sides. Makes plenty of mistakes. ||| Ikkala tomon uchun bir yurish oldinni ko'radi. Ko'p xato qiladi. ||| Видит на один ход вперёд за обе стороны. Совершает много ошибок.
+Casual ||| Havaskor ||| Любитель
+Spots simple tactics, still slips under pressure. ||| Oddiy taktikani payqaydi, lekin bosim ostida xato qiladi. ||| Замечает простую тактику, но всё ещё ошибается под давлением.
+Club ||| Klub o'yinchisi ||| Клубный игрок
+Solid tactically. Punishes loose pieces. ||| Taktik jihatdan puxta. Himoyasiz figuralarni jazolaydi. ||| Надёжен в тактике. Наказывает за незащищённые фигуры.
+Strong ||| Kuchli ||| Сильный
+Calculates several moves ahead and rarely blunders. ||| Bir necha yurish oldinni hisoblaydi va kamdan-kam qo'pol xato qiladi. ||| Считает на несколько ходов вперёд и редко делает грубые ошибки.
+Deeper search with time management. ||| Vaqtni boshqarish bilan chuqurroq qidiruv. ||| Более глубокий поиск с управлением временем.
+Deep tactical calculation. ||| Chuqur taktik hisoblash. ||| Глубокий тактический расчёт.
+Maximum ||| Maksimal ||| Максимум
+The strongest setting this built-in engine offers. ||| Bu o'rnatilgan dvigatelning eng kuchli sozlamasi. ||| Самая сильная настройка этого встроенного движка.
+Forest ||| O'rmon ||| Лес
+Walnut ||| Yong'oq ||| Орех
+Slate ||| Tosh ||| Сланец
+Sand ||| Qum ||| Песок
+Midnight ||| Yarim tun ||| Полночь
+Classic ||| Klassik ||| Классика
+Emerald ||| Zumrad ||| Изумруд
+Ink & Ivory ||| Siyoh va fil suyagi ||| Чернила и слоновая кость
+Gold & Onyx ||| Oltin va oniks ||| Золото и оникс
+Untimed ||| Vaqtsiz ||| Без часов
+1 min ||| 1 daq ||| 1 мин
+3 | 2 ||| 3 | 2 ||| 3 | 2
+5 min ||| 5 daq ||| 5 мин
+10 min ||| 10 daq ||| 10 мин
+15 | 10 ||| 15 | 10 ||| 15 | 10
+pawn ||| piyoda ||| пешка
+knight ||| ot ||| конь
+bishop ||| fil ||| слон
+rook ||| rux ||| ладья
+queen ||| farzin ||| ферзь
+king ||| shoh ||| король
+piece ||| figura ||| фигура
+checkmate ||| mat ||| мат
+stalemate ||| pat ||| пат
+insufficient material ||| material yetishmasligi ||| недостаток материала
+threefold repetition ||| uch marta takrorlanish ||| троекратное повторение
+fifty-move rule ||| ellik yurish qoidasi ||| правило пятидесяти ходов
+resignation ||| taslim bo'lish ||| сдача
+time ||| vaqt ||| время
+agreement ||| kelishuv ||| соглашение
+timeout vs insufficient material ||| vaqt tugashi va material yetishmasligi ||| просрочка времени при недостатке материала
+by checkmate ||| mat bilan ||| матом
+by stalemate ||| pat bilan ||| из-за пата
+by insufficient material ||| material yetishmasligi tufayli ||| из-за недостатка материала
+by threefold repetition ||| uch marta takrorlanish tufayli ||| из-за троекратного повторения
+by the fifty-move rule ||| ellik yurish qoidasi bo'yicha ||| по правилу пятидесяти ходов
+by resignation ||| taslim bo'lish orqali ||| из-за сдачи
+on time ||| vaqt bo'yicha ||| по времени
+by agreement ||| kelishuv bilan ||| по соглашению
+on time (not enough material to mate) ||| vaqt bo'yicha (mat qo'yishga material yetarli emas) ||| по времени (материала для мата недостаточно)
+Home ||| Bosh sahifa ||| Главная
+Promote to queen ||| Farzinga aylantirish ||| Превратить в ферзя
+Promote to knight ||| Otga aylantirish ||| Превратить в коня
+Promote to rook ||| Ruxga aylantirish ||| Превратить в ладью
+Promote to bishop ||| Filga aylantirish ||| Превратить в слона
+Won vs computer level {level} ||| Kompyuterning {level}-darajasiga qarshi g'alaba ||| Победа над компьютером уровня {level}
+Lost vs computer level {level} ||| Kompyuterning {level}-darajasiga qarshi mag'lubiyat ||| Поражение от компьютера уровня {level}
+Drew vs computer level {level} ||| Kompyuterning {level}-darajasiga qarshi durang ||| Ничья с компьютером уровня {level}
+After {move}, the White {piece} can capture your {captured} with {reply}. ||| {move} dan keyin oq {piece} {reply} yurishi bilan sizning figurangizni ({captured}) ola oladi. ||| После {move} белая фигура ({piece}) может взять вашу фигуру ({captured}) ходом {reply}.
+After {move}, the Black {piece} can capture your {captured} with {reply}. ||| {move} dan keyin qora {piece} {reply} yurishi bilan sizning figurangizni ({captured}) ola oladi. ||| После {move} чёрная фигура ({piece}) может взять вашу фигуру ({captured}) ходом {reply}.
+{n} day|{n} days ||| {n} kun ||| {n} день|{n} дня|{n} дней
+Find the best move — {n} moves to find. ||| Eng yaxshi yurishni toping — topish kerak: {n} ta yurish. ||| Найдите лучший ход — нужно найти ходов: {n}.
+Solved on the first try. ||| Birinchi urinishda yechildi. ||| Решено с первой попытки.
+Solved. ||| Yechildi. ||| Решено.
+Remove a piece ||| Donani olib tashlash ||| Убрать фигуру
+Offline mode ||| Oflayn rejim ||| Офлайн-режим
+Online features need the Rookery server ||| Onlayn imkoniyatlar uchun Rookery serveri kerak ||| Для онлайн-функций нужен сервер Rookery
+Sign in ||| Kirish ||| Войти
+Sign up ||| Ro'yxatdan o'tish ||| Регистрация
+Profile ||| Profil ||| Профиль
+Rating ||| Reyting ||| Рейтинг
+Sign out ||| Chiqish ||| Выйти
+Menu ||| Menyu ||| Меню
+Close menu ||| Menyuni yopish ||| Закрыть меню
+Chess platform ||| Shaxmat platformasi ||| Шахматная платформа
+Play chess ||| Shaxmat o'ynash ||| Играть в шахматы
+More ||| Yana ||| Ещё
+Create account ||| Hisob yaratish ||| Создать аккаунт
+Join Rookery ||| Rookery'ga qo'shiling ||| Присоединяйтесь к Rookery
+Welcome back ||| Qaytganingiz bilan ||| С возвращением
+Play rated games online, climb the leaderboards and keep your progress on every device. ||| Onlayn reytingli o'yinlar o'ynang, reyting jadvallarida ko'tariling va taraqqiyotingizni barcha qurilmalarda saqlang. ||| Играйте онлайн рейтинговые партии, поднимайтесь в таблицах лидеров и храните прогресс на всех устройствах.
+Sign in to play online and sync your progress. ||| Onlayn o'ynash va taraqqiyotni sinxronlash uchun tizimga kiring. ||| Войдите, чтобы играть онлайн и синхронизировать прогресс.
+Username ||| Foydalanuvchi nomi ||| Имя пользователя
+Password ||| Parol ||| Пароль
+Username: 3–20 letters, digits, dash or underscore. Password: at least 8 characters with letters and digits. ||| Foydalanuvchi nomi: 3–20 ta harf, raqam, chiziqcha yoki pastki chiziq. Parol: kamida 8 belgi, harf va raqamlardan iborat. ||| Имя пользователя: 3–20 букв, цифр, дефисов или подчёркиваний. Пароль: не менее 8 символов, буквы и цифры.
+Enter your username and password. ||| Foydalanuvchi nomi va parolingizni kiriting. ||| Введите имя пользователя и пароль.
+Analysis board ||| Tahlil taxtasi ||| Доска анализа
+Import a game (PGN), step through it, and let Stockfish point out the mistakes. ||| O'yinni (PGN) yuklang, yurishlar bo'ylab yuring va Stockfish xatolarni ko'rsatsin. ||| Загрузите партию (PGN), пройдите по ходам, и Stockfish укажет на ошибки.
+Paste a PGN ||| PGN ni qo'ying ||| Вставьте PGN
+Load game ||| O'yinni yuklash ||| Загрузить партию
+Open .pgn file ||| .pgn faylni ochish ||| Открыть файл .pgn
+Try an example ||| Namunani sinab ko'ring ||| Попробовать пример
+Previous move ||| Oldingi yurish ||| Предыдущий ход
+Autoplay ||| Avtomatik ijro ||| Автовоспроизведение
+Next move ||| Keyingi yurish ||| Следующий ход
+End ||| Oxiri ||| Конец
+Evaluation graph ||| Baholash grafigi ||| График оценки
+Analyze game ||| O'yinni tahlil qilish ||| Анализировать партию
+Download PGN ||| PGN ni yuklab olish ||| Скачать PGN
+Load another game ||| Boshqa o'yinni yuklash ||| Загрузить другую партию
+Could not read the PGN: {error} ||| PGN ni o'qib bo'lmadi: {error} ||| Не удалось прочитать PGN: {error}
+Stockfish prefers {move} ||| Stockfish {move} ni afzal ko'radi ||| Stockfish предпочитает {move}
+your move lost about {n} pawns ||| yurishingiz taxminan {n} piyoda yo'qotdi ||| ваш ход потерял около {n} пешек
+Press "Analyze game" for Stockfish evaluations. ||| Stockfish baholarini ko'rish uchun “O'yinni tahlil qilish” tugmasini bosing. ||| Нажмите «Анализировать партию», чтобы увидеть оценки Stockfish.
+Stop ||| To'xtatish ||| Остановить
+Done — {n} blunders found ||| Tayyor — {n} ta qo'pol xato topildi ||| Готово — найдено грубых ошибок: {n}
+Done — no big blunders ||| Tayyor — katta xatolar yo'q ||| Готово — грубых ошибок нет
+Endgame trainer ||| Endshpil trenajyori ||| Тренажёр эндшпиля
+Endgames are won and lost by technique. Play each position against Stockfish until you convert it — or hold the draw. ||| Endshpillar texnika bilan yutiladi va yutqaziladi. Har bir pozitsiyani Stockfish'ga qarshi yutguningizcha — yoki durangni saqlab qolguningizcha o'ynang. ||| Эндшпили выигрываются и проигрываются техникой. Играйте каждую позицию против Stockfish, пока не реализуете её — или не удержите ничью.
+completed ||| bajarildi ||| пройдено
+Goal: win ||| Maqsad: yutish ||| Цель: выиграть
+Goal: hold the draw ||| Maqsad: durangni saqlash ||| Цель: удержать ничью
+You play White ||| Siz oq bilan o'ynaysiz ||| Вы играете белыми
+You play Black ||| Siz qora bilan o'ynaysiz ||| Вы играете чёрными
+All endgames ||| Barcha endshpillar ||| Все эндшпили
+Goal: checkmate the opponent ||| Maqsad: raqibga mat qo'yish ||| Цель: поставить мат сопернику
+Goal: do not lose — hold the draw ||| Maqsad: yutqazmaslik — durangni saqlash ||| Цель: не проиграть — удержать ничью
+Your moves: {n} of {max} ||| Yurishlaringiz: {n} / {max} ||| Ваши ходы: {n} из {max}
+Check! ||| Shoh! ||| Шах!
+Stockfish is thinking ||| Stockfish o'ylamoqda ||| Stockfish думает
+Checkmate — well done! ||| Mat — barakalla! ||| Мат — отлично!
+Draw (%s). Try again — look out for stalemate and the 50-move rule. ||| Durang (%s). Qayta urinib ko'ring — patga va 50 yurish qoidasiga e'tibor bering. ||| Ничья (%s). Попробуйте снова — берегитесь пата и правила 50 ходов.
+You lost this one. Try again. ||| Bu safar yutqazdingiz. Qayta urinib ko'ring. ||| В этот раз вы проиграли. Попробуйте снова.
+You even won it! ||| Hatto yutib oldingiz! ||| Вы даже выиграли!
+You lost. Try again. ||| Yutqazdingiz. Qayta urinib ko'ring. ||| Вы проиграли. Попробуйте снова.
+Draw secured — well held! ||| Durang saqlandi — yaxshi himoya! ||| Ничья удержана — отличная защита!
+You held the draw for {n} moves — well done! ||| Durangni {n} yurish davomida saqladingiz — barakalla! ||| Вы удерживали ничью {n} ходов — молодец!
+Out of moves — the win has to come faster. Try again. ||| Yurishlar tugadi — g'alaba tezroq kelishi kerak. Qayta urinib ko'ring. ||| Ходы закончились — выигрыш нужно реализовать быстрее. Попробуйте снова.
+Endgame completed! ||| Endshpil bajarildi! ||| Эндшпиль пройден!
+Not this time ||| Bu safar emas ||| В этот раз нет
+Try again ||| Qayta urinish ||| Попробовать снова
+Next endgame ||| Keyingi endshpil ||| Следующий эндшпиль
+Try {move} ||| {move} ni sinab ko'ring ||| Попробуйте {move}
+Friends need the Rookery server ||| Do'stlar uchun Rookery serveri kerak ||| Для друзей нужен сервер Rookery
+Accounts and friends live on the server. ||| Hisoblar va do'stlar serverda saqlanadi. ||| Аккаунты и друзья хранятся на сервере.
+Friends ||| Do'stlar ||| Друзья
+Play with people you know ||| Tanishlar bilan o'ynang ||| Играйте со знакомыми
+Sign in to see your friends ||| Do'stlaringizni ko'rish uchun kiring ||| Войдите, чтобы увидеть друзей
+Add friends, see who is online and challenge them to a game. ||| Do'stlar qo'shing, kim onlayn ekanini ko'ring va ularni o'yinga chorlang. ||| Добавляйте друзей, смотрите, кто онлайн, и вызывайте их на партию.
+Your friends ||| Sizning do'stlaringiz ||| Ваши друзья
+Friends can challenge each other to private games. ||| Do'stlar bir-birini shaxsiy o'yinga chorlashi mumkin. ||| Друзья могут вызывать друг друга на частные партии.
+Add a friend by username ||| Foydalanuvchi nomi bo'yicha do'st qo'shish ||| Добавить друга по имени
+Add ||| Qo'shish ||| Добавить
+Challenges ||| Chorlovlar ||| Вызовы
+challenges you to a {tc} game ||| sizni {tc} o'yiniga chorlaydi ||| вызывает вас на партию {tc}
+Accept ||| Qabul qilish ||| Принять
+Decline ||| Rad etish ||| Отклонить
+Friend requests ||| Do'stlik so'rovlari ||| Запросы в друзья
+Challenge ||| Chorlash ||| Вызвать
+Remove ||| Olib tashlash ||| Удалить
+No friends yet. Add someone by username, or open a player profile and press "Add friend". ||| Hozircha do'stlar yo'q. Foydalanuvchi nomi bo'yicha qo'shing yoki o'yinchi profilini ochib “Do'st qo'shish” ni bosing. ||| Друзей пока нет. Добавьте кого-нибудь по имени или откройте профиль игрока и нажмите «Добавить в друзья».
+Sent requests ||| Yuborilgan so'rovlar ||| Отправленные запросы
+Pending ||| Kutilmoqda ||| Ожидает
+You are now friends! ||| Endi siz do'stsiz! ||| Теперь вы друзья!
+Friend request sent ||| Do'stlik so'rovi yuborildi ||| Запрос в друзья отправлен
+Challenge {name} ||| {name}ni chorlash ||| Вызвать: {name}
+Send challenge ||| Chorlov yuborish ||| Отправить вызов
+Game aborted ||| O'yin bekor qilindi ||| Партия прервана
+White wins ||| Oq g'alaba qozondi ||| Белые выиграли
+Black wins ||| Qora g'alaba qozondi ||| Чёрные выиграли
+Online play needs the Rookery server ||| Onlayn o'yin uchun Rookery serveri kerak ||| Для онлайн-игры нужен сервер Rookery
+This copy of Rookery runs without the server, so games against other people are not available. Play the computer instead. ||| Rookery'ning bu nusxasi serversiz ishlayapti, shuning uchun boshqa odamlar bilan o'yinlar mavjud emas. Buning o'rniga kompyuter bilan o'ynang. ||| Эта копия Rookery работает без сервера, поэтому партии с другими людьми недоступны. Играйте с компьютером.
+Game not found ||| O'yin topilmadi ||| Партия не найдена
+No moves yet. ||| Hozircha yurishlar yo'q. ||| Ходов пока нет.
+Chat ||| Chat ||| Чат
+Say something kind… ||| Yaxshi biror gap yozing… ||| Напишите что-нибудь доброе…
+Message ||| Xabar ||| Сообщение
+Send ||| Yuborish ||| Отправить
+Waiting for opponent… ||| Raqib kutilmoqda… ||| Ожидание соперника…
+Waiting for your opponent to join… ||| Raqibingiz qo'shilishi kutilmoqda… ||| Ожидание, пока соперник присоединится…
+You are watching ||| Siz kuzatyapsiz ||| Вы наблюдаете
+Opponent's move ||| Raqib yuradi ||| Ход соперника
+Rated ||| Reytingli ||| Рейтинговая
+vs ||| vs ||| против
+Private game ||| Shaxsiy o'yin ||| Частная партия
+Your opponent offers a draw. ||| Raqibingiz durang taklif qilmoqda. ||| Соперник предлагает ничью.
+Draw offered — waiting for an answer. ||| Durang taklif qilindi — javob kutilmoqda. ||| Ничья предложена — ждём ответа.
+Rating change ||| Reyting o'zgarishi ||| Изменение рейтинга
+Invite a friend ||| Do'stni taklif qilish ||| Пригласить друга
+Share this link. The game starts as soon as your friend opens it and signs in. ||| Bu havolani ulashing. Do'stingiz uni ochib kirishi bilan o'yin boshlanadi. ||| Поделитесь этой ссылкой. Партия начнётся, как только друг откроет её и войдёт.
+Game link ||| O'yin havolasi ||| Ссылка на партию
+Copy ||| Nusxalash ||| Копировать
+Waiting for your opponent… ||| Raqibingiz kutilmoqda… ||| Ожидание соперника…
+You are invited ||| Siz taklif qilindingiz ||| Вас пригласили
+{name} invited you to a {tc} game. ||| {name} sizni {tc} o'yiniga taklif qildi. ||| {name} приглашает вас на партию {tc}.
+Join the game ||| O'yinga qo'shilish ||| Присоединиться к партии
+Sign in to join ||| Qo'shilish uchun kiring ||| Войдите, чтобы присоединиться
+Abort ||| Bekor qilish ||| Прервать
+Rematch ||| Revanş ||| Реванш
+Analyze ||| Tahlil qilish ||| Анализ
+Report opponent ||| Raqib ustidan shikoyat ||| Пожаловаться на соперника
+New opponent ||| Yangi raqib ||| Новый соперник
+You will lose the game. ||| O'yinni yutqazasiz. ||| Вы проиграете партию.
+Report {name} ||| {name} ustidan shikoyat ||| Жалоба на {name}
+Reason ||| Sabab ||| Причина
+Cheating ||| Aldash ||| Читерство
+Abusive behaviour ||| Haqoratli xulq ||| Оскорбительное поведение
+Spam ||| Spam ||| Спам
+Other ||| Boshqa ||| Другое
+Details (optional) ||| Tafsilotlar (ixtiyoriy) ||| Подробности (необязательно)
+Send report ||| Shikoyat yuborish ||| Отправить жалобу
+No messages yet. ||| Hozircha xabarlar yo'q. ||| Сообщений пока нет.
+Ready for your next game? ||| Keyingi o'yinga tayyormisiz? ||| Готовы к следующей партии?
+Play, learn and improve at chess. ||| Shaxmat o'ynang, o'rganing va yaxshilang. ||| Играйте, учитесь и совершенствуйтесь в шахматах.
+Rated games against real players, Stockfish at every strength, lessons, puzzles and tournaments — in one place. ||| Haqiqiy o'yinchilar bilan reytingli o'yinlar, har qanday kuchdagi Stockfish, darslar, boshqotirmalar va turnirlar — bir joyda. ||| Рейтинговые партии с настоящими игроками, Stockfish любой силы, уроки, задачи и турниры — в одном месте.
+Lessons that fit your level, puzzles, and Stockfish as a sparring partner — all on this device. ||| Darajangizga mos darslar, boshqotirmalar va sparring sherik sifatida Stockfish — hammasi shu qurilmada. ||| Уроки по вашему уровню, задачи и Stockfish в роли спарринг-партнёра — всё на этом устройстве.
+Play a friend ||| Do'st bilan o'ynash ||| Играть с другом
+Two players ||| Ikki o'yinchi ||| Два игрока
+Best rating ||| Eng yaxshi reyting ||| Лучший рейтинг
+Sign in for a rating ||| Reyting uchun kiring ||| Войдите, чтобы получить рейтинг
+Day streak ||| Kunlik seriya ||| Серия дней
+A fresh tactic every day. Keep your streak alive. ||| Har kuni yangi taktika. Seriyangizni saqlang. ||| Новая тактика каждый день. Не прерывайте серию.
+Practise more ||| Ko'proq mashq qilish ||| Тренироваться ещё
+From the first move to master-level ideas. ||| Birinchi yurishdan ustoz darajasidagi g'oyalargacha. ||| От первого хода до идей мастерского уровня.
+Open ||| Ochish ||| Открыть
+Live now ||| Hozir jonli ||| Сейчас в эфире
+Live games need the Rookery server. ||| Jonli o'yinlar uchun Rookery serveri kerak. ||| Для прямых трансляций партий нужен сервер Rookery.
+Tournaments ||| Turnirlar ||| Турниры
+Tournaments need the Rookery server. ||| Turnirlar uchun Rookery serveri kerak. ||| Для турниров нужен сервер Rookery.
+Sign in to keep a history of your games. ||| O'yinlaringiz tarixini saqlash uchun kiring. ||| Войдите, чтобы сохранять историю партий.
+Your games against the computer appear in Progress. ||| Kompyuterga qarshi o'yinlaringiz “Taraqqiyot” bo'limida ko'rinadi. ||| Ваши партии с компьютером отображаются в разделе «Прогресс».
+News ||| Yangiliklar ||| Новости
+News needs the Rookery server. ||| Yangiliklar uchun Rookery serveri kerak. ||| Для новостей нужен сервер Rookery.
+Featured ||| Tavsiya etilgan ||| Рекомендуем
+Opening of the day ||| Kun debyuti ||| Дебют дня
+Explore openings ||| Debyutlarni o'rganish ||| Изучать дебюты
+Endgame of the day ||| Kun endshpili ||| Эндшпиль дня
+Train it ||| Mashq qilish ||| Потренироваться
+Analysis ||| Tahlil ||| Анализ
+Review a game with Stockfish ||| O'yinni Stockfish bilan ko'rib chiqing ||| Разберите партию со Stockfish
+Import a PGN and find your mistakes. ||| PGN ni yuklang va xatolaringizni toping. ||| Загрузите PGN и найдите свои ошибки.
+Open analysis board ||| Tahlil taxtasini ochish ||| Открыть доску анализа
+Watch more ||| Ko'proq kuzatish ||| Смотреть ещё
+No games right now. ||| Hozir o'yinlar yo'q. ||| Сейчас партий нет.
+Start one ||| Birini boshlash ||| Начать партию
+Running ||| Davom etmoqda ||| Идёт
+No tournaments scheduled. ||| Turnirlar rejalashtirilmagan. ||| Турниров не запланировано.
+No news yet. ||| Hozircha yangiliklar yo'q. ||| Новостей пока нет.
+W ||| G' ||| В
+L ||| M ||| П
+D ||| D ||| Н
+All games ||| Barcha o'yinlar ||| Все партии
+No games yet. ||| Hozircha o'yinlar yo'q. ||| Партий пока нет.
+Play your first game ||| Birinchi o'yiningizni o'ynang ||| Сыграйте первую партию
+Leaderboards need the Rookery server ||| Reyting jadvallari uchun Rookery serveri kerak ||| Для таблиц лидеров нужен сервер Rookery
+Ratings are kept on the server. Run Rookery with its server to see them. ||| Reytinglar serverda saqlanadi. Ularni ko'rish uchun Rookery'ni server bilan ishga tushiring. ||| Рейтинги хранятся на сервере. Запустите Rookery вместе с сервером, чтобы их увидеть.
+Leaderboards ||| Reyting jadvallari ||| Таблицы лидеров
+Top players ||| Eng yaxshi o'yinchilar ||| Лучшие игроки
+The 50 highest ratings. Play at least 3 rated games to be listed. ||| 50 ta eng yuqori reyting. Ro'yxatga tushish uchun kamida 3 ta reytingli o'yin o'ynang. ||| 50 самых высоких рейтингов. Чтобы попасть в список, сыграйте не менее 3 рейтинговых партий.
+No ranked players yet ||| Hozircha reytingli o'yinchilar yo'q ||| Рейтинговых игроков пока нет
+Be the first: play rated games to appear here. ||| Birinchi bo'ling: bu yerda ko'rinish uchun reytingli o'yinlar o'ynang. ||| Будьте первым: сыграйте рейтинговые партии, чтобы появиться здесь.
+Play online ||| Onlayn o'ynash ||| Играть онлайн
+Player ||| O'yinchi ||| Игрок
+Games ||| O'yinlar ||| Партии
+Win rate ||| G'alaba ulushi ||| Процент побед
+Two players, one device ||| Ikki o'yinchi, bitta qurilma ||| Два игрока, одно устройство
+Hand the board back and forth. No account and no internet needed. ||| Taxtani bir-biringizga uzating. Hisob ham, internet ham kerak emas. ||| Передавайте доску друг другу. Не нужны ни аккаунт, ни интернет.
+Turn the board after every move ||| Har yurishdan keyin taxtani aylantirish ||| Поворачивать доску после каждого хода
+Handy when you sit on opposite sides of a phone or tablet. ||| Telefon yoki planshetning qarama-qarshi tomonida o'tirganingizda qulay. ||| Удобно, если вы сидите по разные стороны телефона или планшета.
+White player ||| Oq o'yinchi ||| Игрок белыми
+Black player ||| Qora o'yinchi ||| Игрок чёрными
+White resigns ||| Oq taslim bo'ladi ||| Белые сдаются
+Black resigns ||| Qora taslim bo'ladi ||| Чёрные сдаются
+Draw by agreement ||| Kelishuv bilan durang ||| Ничья по соглашению
+The game in progress will be abandoned. ||| Davom etayotgan o'yin tashlab ketiladi. ||| Текущая партия будет оставлена.
+Agree to a draw? ||| Durangga rozimisiz? ||| Согласиться на ничью?
+Both players accept the draw. ||| Ikkala o'yinchi ham durangni qabul qiladi. ||| Оба игрока принимают ничью.
+won the game. ||| o'yinda g'alaba qozondi. ||| выиграл партию.
+News needs the Rookery server ||| Yangiliklar uchun Rookery serveri kerak ||| Для новостей нужен сервер Rookery
+Articles are published from the admin panel of the server. ||| Maqolalar serverning admin panelidan e'lon qilinadi. ||| Статьи публикуются из админ-панели сервера.
+Article not found ||| Maqola topilmadi ||| Статья не найдена
+All news ||| Barcha yangiliklar ||| Все новости
+What is new at Rookery ||| Rookery'da nima yangilik ||| Что нового в Rookery
+Announcements, events and chess stories. ||| E'lonlar, tadbirlar va shaxmat hikoyalari. ||| Объявления, события и шахматные истории.
+Read more ||| Batafsil ||| Читать далее
+No news yet ||| Hozircha yangiliklar yo'q ||| Новостей пока нет
+Check back soon. ||| Tez orada qaytib keling. ||| Загляните позже.
+Create a private game ||| Shaxsiy o'yin yaratish ||| Создать частную партию
+Find an opponent ||| Raqib topish ||| Найти соперника
+Pick the time control, then send the link to your friend. ||| Vaqt nazoratini tanlang, so'ng havolani do'stingizga yuboring. ||| Выберите контроль времени и отправьте ссылку другу.
+We pair you with a player of similar strength. Your rating changes only in rated games. ||| Sizni teng kuchdagi o'yinchi bilan juftlaymiz. Reyting faqat reytingli o'yinlarda o'zgaradi. ||| Мы подберём соперника вашей силы. Рейтинг меняется только в рейтинговых партиях.
+Quick pairing ||| Tez juftlash ||| Быстрый подбор
+With a friend ||| Do'st bilan ||| С другом
+Your rating ||| Sizning reytingingiz ||| Ваш рейтинг
+Rated game ||| Reytingli o'yin ||| Рейтинговая партия
+Casual games never change your rating. ||| Oddiy o'yinlar reytingni hech qachon o'zgartirmaydi. ||| Обычные партии никогда не меняют рейтинг.
+Create game link ||| O'yin havolasini yaratish ||| Создать ссылку на партию
+Play {tc} ||| {tc} o'ynash ||| Играть {tc}
+You will be asked to sign in or create a free account. ||| Sizdan tizimga kirish yoki bepul hisob yaratish so'raladi. ||| Вам предложат войти или создать бесплатный аккаунт.
+How it works ||| Qanday ishlaydi ||| Как это работает
+The server keeps the clock and checks every move. ||| Soatni server yuritadi va har bir yurishni tekshiradi. ||| Часы ведёт сервер, он же проверяет каждый ход.
+Connection lost? Reopen the game page — the clock kept running fairly. ||| Aloqa uzildimi? O'yin sahifasini qayta oching — soat adolatli yurishda davom etdi. ||| Связь пропала? Откройте страницу партии снова — часы честно продолжали идти.
+Rated games use an Elo rating per time control ({cat}: {r}). ||| Reytingli o'yinlarda har bir vaqt nazorati uchun Elo reytingi ishlatiladi ({cat}: {r}). ||| В рейтинговых партиях используется рейтинг Эло для каждого контроля времени ({cat}: {r}).
+Prefer a computer? ||| Kompyuter ma'qulmi? ||| Хотите играть с компьютером?
+Nobody online right now? Play Stockfish while you wait. ||| Hozir onlayn hech kim yo'qmi? Kutayotganda Stockfish bilan o'ynang. ||| Никого нет онлайн? Сыграйте со Stockfish, пока ждёте.
+Searching for an opponent… ||| Raqib qidirilmoqda… ||| Поиск соперника…
+Quiet right now — the search range keeps widening. You can also ||| Hozir tinch — qidiruv doirasi kengayib bormoqda. Shuningdek ||| Сейчас тихо — диапазон поиска расширяется. Вы также можете
+play the computer ||| kompyuter bilan o'ynashingiz mumkin ||| сыграть с компьютером
+Opening explorer ||| Debyutlar tadqiqotchisi ||| Обозреватель дебютов
+Play moves on the board to see which opening you are in and what usually comes next — or pick a line and practise it. ||| Qaysi debyutda ekaningizni va odatda nima bo'lishini ko'rish uchun taxtada yurishlar qiling — yoki variantni tanlab mashq qiling. ||| Делайте ходы на доске, чтобы увидеть, в каком вы дебюте и что обычно следует дальше, — или выберите линию и отработайте её.
+Take back ||| Yurishni qaytarish ||| Взять ход назад
+Start position ||| Boshlang'ich pozitsiya ||| Начальная позиция
+Browse openings ||| Debyutlarni ko'rish ||| Список дебютов
+Search by name, ECO code or moves ||| Nomi, ECO kodi yoki yurishlar bo'yicha qidirish ||| Поиск по названию, коду ECO или ходам
+Search openings ||| Debyutlarni qidirish ||| Поиск дебютов
+Practising ||| Mashq qilinmoqda ||| Тренировка
+Your move — play the book move for {side}. ||| Sizning yurishingiz — {side} uchun kitobdagi yurishni qiling. ||| Ваш ход — сыграйте книжный ход за {side}.
+Opponent plays… ||| Raqib yuradi… ||| Соперник ходит…
+Stop practising ||| Mashqni to'xtatish ||| Остановить тренировку
+Practise as White ||| Oq bilan mashq qilish ||| Тренироваться за белых
+Practise as Black ||| Qora bilan mashq qilish ||| Тренироваться за чёрных
+Out of book ||| Kitobdan tashqarida ||| Вне книги
+Starting position ||| Boshlang'ich pozitsiya ||| Начальная позиция
+This move order is not in the opening database. ||| Bu yurishlar tartibi debyutlar bazasida yo'q. ||| Такого порядка ходов нет в базе дебютов.
+Play a first move, or choose an opening on the right. ||| Birinchi yurishni qiling yoki o'ngdan debyutni tanlang. ||| Сделайте первый ход или выберите дебют справа.
+Book moves ||| Kitob yurishlari ||| Книжные ходы
+lines ||| variant ||| линий
+Nothing found. ||| Hech narsa topilmadi. ||| Ничего не найдено.
+Choose how you want to play ||| Qanday o'ynashni tanlang ||| Выберите, как хотите играть
+Rated games against real people, friends by link, or a Stockfish opponent at your level. ||| Haqiqiy odamlar bilan reytingli o'yinlar, havola orqali do'stlar yoki darajangizdagi Stockfish raqib. ||| Рейтинговые партии с живыми людьми, друзья по ссылке или Stockfish вашего уровня.
+You have a game in progress. ||| Sizda davom etayotgan o'yin bor. ||| У вас есть незавершённая партия.
+Resume ||| Davom ettirish ||| Продолжить
+Quick pairing with a player of your strength. Rated or casual. ||| Kuchingizdagi o'yinchi bilan tez juftlash. Reytingli yoki oddiy. ||| Быстрый подбор соперника вашей силы. Рейтинговая или обычная.
+Needs the Rookery server — not available in this copy. ||| Rookery serveri kerak — bu nusxada mavjud emas. ||| Нужен сервер Rookery — в этой копии недоступно.
+Create a private room and share the link — your friend joins in one click. ||| Shaxsiy xona yarating va havolani ulashing — do'stingiz bir bosishda qo'shiladi. ||| Создайте частную комнату и поделитесь ссылкой — друг присоединится в один клик.
+Stockfish 19 with eight levels from beginner to full strength. Works offline. ||| Stockfish 19: boshlovchidan to'liq kuchgacha sakkizta daraja. Oflayn ishlaydi. ||| Stockfish 19: восемь уровней от новичка до полной силы. Работает офлайн.
+Pass the board between you. Clocks, undo and PGN included. ||| Taxtani bir-biringizga uzating. Soat, yurishni qaytarish va PGN bor. ||| Передавайте доску друг другу. Часы, отмена хода и PGN включены.
+Arena events with prizes of glory: score points in a time window. ||| Shon-sharaf uchun arena tadbirlari: vaqt oralig'ida ochko to'plang. ||| Арена-события во славу: набирайте очки в течение отведённого времени.
+Import a PGN, step through the moves and ask Stockfish what it thinks. ||| PGN ni yuklang, yurishlar bo'ylab yuring va Stockfish'dan fikrini so'rang. ||| Загрузите PGN, пройдите по ходам и узнайте мнение Stockfish.
+This copy of Rookery is running without the server: online games, accounts, friends, tournaments and leaderboards are unavailable. Everything else works offline. ||| Rookery'ning bu nusxasi serversiz ishlayapti: onlayn o'yinlar, hisoblar, do'stlar, turnirlar va reyting jadvallari mavjud emas. Qolgan hamma narsa oflayn ishlaydi. ||| Эта копия Rookery работает без сервера: онлайн-партии, аккаунты, друзья, турниры и таблицы лидеров недоступны. Всё остальное работает офлайн.
+ready (Stockfish 19, runs locally) ||| tayyor (Stockfish 19, mahalliy ishlaydi) ||| готов (Stockfish 19, работает локально)
+Your chess profile ||| Sizning shaxmat profilingiz ||| Ваш шахматный профиль
+Sign in to see your profile ||| Profilingizni ko'rish uchun kiring ||| Войдите, чтобы увидеть профиль
+Your rating, game history, achievements and learning progress live here. ||| Reytingingiz, o'yinlar tarixi, yutuqlaringiz va o'quv taraqqiyotingiz shu yerda. ||| Здесь живут ваш рейтинг, история партий, достижения и прогресс в обучении.
+Player not found ||| O'yinchi topilmadi ||| Игрок не найден
+games ||| o'yin ||| партий
+Peak ||| Eng yuqori ||| Максимум
+In progress ||| Davom etmoqda ||| Идёт
+Learning progress ||| O'quv taraqqiyoti ||| Прогресс в обучении
+Details ||| Tafsilotlar ||| Подробнее
+Lessons ||| Darslar ||| Уроки
+Puzzle accuracy {n}% ||| Boshqotirma aniqligi {n}% ||| Точность решения задач {n}%
+synced with your account ||| hisobingiz bilan sinxronlangan ||| синхронизировано с аккаунтом
+Member since {date} ||| A'zo bo'lgan sana: {date} ||| Участник с {date}
+Edit profile ||| Profilni tahrirlash ||| Изменить профиль
+Request sent ||| So'rov yuborildi ||| Запрос отправлен
+Add friend ||| Do'st qo'shish ||| Добавить в друзья
+Report ||| Shikoyat qilish ||| Пожаловаться
+Statistics ||| Statistika ||| Статистика
+Wins ||| G'alabalar ||| Победы
+Draws ||| Duranglar ||| Ничьи
+Losses ||| Mag'lubiyatlar ||| Поражения
+No rated games yet. ||| Hozircha reytingli o'yinlar yo'q. ||| Рейтинговых партий пока нет.
+Score rate {n}% ||| Ochko ulushi {n}% ||| Доля очков {n}%
+Favourite openings ||| Sevimli debyutlar ||| Любимые дебюты
+Play more games and the openings you like will show up here. ||| Ko'proq o'yin o'ynang — yoqtirgan debyutlaringiz shu yerda ko'rinadi. ||| Играйте больше партий — любимые дебюты появятся здесь.
+Accounts and ratings need the Rookery server. Your learning progress below is stored on this device. ||| Hisoblar va reytinglar uchun Rookery serveri kerak. Quyidagi o'quv taraqqiyotingiz shu qurilmada saqlanadi. ||| Для аккаунтов и рейтингов нужен сервер Rookery. Ваш прогресс в обучении ниже хранится на этом устройстве.
+Profile picture ||| Profil rasmi ||| Фото профиля
+Avatar {n} ||| {n}-avatar ||| Аватар {n}
+Upload your own ||| O'zingiznikini yuklash ||| Загрузить своё
+SVG, PNG or WebP, up to 100 KB ||| SVG, PNG yoki WebP, 100 KB gacha ||| SVG, PNG или WebP, до 100 КБ
+Custom picture in use ||| O'z rasmingiz ishlatilmoqda ||| Используется своё фото
+Country ||| Mamlakat ||| Страна
+About you ||| O'zingiz haqingizda ||| О себе
+Save ||| Saqlash ||| Сохранить
+Larger than 100 KB. ||| 100 KB dan katta. ||| Больше 100 КБ.
+Account ||| Hisob ||| Аккаунт
+Your progress is synced with your account. ||| Taraqqiyotingiz hisobingiz bilan sinxronlanadi. ||| Ваш прогресс синхронизируется с аккаунтом.
+Change password ||| Parolni o'zgartirish ||| Сменить пароль
+Sign in to play rated games, keep your rating and sync your progress between devices. ||| Reytingli o'yinlar o'ynash, reytingni saqlash va taraqqiyotni qurilmalar o'rtasida sinxronlash uchun kiring. ||| Войдите, чтобы играть рейтинговые партии, сохранять рейтинг и синхронизировать прогресс между устройствами.
+Engine ||| Dvigatel ||| Движок
+Built-in engine ||| O'rnatilgan dvigatel ||| Встроенный движок
+Your lessons, puzzles and achievements are saved with your account and follow you to other devices. Settings and the offline cache stay in this browser. ||| Darslar, boshqotirmalar va yutuqlaringiz hisobingiz bilan saqlanadi va boshqa qurilmalarga ham o'tadi. Sozlamalar va oflayn kesh shu brauzerda qoladi. ||| Ваши уроки, задачи и достижения сохраняются в аккаунте и следуют за вами на другие устройства. Настройки и офлайн-кэш остаются в этом браузере.
+Your level, progress and settings are stored <b>only on this device and in this browser</b> (IndexedDB). Clearing your browser data erases them. Sign in to sync your progress between devices. ||| Darajangiz, taraqqiyotingiz va sozlamalaringiz <b>faqat shu qurilmada va shu brauzerda</b> (IndexedDB) saqlanadi. Brauzer ma'lumotlarini tozalash ularni o'chiradi. Taraqqiyotni qurilmalar o'rtasida sinxronlash uchun kiring. ||| Ваш уровень, прогресс и настройки хранятся <b>только на этом устройстве и в этом браузере</b> (IndexedDB). Очистка данных браузера их удалит. Войдите, чтобы синхронизировать прогресс между устройствами.
+Current password ||| Joriy parol ||| Текущий пароль
+New password ||| Yangi parol ||| Новый пароль
+<b>Stockfish 19 ready</b> — runs on this device in a background worker, no internet needed. Response {ms} ms. ||| <b>Stockfish 19 tayyor</b> — shu qurilmada fon jarayonida ishlaydi, internet kerak emas. Javob vaqti {ms} ms. ||| <b>Stockfish 19 готов</b> — работает на этом устройстве в фоновом потоке, интернет не нужен. Отклик {ms} мс.
+<b>Built-in engine ready</b> — runs on this device ({mode}), no internet needed. Response {ms} ms. It is a compact alpha-beta search engine (8 levels). ||| <b>O'rnatilgan dvigatel tayyor</b> — shu qurilmada ({mode}) ishlaydi, internet kerak emas. Javob vaqti {ms} ms. Bu ixcham alfa-beta qidiruv dvigateli (8 daraja). ||| <b>Встроенный движок готов</b> — работает на этом устройстве ({mode}), интернет не нужен. Отклик {ms} мс. Это компактный движок с альфа-бета-поиском (8 уровней).
+Tournaments need the Rookery server ||| Turnirlar uchun Rookery serveri kerak ||| Для турниров нужен сервер Rookery
+Events are organised from the admin panel of the server. ||| Tadbirlar serverning admin panelidan tashkil etiladi. ||| События организуются из админ-панели сервера.
+Arena tournaments ||| Arena turnirlari ||| Арена-турниры
+Join, then play as many games as you can before the time runs out. Win 2 points, draw 1 — two wins in a row doubles your points. ||| Qo'shiling va vaqt tugaguncha iloji boricha ko'p o'yin o'ynang. G'alaba — 2 ochko, durang — 1; ketma-ket ikki g'alaba ochkolarni ikki baravar qiladi. ||| Присоединяйтесь и сыграйте как можно больше партий до окончания времени. Победа — 2 очка, ничья — 1; две победы подряд удваивают очки.
+Ends in {time} ||| Tugashiga {time} qoldi ||| Закончится через {time}
+Finished ||| Tugagan ||| Завершён
+No tournaments scheduled ||| Turnirlar rejalashtirilmagan ||| Турниров не запланировано
+New events appear here — check back soon. ||| Yangi tadbirlar shu yerda ko'rinadi — tez orada qaytib keling. ||| Новые события появятся здесь — загляните позже.
+Tournament not found ||| Turnir topilmadi ||| Турнир не найден
+All tournaments ||| Barcha turnirlar ||| Все турниры
+Play next game ||| Keyingi o'yinni o'ynash ||| Играть следующую партию
+You are in ||| Siz qatnashyapsiz ||| Вы участвуете
+Withdraw ||| Chiqib ketish ||| Выйти из турнира
+Join tournament ||| Turnirga qo'shilish ||| Присоединиться к турниру
+Looking for an opponent in the tournament… ||| Turnirda raqib qidirilmoqda… ||| Поиск соперника в турнире…
+Points ||| Ochkolar ||| Очки
+W/D/L ||| G'/D/M ||| В/Н/П
+Nobody has joined yet. ||| Hali hech kim qo'shilmagan. ||| Пока никто не присоединился.
+Watching needs the Rookery server ||| Kuzatish uchun Rookery serveri kerak ||| Для просмотра нужен сервер Rookery
+Live games are only available when Rookery runs with its server. ||| Jonli o'yinlar faqat Rookery server bilan ishlaganda mavjud. ||| Прямые трансляции доступны только когда Rookery работает с сервером.
+moves ||| yurish ||| ходов
+Watch ||| Kuzatish ||| Смотреть
+Live games ||| Jonli o'yinlar ||| Партии онлайн
+Follow the strongest games happening right now. Moves and clocks update live. ||| Hozir o'ynalayotgan eng kuchli o'yinlarni kuzating. Yurishlar va soatlar jonli yangilanadi. ||| Следите за сильнейшими партиями, идущими прямо сейчас. Ходы и часы обновляются в реальном времени.
+Top game ||| Eng yaxshi o'yin ||| Главная партия
+Watch this game ||| Bu o'yinni kuzatish ||| Смотреть эту партию
+More games ||| Boshqa o'yinlar ||| Ещё партии
+No games right now ||| Hozir o'yinlar yo'q ||| Сейчас партий нет
+When players start games you can watch them here. Start one yourself! ||| O'yinchilar o'yin boshlaganda ularni shu yerda kuzatishingiz mumkin. O'zingiz ham birini boshlang! ||| Когда игроки начнут партии, вы сможете смотреть их здесь. Начните свою!
+Bullet ||| Bulet ||| Пуля
+Blitz ||| Blits ||| Блиц
+Rapid ||| Rapid ||| Рапид
+Classical ||| Klassika ||| Классика
+King and queen vs king ||| Shoh va farzin shohga qarshi ||| Король и ферзь против короля
+Use the queen to shrink the box around the king, then bring your own king closer. Watch out for stalemate! ||| Farzin bilan shoh atrofidagi qutini toraytiring, so'ng o'z shohingizni yaqinlashtiring. Patdan ehtiyot bo'ling! ||| Ферзём сужайте «коробку» вокруг короля, затем подведите своего короля. Берегитесь пата!
+King and rook vs king ||| Shoh va rux shohga qarshi ||| Король и ладья против короля
+Cut the king off with the rook, push it to the edge, and use the opposition to give mate. ||| Rux bilan shohni kesib qo'ying, chetga suring va oppozitsiya yordamida mat qo'ying. ||| Отрежьте короля ладьёй, оттесните к краю и поставьте мат, используя оппозицию.
+Rook mate with the king cornered ||| Shoh burchakda: rux bilan mat ||| Мат ладьёй, король в углу
+The enemy king is already near the edge. Find the quickest way to mate. ||| Raqib shohi allaqachon chetga yaqin. Mat qo'yishning eng tez yo'lini toping. ||| Король соперника уже у края. Найдите самый быстрый путь к мату.
+Back-rank mate ||| Oxirgi gorizontalda mat ||| Мат по последней горизонтали
+The black king has no escape squares. Is there a check that cannot be blocked? ||| Qora shohning qochadigan katagi yo'q. To'sib bo'lmaydigan shoh bormi? ||| У чёрного короля нет полей для отступления. Есть ли шах, от которого нельзя прикрыться?
+Two bishops vs king ||| Ikki fil shohga qarshi ||| Два слона против короля
+Two bishops on neighbouring diagonals form a wall. Drive the king to a corner. ||| Qo'shni diagonallardagi ikki fil devor hosil qiladi. Shohni burchakka haydang. ||| Два слона на соседних диагоналях образуют стену. Загоните короля в угол.
+King and pawn vs king: win ||| Shoh va piyoda shohga qarshi: g'alaba ||| Король и пешка против короля: выигрыш
+Your king is in front of the pawn on the sixth rank: that wins. Keep the opposition and promote. ||| Shohingiz oltinchi gorizontalda piyoda oldida: bu g'alaba beradi. Oppozitsiyani saqlang va piyodani o'tkazing. ||| Ваш король стоит перед пешкой на шестой горизонтали — это выигрывает. Держите оппозицию и проводите пешку.
+Rook and pawn vs king ||| Rux va piyoda shohga qarshi ||| Ладья и пешка против короля
+Cut the king off along a file with the rook, then march the pawn forward with your king. ||| Rux bilan shohni vertikal bo'ylab kesib qo'ying, so'ng shohingiz bilan piyodani oldinga olib boring. ||| Отрежьте короля ладьёй по вертикали, затем проводите пешку вперёд вместе со своим королём.
+Opposition: hold the draw ||| Oppozitsiya: durangni saqlang ||| Оппозиция: удержите ничью
+You are Black. Keep your king in front of the pawn and take the opposition whenever you can. ||| Siz qora bilan o'ynaysiz. Shohingizni piyoda oldida tuting va imkon bo'lsa oppozitsiyani oling. ||| Вы играете чёрными. Держите короля перед пешкой и занимайте оппозицию при каждой возможности.
+Lucena position ||| Lucena pozitsiyasi ||| Позиция Лусены
+Build a bridge: bring the rook to the fourth rank, step out with the king and shelter behind the rook. ||| Ko'prik quring: ruxni to'rtinchi gorizontalga olib boring, shoh bilan chiqing va rux ortidan panoh toping. ||| Постройте мост: выведите ладью на четвёртую горизонталь, выйдите королём и укройтесь за ладьёй.
+Philidor position: hold the draw ||| Filidor pozitsiyasi: durangni saqlang ||| Позиция Филидора: удержите ничью
+You are Black. Keep the rook on the sixth rank until the pawn advances, then check from behind. ||| Siz qora bilan o'ynaysiz. Piyoda oldinga yurmaguncha ruxni oltinchi gorizontalda tuting, so'ng orqadan shoh bering. ||| Вы играете чёрными. Держите ладью на шестой горизонтали, пока пешка не продвинется, затем давайте шахи сзади.
+Bishop and knight vs king ||| Fil va ot shohga qarshi ||| Слон и конь против короля
+The hardest basic mate: drive the king to a corner of the bishop's colour, using the "W" knight manoeuvre. ||| Eng qiyin asosiy mat: shohni filning rangidagi burchakka haydang, otning “W” manevridan foydalaning. ||| Самый сложный базовый мат: загоните короля в угол цвета слона, используя манёвр коня «W».
+Basic mates ||| Asosiy matlar ||| Базовые маты
+Essential endings ||| Muhim endshpillar ||| Важные окончания
+Classic positions ||| Klassik pozitsiyalar ||| Классические позиции
+Flank & unusual openings ||| Qanot va noodatiy debyutlar ||| Фланговые и необычные дебюты
+Semi-open games (1.e4, not 1…e5) ||| Yarim ochiq o'yinlar (1.e4, 1…e5 emas) ||| Полуоткрытые партии (1.e4, не 1…e5)
+Open games & French ||| Ochiq o'yinlar va Fransuz ||| Открытые партии и французская
+Closed games & Queen's Gambit ||| Yopiq o'yinlar va Farzin gambiti ||| Закрытые партии и ферзевый гамбит
+Indian defences ||| Hind himoyalari ||| Индийские защиты
+Both sides claim the centre. Open lines, quick development and early tactics. ||| Ikkala tomon ham markazni egallaydi. Ochiq chiziqlar, tez rivojlanish va erta taktika. ||| Обе стороны борются за центр. Открытые линии, быстрое развитие и ранняя тактика.
+White sacrifices a pawn for a strong centre and an open f-file. Sharp and romantic. ||| Oq kuchli markaz va ochiq f vertikali uchun piyodani qurbon qiladi. O'tkir va romantik. ||| Белые жертвуют пешку ради сильного центра и открытой линии f. Остро и романтично.
+Black mirrors White and counter-attacks e4. Very solid, often drawish. ||| Qora oqni takrorlaydi va e4 ga qarshi hujum qiladi. Juda ishonchli, ko'pincha durangga moyil. ||| Чёрные зеркалят белых и контратакуют e4. Очень надёжно, часто ничейно.
+White opens the centre at once. Direct, clear plans. ||| Oq markazni darhol ochadi. To'g'ridan-to'g'ri, aniq rejalar. ||| Белые сразу открывают центр. Прямые и понятные планы.
+Develop quickly and aim at f7. A great opening for learning chess principles. ||| Tez rivojlaning va f7 ga nishon oling. Shaxmat tamoyillarini o'rganish uchun ajoyib debyut. ||| Быстро развивайтесь и целитесь в f7. Отличный дебют, чтобы освоить принципы шахмат.
+A pawn for rapid development and a big centre. ||| Tez rivojlanish va katta markaz uchun bir piyoda. ||| Пешка ради быстрого развития и большого центра.
+The "quiet game": White prepares d4. ||| “Sokin o'yin”: oq d4 ga tayyorlanadi. ||| «Тихая партия»: белые готовят d4.
+Pressure on the knight that guards e5. One of the oldest and richest openings. ||| e5 ni himoya qilayotgan otga bosim. Eng qadimgi va eng boy debyutlardan biri. ||| Давление на коня, защищающего e5. Один из старейших и богатейших дебютов.
+Black fights for the centre from the side and plays for a win. The most popular reply to 1.e4. ||| Qora markaz uchun yon tomondan kurashadi va g'alabaga o'ynaydi. 1.e4 ga eng mashhur javob. ||| Чёрные борются за центр с фланга и играют на победу. Самый популярный ответ на 1.e4.
+The favourite of Fischer and Kasparov: flexible and combative. ||| Fisher va Kasparovning sevimlisi: moslashuvchan va jangovar. ||| Любимец Фишера и Каспарова: гибкий и боевой.
+Black builds a solid pawn chain and strikes with ...d5. Strategic play. ||| Qora mustahkam piyodalar zanjirini quradi va ...d5 bilan zarba beradi. Strategik o'yin. ||| Чёрные строят прочную цепь пешек и бьют ходом ...d5. Стратегическая игра.
+Solid and reliable: Black prepares ...d5 without blocking the bishop. ||| Mustahkam va ishonchli: qora filni to'smasdan ...d5 ga tayyorlanadi. ||| Прочно и надёжно: чёрные готовят ...d5, не запирая слона.
+Black challenges e4 immediately. Easy to learn. ||| Qora e4 ga darhol qarshi chiqadi. O'rganish oson. ||| Чёрные сразу оспаривают e4. Легко учить.
+White offers a pawn to deflect Black's central pawn. Not a true gambit: White regains it. ||| Oq qoraning markaziy piyodasini chalg'itish uchun piyoda taklif qiladi. Haqiqiy gambit emas: oq uni qaytarib oladi. ||| Белые предлагают пешку, чтобы отвлечь центральную пешку чёрных. Это не настоящий гамбит: белые её возвращают.
+Black supports d5 with a pawn and keeps the bishop free. ||| Qora d5 ni piyoda bilan qo'llab-quvvatlaydi va filni erkin qoldiradi. ||| Чёрные поддерживают d5 пешкой и оставляют слона свободным.
+A solid, easy-to-learn system: develop the same pieces to the same squares against almost anything. ||| Mustahkam, o'rganish oson tizim: deyarli har qanday o'yinga qarshi bir xil donalarni bir xil kataklarga chiqaring. ||| Прочная и простая в освоении система: выводите одни и те же фигуры на одни и те же поля почти против всего.
+Black lets White build a big centre, then attacks it. Rich in kingside attacks. ||| Qora oqqa katta markaz qurishga yo'l qo'yadi, keyin unga hujum qiladi. Shoh qanotidagi hujumlarga boy. ||| Чёрные позволяют белым построить большой центр, а затем атакуют его. Богата атаками на королевском фланге.
+Black pins the knight and fights for e4. A favourite of top players. ||| Qora otni bog'laydi va e4 uchun kurashadi. Eng kuchli o'yinchilarning sevimlisi. ||| Чёрные связывают коня и борются за e4. Любимец сильнейших игроков.
+White's bishop on g2 pressures the long diagonal. ||| Oqning g2 dagi fili uzun diagonalga bosim o'tkazadi. ||| Белый слон на g2 давит по длинной диагонали.
+A flexible flank opening: White controls d5 and keeps options open. ||| Moslashuvchan qanot debyuti: oq d5 ni nazorat qiladi va imkoniyatlarni ochiq qoldiradi. ||| Гибкий фланговый дебют: белые контролируют d5 и сохраняют разные возможности.
+White develops first and decides on the pawn structure later. ||| Oq avval rivojlanadi, piyoda tuzilmasini keyin hal qiladi. ||| Белые сначала развиваются, а пешечную структуру выбирают позже.
+aborted ||| bekor qilingan ||| прервана
+expired ||| muddati o'tgan ||| истекла
+banned ||| bloklangan ||| заблокирован
+Too many attempts. Try again later. ||| Juda ko'p urinish. Keyinroq qayta urinib ko'ring. ||| Слишком много попыток. Повторите позже.
+The password is not strong enough. ||| Parol yetarlicha kuchli emas. ||| Пароль недостаточно надёжен.
+Too many sign-ups from this network. Try again later. ||| Bu tarmoqdan juda ko'p ro'yxatdan o'tish. Keyinroq qayta urinib ko'ring. ||| Слишком много регистраций из этой сети. Повторите позже.
+That username is already taken. ||| Bu foydalanuvchi nomi band. ||| Это имя пользователя уже занято.
+Already taken. ||| Band. ||| Уже занято.
+Too many failed attempts. Try again in {n} minutes. ||| Juda ko'p muvaffaqiyatsiz urinish. {n} daqiqadan keyin qayta urinib ko'ring. ||| Слишком много неудачных попыток. Повторите через {n} мин.
+Incorrect username or password. ||| Foydalanuvchi nomi yoki parol noto'g'ri. ||| Неверное имя пользователя или пароль.
+Choose a country. ||| Mamlakatni tanlang. ||| Выберите страну.
+Invalid country. ||| Noto'g'ri mamlakat. ||| Недопустимая страна.
+The bio can have up to 300 characters. ||| Ma'lumot ko'pi bilan 300 belgidan iborat bo'lishi mumkin. ||| Описание может содержать не более 300 символов.
+Too long. ||| Juda uzun. ||| Слишком длинно.
+Unknown language. ||| Noma'lum til. ||| Неизвестный язык.
+Choose one of the avatars. ||| Avatarlardan birini tanlang. ||| Выберите один из аватаров.
+Your current password is incorrect. ||| Joriy parolingiz noto'g'ri. ||| Ваш текущий пароль неверен.
+The new password is not strong enough. ||| Yangi parol yetarlicha kuchli emas. ||| Новый пароль недостаточно надёжен.
+Slow down. ||| Sekinroq. ||| Помедленнее.
+Send the puzzle level (1–8) and whether it was solved. ||| Boshqotirma darajasini (1–8) va yechilgan-yechilmaganini yuboring. ||| Укажите уровень задачи (1–8) и решена ли она.
+Send the progress object as "data". ||| Taraqqiyot obyektini “data” sifatida yuboring. ||| Отправьте объект прогресса как «data».
+Progress data is too large. ||| Taraqqiyot ma'lumotlari juda katta. ||| Данные прогресса слишком велики.
+Game not found. ||| O'yin topilmadi. ||| Партия не найдена.
+Player not found. ||| O'yinchi topilmadi. ||| Игрок не найден.
+Your account is muted by a moderator. ||| Hisobingiz moderator tomonidan ovozsiz qilingan. ||| Ваш аккаунт заглушён модератором.
+Too many friend requests. Try again later. ||| Juda ko'p do'stlik so'rovlari. Keyinroq qayta urinib ko'ring. ||| Слишком много запросов в друзья. Повторите позже.
+You cannot add yourself. ||| O'zingizni qo'sha olmaysiz. ||| Нельзя добавить самого себя.
+You are already friends. ||| Siz allaqachon do'stsiz. ||| Вы уже друзья.
+Friend request already sent. ||| Do'stlik so'rovi allaqachon yuborilgan. ||| Запрос в друзья уже отправлен.
+No such friend request. ||| Bunday do'stlik so'rovi yo'q. ||| Такого запроса в друзья нет.
+Too many challenges. Try again later. ||| Juda ko'p chorlovlar. Keyinroq qayta urinib ko'ring. ||| Слишком много вызовов. Повторите позже.
+You can only challenge your friends. ||| Faqat do'stlaringizni chorlay olasiz. ||| Вызывать можно только друзей.
+This challenge is no longer open. ||| Bu chorlov endi ochiq emas. ||| Этот вызов больше не действует.
+Only the players can use the chat. ||| Chatdan faqat o'yinchilar foydalana oladi. ||| Чатом могут пользоваться только игроки.
+Write a message. ||| Xabar yozing. ||| Напишите сообщение.
+Article not found. ||| Maqola topilmadi. ||| Статья не найдена.
+Tournament not found. ||| Turnir topilmadi. ||| Турнир не найден.
+This tournament has finished. ||| Bu turnir tugagan. ||| Этот турнир завершён.
+The tournament has not started yet. ||| Turnir hali boshlanmagan. ||| Турнир ещё не начался.
+Join the tournament first. ||| Avval turnirga qo'shiling. ||| Сначала присоединитесь к турниру.
+Too many reports. Try again later. ||| Juda ko'p shikoyat. Keyinroq qayta urinib ko'ring. ||| Слишком много жалоб. Повторите позже.
+You cannot report yourself. ||| O'zingiz ustidan shikoyat qila olmaysiz. ||| Нельзя пожаловаться на самого себя.
+Choose a reason. ||| Sababni tanlang. ||| Выберите причину.
+You already have an open report about this player. ||| Bu o'yinchi haqida sizda allaqachon ochiq shikoyat bor. ||| У вас уже есть открытая жалоба на этого игрока.
+Username: 3–20 letters, digits, dash or underscore. ||| Foydalanuvchi nomi: 3–20 ta harf, raqam, chiziqcha yoki pastki chiziq. ||| Имя пользователя: 3–20 букв, цифр, дефисов или подчёркиваний.
+That username is reserved. ||| Bu foydalanuvchi nomi band qilib qo'yilgan. ||| Это имя пользователя зарезервировано.
+Use at least 8 characters. ||| Kamida 8 ta belgi ishlating. ||| Используйте не менее 8 символов.
+Use at most 128 characters. ||| Ko'pi bilan 128 ta belgi ishlating. ||| Используйте не более 128 символов.
+That password is too common. ||| Bu parol juda keng tarqalgan. ||| Этот пароль слишком распространён.
+The password must not contain the username. ||| Parolda foydalanuvchi nomi bo'lmasligi kerak. ||| Пароль не должен содержать имя пользователя.
+Mix letters and digits. ||| Harflar va raqamlarni aralashtiring. ||| Сочетайте буквы и цифры.
+Choose one of the offered time controls. ||| Taklif qilingan vaqt nazoratlaridan birini tanlang. ||| Выберите один из предложенных контролей времени.
+You already have several open rooms. Wait for a friend to join or let them expire. ||| Sizda bir nechta ochiq xona bor. Do'stingiz qo'shilishini kuting yoki ularning muddati tugashiga qo'ying. ||| У вас уже несколько открытых комнат. Дождитесь друга или пусть они истекут.
+This game has already started or is no longer open. ||| Bu o'yin allaqachon boshlangan yoki endi ochiq emas. ||| Эта партия уже началась или больше не открыта.
+This game has already started. ||| Bu o'yin allaqachon boshlangan. ||| Эта партия уже началась.
+You are not playing in this game. ||| Siz bu o'yinda qatnashmayapsiz. ||| Вы не участвуете в этой партии.
+This game is over. ||| Bu o'yin tugagan. ||| Эта партия окончена.
+Send the move like e2e4 (promotion: e7e8q). ||| Yurishni e2e4 shaklida yuboring (promosiya: e7e8q). ||| Отправьте ход в виде e2e4 (превращение: e7e8q).
+It is not your turn. ||| Sizning navbatingiz emas. ||| Сейчас не ваш ход.
+That move is not legal in this position. ||| Bu yurish bu pozitsiyada qonuniy emas. ||| Этот ход недопустим в данной позиции.
+Too late to abort: resign instead. ||| Bekor qilish uchun kech: o'rniga taslim bo'ling. ||| Прервать уже поздно: лучше сдайтесь.
+Play a few moves before offering a draw. ||| Durang taklif qilishdan oldin bir necha yurish qiling. ||| Сделайте несколько ходов, прежде чем предлагать ничью.
+There is no draw offer to accept. ||| Qabul qilinadigan durang taklifi yo'q. ||| Нет предложения ничьей, которое можно принять.
+Unknown draw action. ||| Noma'lum durang harakati. ||| Неизвестное действие с ничьей.
+You did not play this game. ||| Siz bu o'yinni o'ynamagansiz. ||| Вы не играли в этой партии.
+The game is not over yet. ||| O'yin hali tugamagan. ||| Партия ещё не окончена.
+Finish your running games before starting new ones. ||| Yangilarini boshlashdan oldin davom etayotgan o'yinlaringizni tugating. ||| Завершите текущие партии, прежде чем начинать новые.
+Use at least 12 characters. ||| Kamida 12 ta belgi ishlating. ||| Используйте не менее 12 символов.
+Mix at least three of: lower-case, upper-case, digits, symbols. ||| Kamida uchtasini aralashtiring: kichik harf, bosh harf, raqam, belgi. ||| Сочетайте не менее трёх видов: строчные, прописные, цифры, символы.
+The most popular first move: it claims the centre and opens lines for the queen and the bishop. ||| Eng mashhur birinchi yurish: markazni egallaydi va farzin hamda fil uchun yo'l ochadi. ||| Самый популярный первый ход: занимает центр и открывает линии для ферзя и слона.
+Claims the centre with support from the queen and bishop. Leads to more strategic games. ||| Markazni farzin va fil yordamida egallaydi. Ko'proq strategik o'yinlarga olib keladi. ||| Занимает центр при поддержке ферзя и слона. Ведёт к более стратегическим партиям.
+Admin ||| Admin ||| Админ
+Create an account to play rated games online, save your progress and join tournaments — or sign in if you already have one. ||| Onlayn reytingli o'yinlar o'ynash, natijalaringizni saqlash va turnirlarda qatnashish uchun hisob oching — hisobingiz bo'lsa, tizimga kiring. ||| Создайте аккаунт, чтобы играть рейтинговые партии онлайн, сохранять прогресс и участвовать в турнирах — или войдите, если он у вас уже есть.
+Not now ||| Hozir emas ||| Не сейчас
+The board is set. ||| Taxta tayyor. ||| Доска готова.
+Your move. ||| Yurish sizniki. ||| Ваш ход.
+Your board ||| Sizning taxtangiz ||| Ваша доска
+Guest ||| Mehmon ||| Гость
+Ranked queue ||| Reytingli navbat ||| Рейтинговая очередь
+Paired in seconds, any time control. ||| Soniyalarda juftlashadi, istalgan vaqt nazorati. ||| Соперник за секунды, любой контроль времени.
+Stockfish ||| Stockfish ||| Stockfish
+Eight Stockfish strengths. ||| Stockfishning sakkiz darajasi. ||| Восемь уровней Stockfish.
+Daily tactics and puzzle rating. ||| Kundalik taktika va masalalar reytingi. ||| Ежедневная тактика и рейтинг задач.
+Openings, endgames, strategy. ||| Debyutlar, endshpil, strategiya. ||| Дебюты, эндшпили, стратегия.
+Player card ||| O'yinchi kartasi ||| Карточка игрока
+Sign in to get a rating ||| Reyting olish uchun tizimga kiring ||| Войдите, чтобы получить рейтинг
+Progress on this device ||| Shu qurilmadagi natijalar ||| Прогресс на этом устройстве
+Leaderboard ||| Peshqadamlar ||| Лидеры
+See all ||| Hammasini ko'rish ||| Показать всё
+Leaderboards need the Rookery server. ||| Peshqadamlar jadvali uchun Rookery serveri kerak. ||| Для таблиц лидеров нужен сервер Rookery.
+No rated players yet. ||| Reytingli o'yinchilar hali yo'q. ||| Рейтинговых игроков пока нет.
+Live ||| Jonli ||| В эфире
+Starts soon ||| Tez orada boshlanadi ||| Скоро начнётся
+Show all tournaments ||| Barcha turnirlarni ko'rsatish ||| Показать все турниры
+Date to be announced ||| Sana e'lon qilinadi ||| Дата будет объявлена
+Provisional ||| Taxminiy ||| Предварительно
+Source ||| Manba ||| Источник
+This data is not available right now ||| Bu ma'lumot hozir mavjud emas ||| Эти данные сейчас недоступны
+Starting now ||| Hozir boshlanadi ||| Начинается сейчас
+d ||| k ||| д
+h ||| s ||| ч
+m ||| d ||| м
+Show more ||| Yana ko'rsatish ||| Показать ещё
+No articles found ||| Maqolalar topilmadi ||| Статьи не найдены
+Try another category or search. ||| Boshqa toifa yoki qidiruvni sinab ko'ring. ||| Попробуйте другую категорию или запрос.
+Chess World ||| Shaxmat olami ||| Мир шахмат
+Chess news ||| Shaxmat yangiliklari ||| Шахматные новости
+Announcements, interviews, results and rule changes from official chess sources. Every article shows where it comes from. ||| Rasmiy shaxmat manbalaridan e'lonlar, intervyular, natijalar va qoidalar o'zgarishi. Har bir maqola manbasini ko'rsatadi. ||| Объявления, интервью, результаты и изменения правил из официальных шахматных источников. У каждой статьи указан источник.
+All ||| Hammasi ||| Все
+Image ||| Rasm ||| Изображение
+This is a summary. The full article is published by the original source. ||| Bu qisqacha mazmun. To'liq maqola asl manbada e'lon qilingan. ||| Это краткое содержание. Полная статья опубликована в первоисточнике.
+Read the full article at {source} ||| To'liq maqolani {source} saytida o'qing ||| Читать полную статью на {source}
+Original source ||| Asl manba ||| Первоисточник
+Location to be announced ||| Joyi e'lon qilinadi ||| Место будет объявлено
+Starts in ||| Boshlanishiga ||| До начала
+Tournament calendar ||| Turnirlar taqvimi ||| Календарь турниров
+Live, upcoming and completed tournaments from official broadcasts and the Rookery editors. A schedule marked Provisional is not officially confirmed. ||| Rasmiy translyatsiyalar va Rookery muharrirlaridan jonli, kutilayotgan va yakunlangan turnirlar. "Taxminiy" belgili jadval rasman tasdiqlanmagan. ||| Текущие, предстоящие и завершённые турниры из официальных трансляций и от редакторов Rookery. Расписание с пометкой «Предварительно» официально не подтверждено.
+Any year ||| Istalgan yil ||| Любой год
+Any country ||| Istalgan davlat ||| Любая страна
+{n} tournaments ||| {n} ta turnir ||| Турниров: {n}
+No tournament is live right now ||| Hozir jonli turnir yo'q ||| Сейчас нет идущих турниров
+No upcoming tournaments match ||| Mos keladigan kutilayotgan turnirlar yo'q ||| Подходящих предстоящих турниров нет
+No completed tournaments match ||| Mos keladigan yakunlangan turnirlar yo'q ||| Подходящих завершённых турниров нет
+Change the filters or look at another tab. Nothing is shown unless an official source or an editor has published it. ||| Filtrlarni o'zgartiring yoki boshqa bo'limni ko'ring. Rasmiy manba yoki muharrir e'lon qilmagan narsa ko'rsatilmaydi. ||| Измените фильтры или откройте другую вкладку. Показывается только то, что опубликовано официальным источником или редактором.
+{n} games ||| {n} ta o'yin ||| Партий: {n}
+The daily schedule has not been published yet. ||| Kunlik jadval hali e'lon qilinmagan. ||| Расписание по дням ещё не опубликовано.
+Registration ||| Ro'yxatdan o'tish ||| Регистрация
+Official website ||| Rasmiy sayt ||| Официальный сайт
+Official standings ||| Rasmiy turnir jadvali ||| Официальная таблица
+Prize and registration details are shown only when the organisers have published them. ||| Sovrin va ro'yxatdan o'tish ma'lumotlari faqat tashkilotchilar e'lon qilganda ko'rsatiladi. ||| Призовой фонд и регистрация показываются только после публикации организаторами.
+Final standings: top three ||| Yakuniy natijalar: dastlabki uchlik ||| Итоги: призёры
+Loading games… ||| O'yinlar yuklanmoqda… ||| Загрузка партий…
+No games have been imported for this tournament yet. ||| Bu turnirning o'yinlari hali import qilinmagan. ||| Партии этого турнира ещё не загружены.
+Team scores ||| Jamoa hisobi ||| Командный счёт
+Standings are calculated from the games stored in Rookery. For tie-breaks see the official standings. ||| Jadval Rookery'da saqlangan o'yinlardan hisoblanadi. Qo'shimcha ko'rsatkichlar uchun rasmiy jadvalga qarang. ||| Таблица рассчитана по партиям, сохранённым в Rookery. Дополнительные показатели смотрите в официальной таблице.
+Standings appear once games have been played. ||| Jadval o'yinlar o'ynalgach paydo bo'ladi. ||| Таблица появится после сыгранных партий.
+Average moves ||| O'rtacha yurishlar ||| Среднее число ходов
+Average rating ||| O'rtacha reyting ||| Средний рейтинг
+Longest game ||| Eng uzun o'yin ||| Самая длинная партия
+{n} moves ||| {n} ta yurish ||| Ходов: {n}
+Most played openings ||| Eng ko'p o'ynalgan debyutlar ||| Самые частые дебюты
+Statistics appear once games have been played. ||| Statistika o'yinlar o'ynalgach paydo bo'ladi. ||| Статистика появится после сыгранных партий.
+Importing games… {done} of {total} rounds ||| O'yinlar import qilinmoqda… {done} / {total} tur ||| Загрузка партий… туров: {done} из {total}
+Live data is temporarily unavailable; showing what is stored. ||| Jonli ma'lumot vaqtincha mavjud emas; saqlangani ko'rsatilmoqda. ||| Живые данные временно недоступны; показаны сохранённые.
+Results and game archive ||| Natijalar va o'yinlar arxivi ||| Результаты и архив партий
+Completed tournaments and every game stored in Rookery: search by player, country, tournament, year and time control, then replay the game move by move. ||| Yakunlangan turnirlar va Rookery'da saqlangan har bir o'yin: o'yinchi, davlat, turnir, yil va vaqt nazorati bo'yicha qidiring, so'ng o'yinni yurishma-yurish ko'ring. ||| Завершённые турниры и все сохранённые партии: ищите по игроку, стране, турниру, году и контролю времени, затем просматривайте партию ход за ходом.
+games stored ||| saqlangan o'yin ||| партий в базе
+Completed tournaments ||| Yakunlangan turnirlar ||| Завершённые турниры
+No games match ||| Mos o'yinlar yo'q ||| Подходящих партий нет
+Change the filters. Games are stored when a tournament page is opened, so open a completed tournament to add its games. ||| Filtrlarni o'zgartiring. O'yinlar turnir sahifasi ochilganda saqlanadi, shuning uchun yakunlangan turnirni ochib o'yinlarini qo'shing. ||| Измените фильтры. Партии сохраняются при открытии страницы турнира — откройте завершённый турнир, чтобы добавить его партии.
+No games are stored yet. Open a completed tournament and its games are imported automatically. ||| Hali o'yinlar saqlanmagan. Yakunlangan turnirni oching, o'yinlari avtomatik import qilinadi. ||| Партий пока нет. Откройте завершённый турнир — его партии загрузятся автоматически.
+No completed tournaments yet ||| Yakunlangan turnirlar hali yo'q ||| Завершённых турниров пока нет
+They appear here once the official feed lists them. ||| Rasmiy tasma ularni ko'rsatgach, shu yerda paydo bo'ladi. ||| Они появятся здесь, когда их укажет официальная лента.
+Results ||| Natijalar ||| Результаты
+Pause ||| To'xtatish ||| Пауза
+Engine evaluation ||| Dvigatel bahosi ||| Оценка движка
+Evaluations are embedded in the broadcast PGN by the organisers. ||| Baholar translyatsiya PGN'iga tashkilotchilar tomonidan kiritilgan. ||| Оценки встроены в PGN трансляции организаторами.
+No moves. ||| Yurishlar yo'q. ||| Ходов нет.
+Analyze with Stockfish ||| Stockfish bilan tahlil qilish ||| Анализ со Stockfish
+Clocks show the time left after each side’s last move. ||| Soatlar har bir tomonning oxirgi yurishidan keyingi qolgan vaqtni ko'rsatadi. ||| Часы показывают оставшееся время после последнего хода каждой стороны.
+Follow live moves ||| Jonli yurishlarni kuzatish ||| Следить за ходами
+No engine evaluation is published for this game. ||| Bu o'yin uchun dvigatel bahosi e'lon qilinmagan. ||| Для этой партии оценка движка не публикуется.
+Open on Lichess ||| Lichess'da ochish ||| Открыть на Lichess
+Tournament page ||| Turnir sahifasi ||| Страница турнира
+Games of official tournaments that are being played right now. Moves come from the organisers’ broadcast feed and are refreshed every few seconds. ||| Hozir o'ynalayotgan rasmiy turnirlar o'yinlari. Yurishlar tashkilotchilar translyatsiyasidan olinadi va har necha soniyada yangilanadi. ||| Партии официальных турниров, которые идут сейчас. Ходы берутся из трансляции организаторов и обновляются каждые несколько секунд.
+Showing the last known moves ||| Oxirgi ma'lum yurishlar ko'rsatilmoqda ||| Показаны последние известные ходы
+Updated {time} ||| Yangilandi: {time} ||| Обновлено: {time}
+Show all {n} boards ||| Barcha {n} ta taxtani ko'rsatish ||| Показать все доски ({n})
+The first moves have not been played yet. ||| Birinchi yurishlar hali qilinmagan. ||| Первые ходы ещё не сделаны.
+No official games are being played right now ||| Hozir rasmiy o'yinlar o'ynalmayapti ||| Сейчас официальные партии не идут
+Only real broadcasts from official sources are shown here — nothing is simulated. Check the calendar for the next tournament. ||| Bu yerda faqat rasmiy manbalardagi haqiqiy translyatsiyalar ko'rsatiladi — hech narsa taqlid qilinmaydi. Keyingi turnir uchun taqvimni ko'ring. ||| Здесь показаны только настоящие трансляции из официальных источников — ничего не имитируется. Следующий турнир смотрите в календаре.
+Live standings ||| Jonli jadval ||| Таблица онлайн
+If the stream does not load, it may not be live yet or the organiser blocks embedding. ||| Agar efir yuklanmasa, u hali boshlanmagan bo'lishi yoki tashkilotchi joylashtirishni taqiqlagan bo'lishi mumkin. ||| Если трансляция не загружается, она ещё не началась или организатор запретил встраивание.
+Open it on the platform ||| Platformada ochish ||| Открыть на платформе
+This broadcast cannot be embedded. ||| Bu translyatsiyani joylashtirib bo'lmaydi. ||| Эту трансляцию нельзя встроить.
+Watch on the official page ||| Rasmiy sahifada ko'rish ||| Смотреть на официальной странице
+Official ||| Rasmiy ||| Официальная
+Live broadcasts ||| Jonli translyatsiyalar ||| Прямые трансляции
+Official streams of tournaments, embedded from the organisers’ own channels. Only broadcasts added by Rookery editors from official sources appear here. ||| Turnirlarning rasmiy efirlari, tashkilotchilarning o'z kanallaridan joylashtirilgan. Bu yerda faqat Rookery muharrirlari rasmiy manbalardan qo'shgan translyatsiyalar ko'rinadi. ||| Официальные трансляции турниров с каналов организаторов. Здесь только трансляции, добавленные редакторами Rookery из официальных источников.
+Commentary ||| Sharh ||| Комментарии
+No official stream is live right now ||| Hozir jonli rasmiy efir yo'q ||| Сейчас нет официальных прямых эфиров
+When an official broadcast starts it appears here automatically. Nothing is shown unless the organisers stream it. ||| Rasmiy translyatsiya boshlansa, bu yerda avtomatik paydo bo'ladi. Tashkilotchilar efirga bermagan narsa ko'rsatilmaydi. ||| Когда начнётся официальная трансляция, она появится здесь автоматически. Если организаторы не ведут эфир, ничего не показывается.
+Also live ||| Shuningdek jonli ||| Также в эфире
+Tournament broadcasts ||| Turnir translyatsiyalari ||| Трансляции турниров
+Moves of these official tournaments are broadcast live; follow the boards here. ||| Bu rasmiy turnirlarning yurishlari jonli uzatiladi; taxtalarni shu yerda kuzating. ||| Ходы этих официальных турниров транслируются онлайн; следите за досками здесь.
+Upcoming broadcasts ||| Kutilayotgan translyatsiyalar ||| Предстоящие трансляции
+No broadcasts are scheduled yet. ||| Hali translyatsiyalar rejalashtirilmagan. ||| Трансляции пока не запланированы.
+Broadcast archive ||| Translyatsiyalar arxivi ||| Архив трансляций
+Watch the recording ||| Yozuvni ko'rish ||| Смотреть запись
+Completed broadcasts will be archived here. ||| Tugagan translyatsiyalar shu yerda arxivlanadi. ||| Завершённые трансляции будут храниться здесь.
+Grandmasters ||| Grossmeysterlar ||| Гроссмейстеры
+Profiles of famous players with official FIDE ratings. Ratings are refreshed from FIDE data and show their source. ||| Mashhur o'yinchilar profillari, rasmiy FIDE reytinglari bilan. Reytinglar FIDE ma'lumotlaridan yangilanadi va manbasi ko'rsatiladi. ||| Профили известных игроков с официальными рейтингами FIDE. Рейтинги обновляются по данным FIDE, источник указан.
+No players found ||| O'yinchilar topilmadi ||| Игроки не найдены
+Players are added by the Rookery editors. ||| O'yinchilarni Rookery muharrirlari qo'shadi. ||| Игроков добавляют редакторы Rookery.
+All players ||| Barcha o'yinchilar ||| Все игроки
+Born ||| Tug'ilgan yil ||| Родился
+World ranking ||| Jahon reytingi ||| Место в мировом рейтинге
+Ranking ||| Reyting jadvali ||| Рейтинг-лист
+Official ratings are not available right now. ||| Rasmiy reytinglar hozir mavjud emas. ||| Официальные рейтинги сейчас недоступны.
+Biography ||| Tarjimai hol ||| Биография
+No biography is available yet. ||| Tarjimai hol hali yo'q. ||| Биографии пока нет.
+Career achievements ||| Karyera yutuqlari ||| Достижения в карьере
+Achievements are listed here when the editors add them with a source. ||| Yutuqlar muharrirlar manba bilan qo'shganda shu yerda ko'rsatiladi. ||| Достижения появятся здесь, когда редакторы добавят их с указанием источника.
+Record in stored games ||| Saqlangan o'yinlardagi natija ||| Результаты в сохранённых партиях
+Calculated from the games stored in Rookery, not from the whole career. ||| Butun karyera emas, Rookery'da saqlangan o'yinlar bo'yicha hisoblangan. ||| Рассчитано по партиям, сохранённым в Rookery, а не по всей карьере.
+No stored games for this player yet. Games are stored when a tournament page is opened. ||| Bu o'yinchining saqlangan o'yinlari hali yo'q. O'yinlar turnir sahifasi ochilganda saqlanadi. ||| Сохранённых партий этого игрока пока нет. Партии сохраняются при открытии страницы турнира.
+Tournament history ||| Turnirlar tarixi ||| История турниров
+Latest news ||| So'nggi yangiliklar ||| Последние новости
+Chess World needs the Rookery server ||| Shaxmat olami uchun Rookery serveri kerak ||| Для «Мира шахмат» нужен сервер Rookery
+News, tournaments, results and broadcasts are served by the Rookery server. ||| Yangiliklar, turnirlar, natijalar va translyatsiyalarni Rookery serveri beradi. ||| Новости, турниры, результаты и трансляции предоставляет сервер Rookery.
+Everything happening in chess, in one place. ||| Shaxmatdagi hamma voqealar bir joyda. ||| Всё, что происходит в шахматах, — в одном месте.
+News, live tournaments, results, broadcasts and grandmasters — from official sources, with the source shown on every item. ||| Yangiliklar, jonli turnirlar, natijalar, translyatsiyalar va grossmeysterlar — rasmiy manbalardan, har bir elementda manba ko'rsatilgan. ||| Новости, турниры в прямом эфире, результаты, трансляции и гроссмейстеры — из официальных источников, с указанием источника у каждого материала.
+Watch now ||| Hozir ko'rish ||| Смотреть сейчас
+Follow the games ||| O'yinlarni kuzatish ||| Следить за партиями
+Calendar ||| Taqvim ||| Календарь
+All results ||| Barcha natijalar ||| Все результаты
+Results archive ||| Natijalar arxivi ||| Архив результатов
+All broadcasts ||| Barcha translyatsiyalar ||| Все трансляции
+Players ||| O'yinchilar ||| Игроки
+Search ||| Qidiruv ||| Поиск
+Nothing found ||| Hech narsa topilmadi ||| Ничего не найдено
+Try a different spelling, a surname or a tournament name. ||| Boshqacha yozib, familiya yoki turnir nomini sinab ko'ring. ||| Попробуйте другое написание, фамилию или название турнира.
+Any result ||| Istalgan natija ||| Любой результат
+Search players ||| O'yinchilarni qidirish ||| Поиск игроков
+Search news ||| Yangiliklarni qidirish ||| Поиск новостей
+Search players, tournaments, games, news ||| O'yinchilar, turnirlar, o'yinlar, yangiliklarni qidirish ||| Поиск игроков, турниров, партий, новостей
+Top-tier event ||| Eng yuqori darajadagi tadbir ||| Турнир высшего уровня
+The schedule is not officially confirmed yet ||| Jadval hali rasman tasdiqlanmagan ||| Расписание ещё официально не подтверждено
+Chess position ||| Shaxmat pozitsiyasi ||| Шахматная позиция
+Replay controls ||| Ko'rish boshqaruvi ||| Управление просмотром
+First move ||| Birinchi yurish ||| Первый ход
+Last move ||| Oxirgi yurish ||| Последний ход
+PGN copied to clipboard ||| PGN nusxalandi ||| PGN скопирован
+Copy failed ||| Nusxalab bo'lmadi ||| Не удалось скопировать
+Wins, draws and losses ||| G'alabalar, duranglar va mag'lubiyatlar ||| Победы, ничьи и поражения
+Overview ||| Umumiy ko'rinish ||| Обзор
+Schedule ||| Jadval ||| Расписание
+Rounds and games ||| Turlar va o'yinlar ||| Туры и партии
+Standings ||| Turnir jadvali ||| Турнирная таблица
+Location ||| Joyi ||| Место
+Dates ||| Sanalar ||| Даты
+Format ||| Format ||| Формат
+Prize ||| Sovrin ||| Приз
+Round ||| Tur ||| Тур
+Level ||| Daraja ||| Уровень
+Year ||| Yil ||| Год
+International ||| Xalqaro ||| Международный
+Continental ||| Qit'a ||| Континентальный
+National ||| Milliy ||| Национальный
+Any time control ||| Istalgan vaqt nazorati ||| Любой контроль времени
+Search tournaments ||| Turnirlarni qidirish ||| Поиск турниров
+Tournament ||| Turnir ||| Турнир
+Result ||| Natija ||| Результат
+Broadcasts ||| Translyatsiyalar ||| Трансляции
+Upcoming ||| Kutilayotgan ||| Предстоящие
+Event not found. ||| Tadbir topilmadi. ||| Турнир не найден.
+Type at least 2 characters. ||| Kamida 2 ta belgi kiriting. ||| Введите не менее 2 символов.
+Try again in a moment. ||| Birozdan so'ng qayta urinib ko'ring. ||| Повторите через минуту.
+The data source is not answering right now. ||| Ma'lumot manbasi hozir javob bermayapti. ||| Источник данных сейчас не отвечает.
+The data source did not answer in time. ||| Ma'lumot manbasi o'z vaqtida javob bermadi. ||| Источник данных не ответил вовремя.
+The data source is unreachable. ||| Ma'lumot manbasiga ulanib bo'lmadi. ||| Источник данных недоступен.
+Live data is switched off on this server. ||| Bu serverda jonli ma'lumotlar o'chirilgan. ||| Живые данные на этом сервере отключены.
+Breaking chess news ||| So'nggi shaxmat yangiliklari ||| Главные шахматные новости
+No news yet. Add a news source in the admin panel or publish an article. ||| Yangiliklar hali yo'q. Admin panelda yangilik manbasini qo'shing yoki maqola e'lon qiling. ||| Новостей пока нет. Добавьте источник новостей в админ-панели или опубликуйте статью.
+Currently live ||| Hozir jonli ||| Сейчас в эфире
+No official tournament is being played right now. ||| Hozir rasmiy turnir o'tkazilmayapti. ||| Сейчас официальные турниры не проходят.
+Latest game results ||| So'nggi o'yin natijalari ||| Последние результаты партий
+Games appear here after a tournament has been opened. ||| O'yinlar turnir sahifasi ochilgach shu yerda paydo bo'ladi. ||| Партии появятся здесь после открытия страницы турнира.
+Upcoming tournaments ||| Kutilayotgan turnirlar ||| Предстоящие турниры
+No upcoming tournaments are listed yet. ||| Kutilayotgan turnirlar hali ro'yxatda yo'q. ||| Предстоящих турниров в списке пока нет.
+Recent tournament results ||| So'nggi turnir natijalari ||| Результаты недавних турниров
+Featured grandmasters ||| Tanlangan grossmeysterlar ||| Избранные гроссмейстеры
+No players are featured yet. ||| Tanlangan o'yinchilar hali yo'q. ||| Избранных игроков пока нет.
+Latest chess videos ||| So'nggi shaxmat videolari ||| Свежие шахматные видео
+No videos yet. Official broadcasts are added in the admin panel. ||| Videolar hali yo'q. Rasmiy translyatsiyalar admin panelda qo'shiladi. ||| Видео пока нет. Официальные трансляции добавляются в админ-панели.
+Uzbekistan chess ||| O'zbekiston shaxmati ||| Шахматы Узбекистана
+No Uzbekistan news yet. ||| O'zbekiston yangiliklari hali yo'q. ||| Новостей об Узбекистане пока нет.
+Recent world events ||| So'nggi jahon tadbirlari ||| Недавние мировые события
+Countries ||| Davlatlar ||| Страны
+Open Chess World ||| Shaxmat olamini ochish ||| Открыть «Мир шахмат»
+Official broadcast ||| Rasmiy translyatsiya ||| Официальная трансляция
+Sign in to take lessons ||| Darslarni o'tish uchun tizimga kiring ||| Войдите, чтобы проходить уроки
+Lessons, progress and achievements are saved to your account. Create a free account or sign in to continue. ||| Darslar, natijalar va yutuqlar hisobingizda saqlanadi. Davom etish uchun bepul hisob oching yoki tizimga kiring. ||| Уроки, прогресс и достижения сохраняются в вашем аккаунте. Создайте бесплатный аккаунт или войдите, чтобы продолжить.
+Rating in this game ||| Shu o'yindagi reyting ||| Рейтинг в этой партии
+FIDE rating ||| FIDE reytingi ||| Рейтинг FIDE
+Photo ||| Surat ||| Фото
+Lessons need an internet connection ||| Darslar uchun internet kerak ||| Для уроков нужен интернет
+Connect to the internet and sign in to continue. Puzzles, games against the computer and the analysis board still work offline. ||| Davom etish uchun internetga ulaning va tizimga kiring. Masalalar, kompyuterga qarshi o'yin va tahlil taxtasi internetsiz ham ishlaydi. ||| Подключитесь к интернету и войдите, чтобы продолжить. Задачи, игра с компьютером и доска анализа работают и без интернета.
+You are offline: lessons and online features are unavailable. ||| Siz internetsizsiz: darslar va onlayn imkoniyatlar mavjud emas. ||| Вы офлайн: уроки и онлайн-функции недоступны.

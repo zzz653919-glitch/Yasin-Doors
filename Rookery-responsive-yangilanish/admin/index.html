@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rookery Admin</title>
+  <meta name="theme-color" content="#08130e">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/fusion/Manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- one design system: the shared Rookery tokens first, then the admin layout -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <div id="root"><div class="boot"><span class="spinner"></span> Loading admin…</div></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <noscript><p style="padding:24px;font-family:sans-serif">The Rookery admin panel needs JavaScript.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

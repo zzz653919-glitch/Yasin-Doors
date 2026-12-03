@@ -1,0 +1,121 @@
+/* ===========================================================================
+   Rookery design tokens — the ONE source of truth for the player site AND the admin panel.
+   Emerald glass and gold ("Fusion"): fonts, colours, surfaces, radii, shadows, motion, atmosphere.
+   Loaded by index.html (player site) and admin/index.html. Component styles live in
+   css/styles.css + css/fusion.css (site) and admin/css/admin.css (admin); both only read these tokens.
+   Fonts (SIL OFL 1.1): Inter, Cormorant Garamond, Manrope, Barlow Semi Condensed — see fonts/.
+   =========================================================================== */
+@font-face { font-family: 'Inter'; src: url('../fonts/Inter-Regular.otf') format('opentype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../fonts/Inter-SemiBold.otf') format('opentype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../fonts/Inter-Bold.otf') format('opentype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('../fonts/fusion/Cormorant-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('../fonts/fusion/Cormorant-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; font-display: swap; src: url('../fonts/fusion/Cormorant-italic-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; font-display: swap; src: url('../fonts/fusion/Cormorant-italic-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('../fonts/fusion/Manrope-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('../fonts/fusion/Manrope-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Barlow Semi Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/fusion/Barlow-600.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow Semi Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/fusion/Barlow-700.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow Semi Condensed'; font-style: normal; font-weight: 800; font-display: swap; src: url('../fonts/fusion/Barlow-800.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ---- dark (default) ---- */
+:root {
+  /* typography: Manrope for text, Cormorant Garamond for headings and numbers, Barlow Semi Condensed for labels and keys */
+  --font: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --cond: 'Barlow Semi Condensed', 'Arial Narrow', 'Manrope', sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* shape and motion */
+  --radius: 20px;          /* panels, cards inside cards */
+  --radius-sm: 14px;       /* buttons, inputs, nav items */
+  --radius-lg: 24px;       /* cards */
+  --radius-xl: 26px;       /* sidebar, dialogs */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --sidebar-w: 248px;
+  --blur: 24px;
+
+  /* brand */
+  --gold: #c9a54a; --gold-hi: #e6c86e; --gold-pale: #f3e2a6; --gold-deep: #6b5118;
+  --emerald: #1f6b4a; --teal: #2dd4bf;
+
+  /* palette */
+  --bg: #08130e; --bg-2: #0c1a14; --surface: #0f1f18; --card: rgba(255, 255, 255, .055); --card-2: rgba(255, 255, 255, .085);
+  --border: rgba(201, 165, 74, .2); --text: #efe8d6; --muted: #a3b2a6; --faint: #74857a;
+  --accent: #e6c86e; --accent-2: #c9a54a; --accent-ink: #0b1410; --accent-soft: rgba(201, 165, 74, .15);
+  --sand: #e6c86e; --sand-soft: rgba(201, 165, 74, .14);
+  --good: #2dd4bf; --good-soft: rgba(45, 212, 191, .14);
+  --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, .14);
+  --danger: #f87171; --danger-soft: rgba(248, 113, 113, .14);
+
+  /* surfaces */
+  --glass: rgba(255, 255, 255, .06); --glass-line: rgba(201, 165, 74, .22);
+  --surface-glass: linear-gradient(180deg, rgba(255, 255, 255, .065), rgba(255, 255, 255, .04));   /* cards */
+  --surface-inset: inset 0 1px 0 rgba(255, 255, 255, .08);                                       /* top highlight on glass */
+  --control-bg: rgba(0, 0, 0, .25);                                                              /* inputs, selects, segmented */
+  --btn-bg: rgba(0, 0, 0, .22);
+  --hover-bg: rgba(201, 165, 74, .16); --hover-line: rgba(230, 200, 110, .55);
+  --row-hover: rgba(201, 165, 74, .07);
+  --empty-bg: rgba(255, 255, 255, .035);
+  --dialog-bg: linear-gradient(180deg, #11261c, #0b1812); --dialog-line: rgba(201, 165, 74, .35);
+  --dialog-shadow: 0 30px 80px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .08);
+  --backdrop: rgba(3, 10, 7, .72);
+  --bar-bg: color-mix(in srgb, var(--bg) 78%, transparent);                                    /* sticky top bars */
+  --autofill-bg: #0e2017;
+
+  /* the gold "key": primary buttons, active nav item, selected segment */
+  --key-bg: linear-gradient(180deg, var(--gold-pale), var(--gold));
+  --key-bg-hover: linear-gradient(180deg, #fbefc2, var(--gold-hi));
+  --key-ink: #0b1410;
+  --key-shadow: 0 4px 0 var(--gold-deep), 0 12px 24px rgba(0, 0, 0, .3);
+  --key-shadow-nav: 0 3px 0 var(--gold-deep), 0 8px 18px rgba(0, 0, 0, .3);
+  --key-shadow-pressed: 0 1px 0 var(--gold-deep);
+  --focus-line: var(--gold-hi); --focus-ring: 0 0 0 3px rgba(230, 200, 110, .2);
+  --badge-gradient: linear-gradient(150deg, rgba(201, 165, 74, .22), rgba(31, 107, 74, .22));
+
+  /* depth */
+  --shadow: 0 18px 48px rgba(0, 0, 0, .45);
+  --glow: 0 4px 0 var(--gold-deep), 0 10px 24px rgba(0, 0, 0, .35);
+  --grad-hero: none;
+  /* three soft glows behind everything (body::before) */
+  --atmosphere:
+    radial-gradient(640px 640px at -2% -4%, rgba(31, 107, 74, .62), transparent 70%),
+    radial-gradient(520px 520px at 104% 18%, rgba(201, 165, 74, .26), transparent 70%),
+    radial-gradient(520px 520px at 42% 108%, rgba(45, 212, 191, .16), transparent 70%);
+  color-scheme: dark;
+}
+
+/* ---- light ---- */
+:root[data-theme='light'] {
+  --bg: #f4efe2; --bg-2: #ece6d4; --surface: #fbf8ef; --card: rgba(255, 255, 255, .72); --card-2: rgba(255, 255, 255, .95);
+  --border: rgba(138, 106, 31, .22); --text: #1a2a22; --muted: #566a5f; --faint: #85948a;
+  --accent: #7d5f12; --accent-2: #a8822f; --accent-ink: #0b1410; --accent-soft: rgba(168, 130, 47, .14);
+  --sand: #7d5f12; --sand-soft: rgba(168, 130, 47, .14);
+  --good: #0f7a63; --good-soft: rgba(15, 122, 99, .12);
+  --warn: #b7791f; --warn-soft: rgba(183, 121, 31, .12);
+  --danger: #d33a3a; --danger-soft: rgba(211, 58, 58, .1);
+
+  --glass: rgba(255, 255, 255, .7); --glass-line: rgba(138, 106, 31, .25);
+  --surface-glass: rgba(255, 255, 255, .78);
+  --control-bg: rgba(255, 255, 255, .85);
+  --btn-bg: rgba(255, 255, 255, .8);
+  --row-hover: rgba(168, 130, 47, .07);
+  --empty-bg: rgba(255, 255, 255, .6);
+  --dialog-bg: linear-gradient(180deg, #fffdf6, #f5efde);
+  --autofill-bg: #fffdf6;
+
+  --shadow: 0 14px 36px rgba(60, 50, 20, .14);
+  --glow: 0 4px 0 #8a6a1f, 0 10px 22px rgba(60, 50, 20, .18);
+  --grad-hero: radial-gradient(1200px 500px at 10% -10%, rgba(15, 157, 106, .12), transparent 60%),
+               radial-gradient(900px 400px at 100% 0%, rgba(201, 165, 107, .18), transparent 55%);
+  --atmosphere:
+    radial-gradient(640px 640px at -2% -4%, rgba(31, 107, 74, .18), transparent 70%),
+    radial-gradient(520px 520px at 104% 18%, rgba(201, 165, 74, .3), transparent 70%),
+    radial-gradient(520px 520px at 42% 108%, rgba(45, 212, 191, .14), transparent 70%);
+  color-scheme: light;
+}
+
+/* ---- phones: lighter glass blur keeps scrolling smooth on low-end devices ---- */
+@media (max-width: 640px) {
+  :root { --blur: 14px; }
+}
