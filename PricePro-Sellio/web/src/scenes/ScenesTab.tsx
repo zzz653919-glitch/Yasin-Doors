@@ -755,8 +755,8 @@ export default function ScenesTab({ kind = "scene" }: { kind?: Kind }) {
             <>
               {ready[k].item && <Button variant="secondary" icon={<Star className={cx("h-4 w-4", ready[k].item!.favorite && "fill-amber-400 text-amber-400")} />} onClick={() => favorite.mutate({ id: ready[k].item!.id, favorite: !ready[k].item!.favorite })}>{t(ready[k].item!.favorite ? "Favourite" : "Mark as favourite")}</Button>}
               {ready[k].item && <Button variant="secondary" icon={<PencilLine className="h-4 w-4" />} loading={editCard.isPending} onClick={() => editCard.mutate(ready[k].item!)}>{t("Edit the card")}</Button>}
-              {asCard(ready[k].item) && <button type="button" onClick={() => saveCard(ready[k].item!)} className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-slate-900"><Download className="h-4 w-4" />{t("Download the card")}</button>}
-              <a href={`${ready[k].src}?download=1`} className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-slate-900"><Download className="h-4 w-4" />{t(asCard(ready[k].item) ? "Download the photo" : "Download")}</a>
+              {asCard(ready[k].item) && <button type="button" onClick={() => saveCard(ready[k].item!)} className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-[#0f172a]"><Download className="h-4 w-4" />{t("Download the card")}</button>}
+              <a href={`${ready[k].src}?download=1`} className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-[#0f172a]"><Download className="h-4 w-4" />{t(asCard(ready[k].item) ? "Download the photo" : "Download")}</a>
             </>
           )} />
       )}
