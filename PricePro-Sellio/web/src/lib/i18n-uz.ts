@@ -3218,4 +3218,10 @@ export const UZ: Record<string, string> = {
   "Collapse menu": "Menyuni yig'ish",
   "Expand menu": "Menyuni yoyish",
   "Edit the selected element": "Tanlangan elementni tahrirlash",
+  "Price (optional, shown on the cards)": "Narx (ixtiyoriy, kartochkalarda ko'rinadi)",
+  "The AI never guesses a price from a photo: without it the cards show the product information only.": "AI narxni rasmdan hech qachon taxmin qilmaydi: narx kiritilmasa, kartochkalarda faqat mahsulot ma'lumotlari chiqadi.",
+  "More details (optional): name, material, size": "Qo'shimcha ma'lumotlar (ixtiyoriy): nomi, materiali, o'lchami",
+  "The cards have no price": "Kartochkalarda narx yo'q",
+  "The AI never guesses a price from a photo. Enter it here and every card shows it at once (previous price optional, for a discount).": "AI narxni rasmdan taxmin qilmaydi. Narxni shu yerga kiriting — barcha kartochkalarda darhol chiqadi (chegirma uchun eski narxni ham yozishingiz mumkin).",
+  "Show on the cards": "Kartochkalarga qo'yish",
 };

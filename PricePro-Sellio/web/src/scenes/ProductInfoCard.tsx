@@ -27,7 +27,7 @@ const num = (v: string) => { const n = Number(v.replace(/[\s,]/g, "").replace(/[
 export function PriceFields({ d, set }: { d: Details; set: (x: Partial<Details>) => void }) {
   const { t } = useI18n();
   return (
-    <div className="grid grid-cols-[1fr_1fr_90px] gap-2">
+    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(96px,auto)] gap-2">
       <Field label={t("Price")}><Input inputMode="decimal" value={d.price ?? ""} placeholder="250000" onChange={(e) => set({ price: num(e.target.value) })} data-testid="info-price" /></Field>
       <Field label={t("Previous price")}><Input inputMode="decimal" value={d.oldPrice ?? ""} placeholder={t("optional")} onChange={(e) => set({ oldPrice: num(e.target.value) })} data-testid="info-old-price" /></Field>
       <Field label={t("Currency")}><Select value={d.currency ?? "UZS"} onChange={(e) => set({ currency: e.target.value as Currency })} options={CURRENCIES.map((c) => ({ value: c, label: c }))} data-testid="info-currency" /></Field>

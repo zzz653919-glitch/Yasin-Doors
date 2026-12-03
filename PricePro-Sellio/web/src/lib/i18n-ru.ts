@@ -3153,4 +3153,10 @@ export const RU: Record<string, string> = {
   "Collapse menu": "Свернуть меню",
   "Expand menu": "Развернуть меню",
   "Edit the selected element": "Редактировать выбранный элемент",
+  "Price (optional, shown on the cards)": "Цена (необязательно, показывается на карточках)",
+  "The AI never guesses a price from a photo: without it the cards show the product information only.": "ИИ никогда не угадывает цену по фото: без неё карточки показывают только информацию о товаре.",
+  "More details (optional): name, material, size": "Ещё данные (необязательно): название, материал, размер",
+  "The cards have no price": "На карточках нет цены",
+  "The AI never guesses a price from a photo. Enter it here and every card shows it at once (previous price optional, for a discount).": "ИИ не угадывает цену по фото. Введите её здесь — она сразу появится на всех карточках (старая цена — по желанию, для скидки).",
+  "Show on the cards": "Показать на карточках",
 };

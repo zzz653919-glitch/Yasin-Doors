@@ -106,7 +106,7 @@ export function productInfo(p: ProjectLike) {
     discount: price && oldPrice ? Math.round(((oldPrice - price) / oldPrice) * 100) : undefined,
     material, facts, benefits: info?.benefits ?? [],
     /** "Perfume · Beauty" — what the product is, for a small label under the name. */
-    kind: [aiFacts.find((f) => TYPE.test(f.label))?.value || pr?.local?.productType || pr?.productType, pr?.local?.category || pr?.category].filter((x, i, a) => x && x !== "Other" && a.indexOf(x) === i).slice(0, 2).join(" · "),
+    kind: [pr?.local?.productType || aiFacts.find((f) => TYPE.test(f.label))?.value || pr?.productType, pr?.local?.category || pr?.category].filter((x, i, a) => x && x !== "Other" && a.indexOf(x) === i).slice(0, 2).join(" · "),
     // what the seller has since provided is no longer "unknown"
     unknown: (info?.unknown ?? []).filter((u) => !(
       (price && /narx|price|цена|стоим/i.test(u))
